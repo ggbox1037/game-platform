@@ -481,7 +481,7 @@ function assign(){fish.forEach(f=>f.ans=decoy());const s=[...fish].sort((a,b)=>a
 for(let i=0;i<3;i++){s[i*th3+(Math.random()*th3|0)].ans=ans}}
 function init(){genQ();fish=[];for(let i=0;i<9;i++)fish.push(mk(R(0,W)));assign()}
 function popup(x,y,txt,col){pops.push({x,y,txt,col,t:0})}
-function finish(){running=false;best=Math.max(best,score);addStat('fish',sname||'本機',score,1);E('ttl').textContent='⏰ 時間到！';
+function finish(){running=false;best=Math.max(best,score);addStat('fish',sname||'本機',score,1);if(score>=100)awardBadge('fish100','🎣','漁夫釣魚・100 分');E('ttl').textContent='⏰ 時間到！';
 E('msg').innerHTML='本次得分：<b>'+score+'</b><br>最高紀錄：'+best;E('go').textContent='再玩一次';E('home').style.display='';E('ov').style.display='flex'}
 function start(){score=0;time=cfg.time;mode='idle';caught=null;L=Lmin+25;pops=[];init();running=true;E('ov').style.display='none'}
 E('go').onclick=start;
