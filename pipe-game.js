@@ -20,7 +20,7 @@ function pipeGame() {
 }
 
 function pipePlay(di) {
-  if (bank.length < 4) { app.innerHTML = topbar("🔧 水管工") + '<p class="msg">題庫至少要 4 題才能玩。</p>'; bindBack(); return; }
+  if (bank.length < 4) { app.innerHTML = topbar("🔧 水管工") + '<p class="msg">「使用中」的題庫至少要 4 題才能玩。</p>'; bindBack(); return; }
   var PE = PipeEngine, DX = PE.DX, DY = PE.DY;
   if (!document.getElementById("ppcss")) {
     var st = document.createElement("style"); st.id = "ppcss";

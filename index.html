@@ -309,10 +309,22 @@ table{width:100%;border-collapse:collapse}td{padding:6px 4px;border-bottom:1px s
 <script>
 /* ===== 題庫（所有遊戲共用）===== */
 var SEED=[["ㄇㄚ","媽"],["ㄉㄚˋ","大"],["ㄏㄠˇ","好"],["ㄕㄨㄟˇ","水"],["ㄖˋ","日"],["ㄩㄝˋ","月"],["ㄏㄨㄛˇ","火"],["ㄖㄣˊ","人"],["ㄕㄢ","山"],["ㄎㄡˇ","口"]];
-var bank=[];
-function loadBank(){try{var s=localStorage.getItem("bank_v1");if(s){bank=JSON.parse(s)}}catch(e){}
-  if(!bank.length){bank=SEED.map(function(x){return{q:x[0],a:x[1]}})}}
-function saveBank(){try{localStorage.setItem("bank_v1",JSON.stringify(bank))}catch(e){}}
+/* bankAll＝完整題庫（每題有分類 c、標籤 t、是否使用 on）；bank＝「使用中」的題目，所有遊戲都只讀 bank */
+var bankAll=[],bank=[];
+function normItem(x){
+  var it={q:String(x&&x.q||"").trim(),a:String(x&&x.a||"").trim(),c:String(x&&x.c||"").trim()||"未分類",t:[],on:!(x&&x.on===false)};
+  if(x&&Array.isArray(x.t))x.t.forEach(function(v){v=String(v).trim();if(v&&it.t.indexOf(v)<0)it.t.push(v)});
+  if(x&&Array.isArray(x.w)&&x.w.some(function(v){return String(v||"").trim()}))it.w=x.w.map(function(v){return String(v||"").trim()});
+  return it}
+function rebuildBank(){bank=bankAll.filter(function(b){return b.on})}
+function seedBank(){return SEED.map(function(x){return{q:x[0],a:x[1],c:"注音符號",t:[],on:true}})}
+function loadBank(){
+  try{var raw=localStorage.getItem("bank_v2")||localStorage.getItem("bank_v1");if(raw)bankAll=JSON.parse(raw)}catch(e){bankAll=[]}
+  if(!Array.isArray(bankAll))bankAll=[];
+  bankAll=bankAll.map(normItem).filter(function(b){return b.q&&b.a});
+  if(!bankAll.length)bankAll=seedBank();
+  rebuildBank()}
+function saveBank(){try{localStorage.setItem("bank_v2",JSON.stringify(bankAll))}catch(e){}rebuildBank()}
 loadBank();
 
 var $=function(s){return document.querySelector(s)};
@@ -360,9 +372,9 @@ function bindSwitch(){$("#sw").onclick=function(){role=null;ls("role_v1","");go(
 function home(){
   if(!role){roleSel();return}
   if(role==="teacher"){
-    app.innerHTML='<div class="top"><h1 style="margin:0">👩‍🏫 老師</h1><div class="sp"></div>'+switchBtn()+'</div><p class="sub">題庫共 '+bank.length+' 題・所有遊戲共用</p>'+
+    app.innerHTML='<div class="top"><h1 style="margin:0">👩‍🏫 老師</h1><div class="sp"></div>'+switchBtn()+'</div><p class="sub">題庫：使用中 '+bank.length+' 題／共 '+bankAll.length+' 題・所有遊戲共用</p>'+
     '<div class="grid"><button class="game" id="th"><b>🏠 房間代碼</b><span>開房間，讓學生用房號加入（選擇題搶答、蛇棋）</span></button>'+
-    '<button class="game" id="tb"><b>📚 題庫</b><span>新增、刪除、匯入題目</span></button>'+
+    '<button class="game" id="tb"><b>📚 題庫</b><span>新增、分類、標籤、使用開關、匯出入存檔</span></button>'+
     '<button class="game" id="tr"><b>⚔️ 國字勇者設定</b><span>遊戲數值、圖片（題目用平台題庫）</span></button>'+
     '<button class="game" id="tf"><b>🎣 漁夫釣魚設定</b><span>加法範圍、是否加入乘法</span></button>'+
     '<button class="game" id="ts"><b>📊 分數統計</b><span>每位學生的成績紀錄</span></button></div>';
@@ -398,18 +410,82 @@ function statsView(){
   bindBack();var c=$("#clr");if(c)c.onclick=function(){if(confirm("要清除全部紀錄嗎？")){ls("stats_v1","[]");ls("wrong_v1","[]");statsView()}};
 }
 
-/* ===== 題庫管理 ===== */
+/* ===== 題庫管理：分類、標籤、使用開關、檔案存檔 ===== */
 function bankEd(){
+  var F={c:"",t:"",s:"",q:"",lim:50,ed:-1,mode:"merge"};
+  function tagsOf(v){return String(v||"").split(/[,，、;；|\s]+/).map(function(x){return x.trim()}).filter(function(x,i,a){return x&&a.indexOf(x)===i})}
+  function catStat(){var m={},o=[];bankAll.forEach(function(b){if(!m[b.c]){m[b.c]={n:b.c,all:0,on:0};o.push(m[b.c])}m[b.c].all++;if(b.on)m[b.c].on++});return o}
+  function tagAll(){var m={},o=[];bankAll.forEach(function(b){b.t.forEach(function(t){if(!m[t]){m[t]=1;o.push(t)}})});return o.sort()}
+  function visible(){var k=F.q.toLowerCase();return bankAll.map(function(b,i){return{b:b,i:i}}).filter(function(o){var b=o.b;
+    if(F.c&&b.c!==F.c)return false;if(F.t&&b.t.indexOf(F.t)<0)return false;
+    if(F.s==="on"&&!b.on)return false;if(F.s==="off"&&b.on)return false;
+    return !k||(b.q+" "+b.a+" "+b.c+" "+b.t.join(" ")).toLowerCase().indexOf(k)>=0})}
+  function opt(v,t,sel){return '<option value="'+esc(v)+'"'+(sel?' selected':'')+'>'+esc(t)+'</option>'}
+  function sumTxt(){var on=bankAll.filter(function(b){return b.on}).length;return '使用中 '+on+' 題／共 '+bankAll.length+' 題（遊戲只會出「使用中」的題目）'+(on<4?'　⚠️ 使用中不到 4 題，遊戲無法開始':'')}
+  function itemRow(o){var b=o.b,i=o.i;
+    if(F.ed===i)return '<div class="card" style="margin:8px 0"><div class="row"><input id="eq" value="'+esc(b.q)+'" placeholder="題目"><input id="ea" value="'+esc(b.a)+'" placeholder="答案"></div>'+
+      '<div class="row"><input id="ew1" value="'+esc((b.w||[])[0]||"")+'" placeholder="錯誤選項 1"><input id="ew2" value="'+esc((b.w||[])[1]||"")+'" placeholder="錯誤選項 2"><input id="ew3" value="'+esc((b.w||[])[2]||"")+'" placeholder="錯誤選項 3"></div>'+
+      '<div class="row"><input id="ec" list="cl" value="'+esc(b.c)+'" placeholder="分類"><input id="et" value="'+esc(b.t.join("、"))+'" placeholder="標籤（用 、 分隔）"></div>'+
+      '<div class="row"><button data-sv="'+i+'">儲存</button><button class="ghost" data-cn="1">取消</button></div></div>';
+    return '<div class="item"><button class="ghost" data-tg="'+i+'" title="使用／不使用">'+(b.on?'✅':'⛔')+'</button><span style="'+(b.on?'':'opacity:.5')+'">'+esc(b.q)+' → '+esc(b.a)+
+      ((b.w&&b.w.some(function(x){return x}))?'（'+esc(b.w.filter(function(x){return x}).join('、'))+'）':'')+'<br><span class="pill">'+esc(b.c)+'</span>'+b.t.map(function(t){return '<span class="pill">#'+esc(t)+'</span>'}).join("")+'</span>'+
+      '<button class="ghost" data-ed="'+i+'">✏️</button><button class="ghost" data-del="'+i+'">🗑️</button></div>'}
+  function drawList(){
+    var v=visible(),show=v.slice(0,F.lim);
+    $("#bsum").textContent=sumTxt();
+    $("#bcnt").textContent='符合條件 '+v.length+' 題';
+    $("#bl").innerHTML=(show.map(itemRow).join("")||'<p class="msg">沒有符合條件的題目</p>')+(v.length>show.length?'<button class="ghost" id="more" style="width:100%;margin-top:8px">顯示更多（還有 '+(v.length-show.length)+' 題）</button>':'');
+    if($("#more"))$("#more").onclick=function(){F.lim+=50;drawList()};
+  }
+  function dl(name,text){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"application/json"}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
   function draw(){
-    app.innerHTML=topbar("📚 題庫管理")+
-    '<div class="card"><div class="row"><input id="nq" placeholder="題目（例：ㄇㄚ）"><input id="na" placeholder="答案（例：媽）"></div><p class="sub" style="font-size:15px;margin:4px 0">錯誤選項（可空白，空白會自動用其他題的答案補成 4 選 1）</p><div class="row"><input id="nw1" placeholder="錯誤選項 1"><input id="nw2" placeholder="錯誤選項 2"><input id="nw3" placeholder="錯誤選項 3"></div><button id="add" style="width:100%">＋ 新增</button></div>'+
-    '<div class="card" style="margin-top:12px"><b>批次匯入</b><p class="sub" style="font-size:15px;margin:4px 0">每行一題：題目,答案,錯誤選項1,錯誤選項2,錯誤選項3（後三欄可空白）</p><textarea id="bulk" rows="3"></textarea><button id="imp" style="margin-top:8px">匯入</button> <button class="ghost" id="rst">還原預設題庫</button></div>'+
-    '<div class="card" style="margin-top:12px"><b>目前題目（'+bank.length+'）</b>'+bank.map(function(b,i){return '<div class="item"><span>'+esc(b.q)+' → '+esc(b.a)+((b.w&&b.w.some(function(x){return x}))?'（'+esc(b.w.filter(function(x){return x}).join('、'))+'）':'')+'</span><button class="ghost" data-i="'+i+'">刪除</button></div>'}).join("")+'</div>';
-    bindBack();
-    $("#add").onclick=function(){var q=$("#nq").value.trim(),a=$("#na").value.trim();if(q&&a){var w=[$("#nw1").value,$("#nw2").value,$("#nw3").value].map(function(x){return x.trim()}),it={q:q,a:a};if(w.some(function(x){return x}))it.w=w;bank.push(it);saveBank();draw()}};
-    $("#imp").onclick=function(){$("#bulk").value.split(/\n/).forEach(function(l){var p=l.split(/[,，\t]/);if(p.length>=2&&p[0].trim()&&p[1].trim()){var it={q:p[0].trim(),a:p[1].trim()},w=p.slice(2,5).map(function(x){return x.trim()});if(w.some(function(x){return x}))it.w=w;bank.push(it)}});saveBank();draw()};
-    $("#rst").onclick=function(){if(confirm("要還原成預設題庫嗎？")){bank=SEED.map(function(x){return{q:x[0],a:x[1]}});saveBank();draw()}};
-    app.querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){bank.splice(+b.dataset.i,1);saveBank();draw()}});
+    var cs=catStat(),tg=tagAll();
+    app.innerHTML=topbar("📚 題庫管理")+'<p class="sub" id="bsum"></p>'+
+    '<datalist id="cl">'+cs.map(function(c){return '<option value="'+esc(c.n)+'">'}).join("")+'</datalist>'+
+    '<div class="card"><div class="row"><input id="nq" placeholder="題目（例：ㄇㄚ）"><input id="na" placeholder="答案（例：媽）"></div><p class="sub" style="font-size:15px;margin:4px 0">錯誤選項（可空白，空白會自動用其他題的答案補成 4 選 1）</p><div class="row"><input id="nw1" placeholder="錯誤選項 1"><input id="nw2" placeholder="錯誤選項 2"><input id="nw3" placeholder="錯誤選項 3"></div>'+
+    '<div class="row"><input id="nc" list="cl" placeholder="分類（例：注音符號）" value="'+esc(F.nc||"")+'"><input id="nt" placeholder="標籤（用 、 分隔，例：一年級、常用字）" value="'+esc(F.nt||"")+'"></div><button id="add" style="width:100%">＋ 新增</button></div>'+
+    '<div class="card" style="margin-top:12px"><b>🗂️ 分類（按一下可整個分類使用／不使用）</b>'+cs.map(function(c,i){return '<div class="item"><button class="ghost" data-ct="'+i+'">'+(c.on===c.all?'✅':c.on?'◐':'⛔')+'</button><span>'+esc(c.n)+'（使用 '+c.on+'／'+c.all+'）</span><button class="ghost" data-cr="'+i+'">改名</button></div>'}).join("")+'</div>'+
+    '<div class="card" style="margin-top:12px"><b>💾 儲存與備份</b><p class="sub" style="font-size:15px;margin:4px 0">題庫會自動存在這台裝置的瀏覽器裡。要換平板或備份，請匯出成檔案，再到另一台匯入。</p>'+
+    '<div class="row"><button id="exp">💾 匯出題庫檔</button><button class="ghost" id="im1">📂 匯入（合併）</button><button class="ghost" id="im2">📂 匯入（取代）</button></div><input type="file" id="fi" accept=".json,application/json" style="display:none"></div>'+
+    '<div class="card" style="margin-top:12px"><b>批次匯入</b><p class="sub" style="font-size:15px;margin:4px 0">每行一題：題目,答案,錯誤選項1,錯誤選項2,錯誤選項3,分類,標籤（錯誤選項、分類、標籤可空白；標籤用 | 或 、 分隔）。沒寫分類／標籤時，用上面「新增」欄位的分類與標籤。</p><textarea id="bulk" rows="3"></textarea><button id="imp" style="margin-top:8px">匯入</button> <button class="ghost" id="rst">還原預設題庫</button></div>'+
+    '<div class="card" style="margin-top:12px"><b>目前題目</b> <span class="sub" id="bcnt" style="margin:0"></span>'+
+    '<div class="row"><select id="fc" style="padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit">'+opt("","全部分類",!F.c)+cs.map(function(c){return opt(c.n,c.n,F.c===c.n)}).join("")+'</select>'+
+    '<select id="ft" style="padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit">'+opt("","全部標籤",!F.t)+tg.map(function(t){return opt(t,"#"+t,F.t===t)}).join("")+'</select>'+
+    '<select id="fs" style="padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit">'+opt("","全部狀態",!F.s)+opt("on","使用中",F.s==="on")+opt("off","不使用",F.s==="off")+'</select></div>'+
+    '<input id="fq" placeholder="搜尋題目、答案、分類、標籤" value="'+esc(F.q)+'">'+
+    '<div class="row" style="flex-wrap:wrap"><button class="ghost" id="ba">✅ 全部使用</button><button class="ghost" id="bo">⛔ 全部不用</button><button class="ghost" id="bc">🗂️ 改分類</button><button class="ghost" id="bt">🏷️ 加標籤</button><button class="ghost" id="bd">🗑️ 刪除</button></div>'+
+    '<p class="sub" style="font-size:14px;margin:0 0 4px">上面 5 個按鈕只對「符合條件」的題目有效。</p><div id="bl"></div></div>';
+    bindBack(); drawList();
+    var cat=function(){F.nc=$("#nc").value;F.nt=$("#nt").value};
+    $("#nc").oninput=cat;$("#nt").oninput=cat;
+    $("#add").onclick=function(){var q=$("#nq").value.trim(),a=$("#na").value.trim();if(!q||!a)return;cat();
+      var w=[$("#nw1").value,$("#nw2").value,$("#nw3").value];bankAll.push(normItem({q:q,a:a,w:w,c:F.nc,t:tagsOf(F.nt),on:true}));saveBank();draw()};
+    $("#imp").onclick=function(){cat();var n=0;$("#bulk").value.split(/\n/).forEach(function(l){var p=l.split(/[,，\t]/);if(p.length>=2&&p[0].trim()&&p[1].trim()){
+      bankAll.push(normItem({q:p[0],a:p[1],w:p.slice(2,5),c:(p[5]||"").trim()||F.nc,t:tagsOf(p[6]).length?tagsOf(p[6]):tagsOf(F.nt),on:true}));n++}});if(n){saveBank();draw()}};
+    $("#rst").onclick=function(){if(confirm("要還原成預設題庫嗎？目前所有題目會被取代。")){bankAll=seedBank();saveBank();draw()}};
+    $("#exp").onclick=function(){var d=new Date(),z=function(n){return(n<10?"0":"")+n};dl("題庫_"+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+".json",JSON.stringify({v:2,items:bankAll},null,1))};
+    $("#im1").onclick=function(){F.mode="merge";$("#fi").click()};$("#im2").onclick=function(){F.mode="replace";$("#fi").click()};
+    $("#fi").onchange=function(){var f=this.files[0];this.value="";if(!f)return;var r=new FileReader();r.onload=function(){
+      try{var j=JSON.parse(r.result),arr=Array.isArray(j)?j:j.items;if(!Array.isArray(arr))throw 0;arr=arr.map(normItem).filter(function(b){return b.q&&b.a});if(!arr.length){alert("檔案裡沒有題目");return}
+        if(F.mode==="replace"){if(!confirm("要用檔案裡的 "+arr.length+" 題取代目前整個題庫嗎？"))return;bankAll=arr}
+        else{var seen={};bankAll.forEach(function(b){seen[b.q+"\u0001"+b.a]=1});var add=arr.filter(function(b){return !seen[b.q+"\u0001"+b.a]});bankAll=bankAll.concat(add);alert("匯入完成：新增 "+add.length+" 題，略過重複 "+(arr.length-add.length)+" 題")}
+        saveBank();draw()}catch(e){alert("這個檔案不是題庫檔")}};r.readAsText(f)};
+    $("#fc").onchange=function(){F.c=this.value;F.lim=50;drawList()};$("#ft").onchange=function(){F.t=this.value;F.lim=50;drawList()};$("#fs").onchange=function(){F.s=this.value;F.lim=50;drawList()};
+    $("#fq").oninput=function(){F.q=this.value.trim();F.lim=50;drawList()};
+    function each(fn){visible().forEach(function(o){fn(o.b,o.i)})}
+    $("#ba").onclick=function(){each(function(b){b.on=true});saveBank();draw()};
+    $("#bo").onclick=function(){each(function(b){b.on=false});saveBank();draw()};
+    $("#bc").onclick=function(){var n=visible().length;if(!n)return;var c=prompt("把符合條件的 "+n+" 題改成哪個分類？");if(c&&c.trim()){each(function(b){b.c=c.trim()});saveBank();draw()}};
+    $("#bt").onclick=function(){var n=visible().length;if(!n)return;var t=prompt("幫符合條件的 "+n+" 題加上哪些標籤？（用 、 分隔）");var tt=tagsOf(t);if(tt.length){each(function(b){tt.forEach(function(x){if(b.t.indexOf(x)<0)b.t.push(x)})});saveBank();draw()}};
+    $("#bd").onclick=function(){var v=visible();if(!v.length)return;if(confirm("要刪除符合條件的 "+v.length+" 題嗎？刪除後無法復原（建議先匯出備份）。")){var del={};v.forEach(function(o){del[o.i]=1});bankAll=bankAll.filter(function(_,i){return !del[i]});F.ed=-1;saveBank();draw()}};
+    $("#bl").onclick=function(e){var t=e.target.closest("button");if(!t)return;var d=t.dataset;
+      if(d.tg!==undefined){var b=bankAll[+d.tg];b.on=!b.on;saveBank();draw()}
+      else if(d.ed!==undefined){F.ed=+d.ed;drawList()}
+      else if(d.cn){F.ed=-1;drawList()}
+      else if(d.sv!==undefined){var q=$("#eq").value.trim(),a=$("#ea").value.trim();if(!q||!a)return;var on=bankAll[+d.sv].on;bankAll[+d.sv]=normItem({q:q,a:a,w:[$("#ew1").value,$("#ew2").value,$("#ew3").value],c:$("#ec").value,t:tagsOf($("#et").value),on:on});F.ed=-1;saveBank();draw()}
+      else if(d.del!==undefined){if(confirm("要刪除這題嗎？")){bankAll.splice(+d.del,1);F.ed=-1;saveBank();draw()}}};
+    app.querySelectorAll("[data-ct]").forEach(function(b){b.onclick=function(){var c=catStat()[+b.dataset.ct];bankAll.forEach(function(x){if(x.c===c.n)x.on=(c.on!==c.all)});saveBank();draw()}});
+    app.querySelectorAll("[data-cr]").forEach(function(b){b.onclick=function(){var c=catStat()[+b.dataset.cr],n=prompt("分類「"+c.n+"」要改成什麼名字？",c.n);if(n&&n.trim()){bankAll.forEach(function(x){if(x.c===c.n)x.c=n.trim()});if(F.c===c.n)F.c=n.trim();saveBank();draw()}}});
   }
   draw();
 }
@@ -992,7 +1068,7 @@ function whiteboard(){
 
 /* ===== 單人：選擇題 ===== */
 function quiz(){
-  if(bank.length<4){app.innerHTML=topbar("🎯")+'<p class="msg">題庫至少要 4 題才能玩。</p>';bindBack();return}
+  if(bank.length<4){app.innerHTML=topbar("🎯")+'<p class="msg">「使用中」的題庫至少要 4 題才能玩。</p>';bindBack();return}
   var qs=shuf(bank).slice(0,10).map(mk),i=0,score=0,lock=false;
   function show(){
     if(i>=qs.length){addStat("quiz",sname||"本機",score,qs.length);if(score===qs.length)awardBadge("quiz","🎯","選擇題挑戰・全對");app.innerHTML=topbar("🎯 結果")+'<div class="big">'+score+' / '+qs.length+'</div><p class="msg">'+(score===qs.length?"太棒了！全對！🎉":"繼續加油！")+'</p><div class="row"><button id="again">再玩一次</button></div>';bindBack();$("#again").onclick=function(){go(quiz)};return}
@@ -1211,7 +1287,7 @@ function rpgSet(){
   function renderQs(){}
   function saveAll(){
     S.cfg.hhp=rpgClamp(R("hhp").value,10,20);S.cfg.matk=rpgClamp(R("matk").value,2,20);S.cfg.mc=rpgClamp(R("mc").value,10,10);S.cfg.ct=rpgClamp(R("ct").value,7,10);S.cfg.mhp=rpgClamp(R("mhp").value,10,20);S.cfg.atk=rpgClamp(R("atk").value,5,20);S.cfg.vt=R("vt").checked;
-    if(bank.length<4)alert("題庫至少要 4 題才能玩，請到「題庫」新增。");
+    if(bank.length<4)alert("「使用中」的題庫至少要 4 題才能玩，請到「題庫」新增或啟用題目。");
     if(!rpgSave(S))return false;
     sync();renderQs();return true}
   function note(t){var m=R("msg");if(!m)return;m.textContent=t;setTimeout(function(){var m2=R("msg");if(m2)m2.textContent=""},2500)}
@@ -1235,7 +1311,7 @@ function rpgSet(){
 /* ----- 學生畫面：國字勇者遊戲 ----- */
 function rpg(){
   var S=rpgLoad();
-  if(bank.length<4){app.innerHTML=topbar("⚔️ 國字勇者")+'<p class="msg">題庫至少要 4 題才能玩，請老師到「題庫」新增題目。</p>';bindBack();return}
+  if(bank.length<4){app.innerHTML=topbar("⚔️ 國字勇者")+'<p class="msg">「使用中」的題庫至少要 4 題才能玩，請老師到「題庫」新增或啟用題目。</p>';bindBack();return}
   app.innerHTML=topbar("⚔️ 國字勇者")+'<div id="rpg">'+
   '<div id="rp_mapview"><div class="stats nz"><span class="stat" id="rp_mh_hp"></span><span class="stat" id="rp_mh_left"></span><span class="stat" id="rp_mh_sh"></span></div>'+
   '<div class="mapwrap"><canvas id="rp_mapcv"></canvas></div>'+
@@ -2053,7 +2129,7 @@ function zyNode(tn){var t=tn.nodeValue;if(!/[\u4e00-\u9fff]/.test(t))return;var 
     if(done)continue;
     var c=t.charAt(i);if(ZC[c]){flush();f.appendChild(zyChar(c,ZC[c]))}else if(/[\u4e00-\u9fff]/.test(c)){flush();f.appendChild(zyChar(c,null))}else buf+=c;i++}
   flush();tn.parentNode.replaceChild(f,tn)}
-var ZSK="svg,textarea,input,script,style,.q,.opts,.mem,.item,.pill,.nz,.zy,.sbm,#tn,#sn_log,#rb2_log";
+var ZSK="svg,textarea,input,select,option,datalist,script,style,.q,.opts,.mem,.item,.pill,.nz,.zy,.sbm,#tn,#sn_log,#rb2_log";
 function zyRun(){if(!zon)return;var w=document.createTreeWalker(app,NodeFilter.SHOW_TEXT),a=[],n;while((n=w.nextNode()))a.push(n);
   a.forEach(function(x){var p=x.parentElement;if(p&&!p.closest(ZSK))zyNode(x)})}
 var zq=0,zobs=new MutationObserver(function(){if(zq)return;zq=setTimeout(function(){zq=0;zobs.disconnect();try{zyRun()}catch(e){}zobs.observe(app,{childList:true,subtree:true})},30)});
