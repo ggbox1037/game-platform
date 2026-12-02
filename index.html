@@ -296,6 +296,14 @@ table{width:100%;border-collapse:collapse}td{padding:6px 4px;border-bottom:1px s
 #rpgs.vt .rq label{flex:none}
 #rpgs.vt .rq textarea{writing-mode:vertical-rl;text-orientation:mixed;height:170px;width:110px;resize:both}
 #rpgs.vt .rq textarea.ra{width:70px}
+
+/* ===== game-ui-ux：焦點樣式、安全區、非顏色提示、減少動態 ===== */
+:root{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+#sm,#sn_end{padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.bdgtoast{top:calc(18px + env(safe-area-inset-top,0px))}
+.opts button.ok::after{content:" ✔"}.opts button.bad::after{content:" ✘"}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -535,7 +543,7 @@ function fishGame(){
 `;document.head.appendChild(st)}
   app.innerHTML='<div id="fg" class="nz"><canvas id="fg_c"></canvas><div id="fg_hud"><span id="fg_sc">分數 0</span><span id="fg_tm">'+cfg.time+'</span></div><button id="fg_back">← 主畫面</button>'+
   '<div id="fg_ctl"><button class="b" id="fg_up">▲<small>往上</small></button><button class="b" id="fg_dn">▼<small>往下</small></button></div>'+
-  '<div id="fg_ov"><div id="fg_card"><h1 id="fg_ttl">🎣 老漁夫釣魚趣</h1><p id="fg_msg">按住「往下」放長釣線，釣線會像擺錘一樣擺動。<br>讓魚餌碰到<b>答案正確</b>的魚就能釣起來！<br>越深的魚越大、分數越高；答錯扣 2 秒，釣線會自動收起。</p><button id="fg_go">開始釣魚</button><button class="ghost" id="fg_home" style="display:none">回主畫面</button></div></div></div>';
+  '<div id="fg_ov"><div id="fg_card"><h1 id="fg_ttl">🎣 老漁夫釣魚趣</h1><p id="fg_msg">按住「往下」放長釣線，釣線會像擺錘一樣擺動。<br>讓魚餌碰到<b>答案正確</b>的魚就能釣起來！<br>每釣到一條答對的魚加 5 分；答錯扣 2 秒，釣線會自動收起。</p><button id="fg_go">開始釣魚</button><button class="ghost" id="fg_home" style="display:none">回主畫面</button></div></div></div>';
   var E=function(i){return document.getElementById("fg_"+i)};
 
 const cv=E('c'),ctx=cv.getContext('2d');
@@ -547,6 +555,7 @@ function resize(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.widt
 u=Math.min(1,W/460);cx=W<600?W*.42:W*.5;waterY=H*.27;deckY=waterY-28*u;tip={x:cx+95*u,y:deckY-95*u};Lmin=waterY-tip.y-4;maxL=H-30-tip.y;
 if(L<Lmin)L=Lmin+25;buildBg()}
 
+const FISH_PTS=5; // 每釣到一條答對的魚固定加 5 分
 const R=(a,b)=>a+Math.random()*(b-a);
 function decoy(){let s=Math.random()<.5?-1:1,d=ans+s*(1+(Math.random()*9|0));if(d<0)d=ans+Math.abs(d)+1;if(d===ans)d++;return d}
 function genQ(){let a,b;if(cfg.mul&&Math.random()<.4){a=1+(Math.random()*10|0);b=1+(Math.random()*10|0);ans=a*b;qtext=a+' × '+b+' = ?'}
@@ -588,7 +597,7 @@ for(const f of fish){
  if(mode==='idle'&&running&&f.stun<=0){
   const dx=(hx-f.x)/(f.a+6),dy=(hy-f.y)/(f.a*.55+6);
   if(dx*dx+dy*dy<1){
-   if(f.ans===ans){mode='reel';caught=f;f.pts=Math.max(10,Math.round(f.a/6)*10);f.stun=0}
+   if(f.ans===ans){mode='reel';caught=f;f.pts=FISH_PTS;f.stun=0}
    else{f.stun=1.2;f.shake=1;f.dir=(f.x-hx)>=0?1:-1;time=Math.max(0,time-2);popup(f.x,f.y,'✗ 不對 −2秒','#ff6b6b');mode='reel'}
   }}
 }
@@ -1075,6 +1084,7 @@ function quiz(){
     var q=qs[i];lock=false;
     app.innerHTML=topbar("🎯 第 "+(i+1)+" / "+qs.length+" 題・得分 "+score)+'<div class="q">'+esc(q.q)+'</div><div class="opts">'+q.opts.map(function(o){return '<button data-o="'+esc(o)+'">'+esc(o)+'</button>'}).join("")+'</div>';
     bindBack();
+    var f0=app.querySelector("[data-o]");if(f0)f0.focus({preventScroll:true});
     app.querySelectorAll("[data-o]").forEach(function(b){b.onclick=function(){if(lock)return;lock=true;var ok=b.dataset.o===q.a;if(ok)score++;b.classList.add(ok?"ok":"bad");if(!ok)app.querySelectorAll("[data-o]").forEach(function(x){if(x.dataset.o===q.a)x.classList.add("ok")});setTimeout(function(){i++;show()},900)}});
   }
   show();
@@ -1086,16 +1096,19 @@ function isHan(t){return /[\u4e00-\u9fff]/.test(t)&&!/[\u3105-\u3129]/.test(t)}
 function memory(){
   var pool=bank.filter(function(b){return(isZy(b.q)&&isHan(b.a))||(isHan(b.q)&&isZy(b.a))}); // 只用「國字配注音」或「注音配國字」的題目
   if(pool.length<2){app.innerHTML=topbar("🃏")+'<p class="msg">題庫裡要有至少 2 題「國字配注音」或「注音配國字」的題目才能玩。</p>';bindBack();return}
-  var pick=shuf(pool).slice(0,6),cards=[];
+  var pick=[],used={},cards=[]; // 同一段文字只能出現在一組，避免兩張一模一樣的牌卻不是一對
+  shuf(pool).forEach(function(p){if(pick.length<6&&!used[p.q]&&!used[p.a]&&p.q!==p.a){used[p.q]=used[p.a]=1;pick.push(p)}});
+  if(pick.length<2){app.innerHTML=topbar("🃏")+'<p class="msg">題庫裡「國字配注音」的題目文字有重複，至少需要 2 組不同的配對才能玩。</p>';bindBack();return}
   pick.forEach(function(p,k){cards.push({k:k,t:p.q});cards.push({k:k,t:p.a})});
   cards=shuf(cards);var open=[],found=0,moves=0,busy=false;
-  function draw(){
-    app.innerHTML=topbar("🃏 翻牌配對・"+moves+" 步")+'<div class="mem">'+cards.map(function(c,i){var cl=c.done?"mc done":(open.indexOf(i)>=0?"mc up":"mc");return '<button class="'+cl+'" data-i="'+i+'">'+((c.done||open.indexOf(i)>=0)?esc(c.t):"？")+'</button>'}).join("")+'</div>'+(found===pick.length?'<p class="msg">🎉 全部配對成功！</p><div class="row"><button id="again">再玩一次</button></div>':"");
+  function draw(fi){
+    app.innerHTML=topbar("🃏 翻牌配對・"+moves+" 步")+'<div class="mem">'+cards.map(function(c,i){var up=c.done||open.indexOf(i)>=0,cl=c.done?"mc done":(open.indexOf(i)>=0?"mc up":"mc");return '<button class="'+cl+'" data-i="'+i+'" aria-label="'+(up?esc(c.t)+(c.done?"（已配對）":""):"未翻開的牌")+'">'+((c.done||open.indexOf(i)>=0)?esc(c.t):"？")+'</button>'}).join("")+'</div>'+(found===pick.length?'<p class="msg">🎉 全部配對成功！</p><div class="row"><button id="again">再玩一次</button></div>':"");
     bindBack();var a=$("#again");if(a)a.onclick=function(){go(memory)};
-    app.querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){var i=+b.dataset.i;if(busy||cards[i].done||open.indexOf(i)>=0)return;open.push(i);draw();
-      if(open.length===2){moves++;busy=true;var x=cards[open[0]],y=cards[open[1]];setTimeout(function(){if(x.k===y.k&&x.t!==y.t||(x.k===y.k)){x.done=y.done=true;found++;if(found===pick.length){addStat("memory",sname||"本機",1,1);awardBadge("memory","🃏","翻牌配對・全部配對成功")}}open=[];busy=false;draw()},900)}}});
+    if(fi>=0){var fb=app.querySelector('[data-i="'+fi+'"]');if(fb)fb.focus({preventScroll:true})}else if(a)a.focus({preventScroll:true});
+    app.querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){var i=+b.dataset.i;if(busy||cards[i].done||open.indexOf(i)>=0)return;open.push(i);draw(i);
+      if(open.length===2){moves++;busy=true;var x=cards[open[0]],y=cards[open[1]];setTimeout(function(){if(x.k===y.k){x.done=y.done=true;found++;if(found===pick.length){addStat("memory",sname||"本機",1,1);awardBadge("memory","🃏","翻牌配對・全部配對成功")}}open=[];busy=false;draw(i)},900)}}});
   }
-  draw();
+  draw(-1);
 }
 
 /* ===== 蛇棋棋盤（單機與多人連線共用）===== */
@@ -1135,8 +1148,11 @@ SB.show=function(g,ps,cur,over){
   $("#sbl").innerHTML=ps.map(function(pl,i){return '<span class="sbn'+((i===cur&&!over)?" cur":"")+'"><span class="sbd" style="background:'+SB.C[i%14]+'">'+(i+1)+'</span>'+nz(pl.name)+'</span>'}).join("")};
 SB.ui=function(extra){return '<div id="sm"></div><div class="sbw"><svg id="sv" viewBox="0 0 600 640" role="img" aria-label="蛇棋棋盤"></svg></div><div class="sbf"><div>'+(extra||"")+'</div><div class="sbleg" id="sbl"></div></div>'};
 SB.modal=function(h,kind){var m=document.getElementById("sm");if(!m){if(!h)return;m=document.createElement("div");m.id="sm";app.appendChild(m)}
-  if(!h){m.style.display="none";m.innerHTML="";SB.mk="";return}
-  m.innerHTML='<div class="smc">'+h+'</div>';m.style.display="flex";SB.mk=kind||""};
+  function lock(on){Array.prototype.forEach.call(app.children,function(c){if(c!==m&&!c.contains(m)&&!c.classList.contains("top"))c.inert=on})}
+  if(!h){m.style.display="none";m.innerHTML="";SB.mk="";m.removeAttribute("role");m.removeAttribute("aria-modal");lock(false);return}
+  m.innerHTML='<div class="smc">'+h+'</div>';m.style.display="flex";SB.mk=kind||"";
+  m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");lock(true);
+  var fb=m.querySelector("button");if(fb)fb.focus({preventScroll:true})};
 SB.diceH=function(name,d){return '<div style="font-size:20px">'+nz(name)+' 骰骰子</div><div class="sbbig" id="sbd">🎲</div><div class="sbm" id="sdm"></div>'};
 SB.rollDice=function(final,ms){ // 骰子滾動動畫：數字快速跳動並逐漸變慢，最後停在結果
   var t0=Date.now(),e=document.getElementById("sbd");if(!e)return;e.className="sbbig rolling";
