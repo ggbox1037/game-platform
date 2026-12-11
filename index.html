@@ -304,6 +304,35 @@ table{width:100%;border-collapse:collapse}td{padding:6px 4px;border-bottom:1px s
 .bdgtoast{top:calc(18px + env(safe-area-inset-top,0px))}
 .opts button.ok::after{content:" ✔"}.opts button.bad::after{content:" ✘"}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* ===== 星星跳棋 ===== */
+.ck{--hole:#d8cdb6;--k0:#e0483f;--k1:#3678e0;--k2:#2fa05a;--k3:#e3a21a;--k4:#9b54d6;--k5:#16a6b6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ck{--hole:#3a352d;--k0:#ff6a5f;--k1:#6aa0ff;--k2:#4fd083;--k3:#f5b93a;--k4:#c08aff;--k5:#3cc6d6}}
+:root[data-theme="dark"] .ck{--hole:#3a352d;--k0:#ff6a5f;--k1:#6aa0ff;--k2:#4fd083;--k3:#f5b93a;--k4:#c08aff;--k5:#3cc6d6}
+.ckbar{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0;font-weight:700}
+.ckdot{display:inline-block;width:.9em;height:.9em;border-radius:50%;margin-right:6px;vertical-align:-1px}
+#ck_svg{display:block;margin:0 auto;width:min(100%,900px);max-height:calc(100vh - 170px)}
+/* ===== 倉庫方塊 ===== */
+.wh{color:#3a2a1a;max-width:1100px;margin:auto}
+#wh_info{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0}#wh_info span{background:#fffbea;border:2px solid #e3b866;border-radius:14px;padding:5px 12px;font-size:16px;color:#8a6a3a;box-shadow:0 3px 0 #d39b45}#wh_info b{font-size:20px;color:#3a2a1a;margin-left:4px}
+#wh_msg{min-height:48px;display:flex;align-items:center;justify-content:center;background:#fffdf3;border:3px solid #e3b866;border-radius:22px;padding:8px 16px;margin:6px auto 14px;max-width:640px;color:#c0392b;font-size:18px;font-weight:800;box-shadow:0 4px 0 #d39b45;text-align:center}#wh_msg.ok{color:#1f7a44;background:#effbe9;border-color:#8fd19a}
+.whstage{display:grid;grid-template-columns:minmax(300px,400px) 1fr;gap:18px;align-items:start}.whpan{border-radius:22px;padding:12px;border:3px solid #c89346;background:linear-gradient(#f6e3bd,#e9c58a);box-shadow:0 8px 0 #b17b2f,0 14px 24px #0003}
+.whgoal{display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:10px;background:#2f9e5b;color:#fff;border-radius:14px;padding:6px 14px;border:3px solid #1f7a44;box-shadow:0 4px 0 #1f7a44;font-weight:800}.whgoal b{font-size:28px;color:#ffe066;line-height:1}
+.whgw{position:relative;width:calc(100% - 64px);margin:0 auto}#wh_tc{display:block;width:100%;aspect-ratio:2/3;border:4px solid #b7864d;border-radius:10px;box-shadow:0 5px 0 #8f6330;background:#e8c994}
+.whrl{position:absolute;transform:translateY(-50%);width:28px;text-align:center;font-size:13px;font-weight:800;color:#c2487f}.whrl.whl{right:100%;margin-right:4px}.whrl.whr{left:100%;margin-left:4px}
+.whct{font-weight:800;margin:0 4px 8px;color:#3a2a1a}.whbar{display:flex;gap:12px;justify-content:center;margin-top:16px}
+.whcard{font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#fffbea;border:3px solid #e3b866;border-radius:16px;box-shadow:0 5px 0 #d39b45;color:#3a2a1a;cursor:pointer;touch-action:manipulation;width:210px;min-height:290px;padding:16px 8px;gap:10px;margin:0 auto}
+.whcard.R{background:#fdeceb;border-color:#d9534f;box-shadow:0 5px 0 #b13a36}.whcard.G{background:#e7f7f4;border-color:#2a9d8f;box-shadow:0 5px 0 #1e7a6f}
+.whcard b{font-size:60px;line-height:1}.whcard small{font-size:16px;font-weight:800}.whbig{font-size:84px;line-height:1}
+.whcells{display:flex;flex-wrap:wrap;gap:4px;width:150px;justify-content:center;min-height:30px}.whcells i{width:26px;height:26px;border-radius:6px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.22),inset 0 2px 0 rgba(255,255,255,.4)}
+.whcar{display:flex;align-items:center;justify-content:center;gap:10px}#wh_cardwrap{touch-action:pan-y;min-width:210px}.whempty{padding:40px 10px;font-weight:800;color:#8a6a3a;text-align:center}
+.whcard.sr{animation:whslr .25s}.whcard.sl{animation:whsll .25s}@keyframes whslr{from{transform:translateX(70px);opacity:0}}@keyframes whsll{from{transform:translateX(-70px);opacity:0}}
+button.whb{height:54px;padding:0 24px;border:0;border-radius:16px;background:#fff;color:#5a4224;box-shadow:0 5px 0 #c9a566;font-size:18px}button.whb.whgo{background:#2f9e5b;color:#fff;box-shadow:0 5px 0 #1f7a44}
+button.whb:active,button.wharr:active{transform:translateY(4px);box-shadow:0 1px 0 #c9a566}#wh_next{background:#ff8a1f;color:#fff;box-shadow:0 5px 0 #c25f00}
+button.wharr{width:52px;height:84px;border:0;border-radius:16px;background:#fff;color:#5a4224;box-shadow:0 5px 0 #c9a566;font-size:24px;padding:0}
+.whrules{margin:14px auto 0;max-width:640px;font-size:16px;line-height:1.7;color:#6b5a3a;background:#fffbea;border:2px solid #e3b866;border-radius:14px;padding:8px 12px}.whrules summary{cursor:pointer;font-weight:800}
+.whq{display:none;position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.whqc{background:var(--card);color:var(--ink);border-radius:20px;padding:18px;width:100%;max-width:640px}.whqt{text-align:center;color:var(--mute);font-weight:700}
+@media(max-width:760px){.whstage{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -397,11 +426,13 @@ function home(){
   '<button class="game" id="g7"><b>🎣 老漁夫釣魚</b><span>下鉤釣出答案正確的魚</span></button>'+
   '<button class="game" id="g10"><b>🖌️ 國字小書法家</b><span>控筆、筆順、結構、寫得好看，共四關</span></button>'+
   '<button class="game" id="g9"><b>🧱 數字積木建築師</b><span>用十位、個位積木認識數字，共五關</span></button>'+
+  '<button class="game" id="g11"><b>⭐ 星星跳棋</b><span>每次下旗前先答題，答對才能走，先到對面獲勝</span></button>'+
+  '<button class="game" id="g12"><b>📦 倉庫方塊</b><span>出牌前先答題，用數字卡湊出剛好的格數，共 100 關</span></button>'+
   '<button class="game" id="g8"><b>🔧 水管工</b><span>答對題目才能鋪水管，讓水流到終點</span></button>'+
   '<button class="game" id="g6"><b>🎨 白板</b><span>用手指或滑鼠自由畫畫</span></button>'+
   '</div><h2>多人遊戲</h2><div class="grid"><button class="game" id="gj"><b>🙋 多人連線</b><span>輸入老師的房號加入（選擇題搶答、蛇棋、戳戳樂）</span></button></div>';
   bindSwitch();
-  $("#g0").onclick=function(){go(rpg)};$("#g1").onclick=function(){go(quiz)};$("#g2").onclick=function(){go(memory)};$("#g4").onclick=function(){go(robinson)};$("#g6").onclick=function(){go(whiteboard)};$("#g8").onclick=function(){go(pipeGame)};$("#g9").onclick=function(){go(numBlocks)};$("#g10").onclick=function(){go(calligraphyGame)};$("#g7").onclick=function(){go(fishGame)};$("#gj").onclick=function(){go(join)};
+  $("#g0").onclick=function(){go(rpg)};$("#g1").onclick=function(){go(quiz)};$("#g2").onclick=function(){go(memory)};$("#g4").onclick=function(){go(robinson)};$("#g6").onclick=function(){go(whiteboard)};$("#g8").onclick=function(){go(pipeGame)};$("#g9").onclick=function(){go(numBlocks)};$("#g10").onclick=function(){go(calligraphyGame)};$("#g7").onclick=function(){go(fishGame)};$("#g11").onclick=function(){go(checkers)};$("#g12").onclick=function(){go(warehouse)};$("#gj").onclick=function(){go(join)};
 }
 
 /* ===== 分數統計（老師）===== */
@@ -1567,6 +1598,228 @@ function rpg(){
   cleanup=function(){alive=false;cancelAnimationFrame(raf);document.removeEventListener('keydown',onKD);document.removeEventListener('keyup',onKU)};
   raf=requestAnimationFrame(frame);
   start();
+}
+
+/* ===== 同機輪流：星星跳棋（每次下旗前先答題；匯入自獨立作品）===== */
+function checkers(){
+  if(bank.length<4){app.innerHTML=topbar("⭐ 星星跳棋")+'<p class="msg">「使用中」的題庫至少要 4 題才能玩。</p>';bindBack();return}
+  var U=28,D=[[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]];
+  var K=function(q,r){return q+","+r},NAMES=["紅","藍","綠","黃","紫","青"];
+  var APEX=[[-4,8],[-8,4],[-4,-4],[4,-8],[8,-4],[4,4]];
+  var SEATS={2:[0,3],3:[0,2,4],4:[0,1,3,4],6:[0,1,2,3,4,5]};
+  var tipOf=function(c){var q=c[0],r=c[1],s=-q-r;return r>=5?0:q<=-5?1:s>=5?2:r<=-5?3:q>=5?4:s<=-5?5:-1};
+  var cells=[];
+  for(var q=-8;q<=8;q++)for(var r=-8;r<=8;r++){var s=-q-r;if(Math.min(q,r,s)>=-4||Math.max(q,r,s)<=4)cells.push([q,r])}
+  var valid={};cells.forEach(function(c){valid[K(c[0],c[1])]=1});
+  var tipCells=[0,1,2,3,4,5].map(function(t){return cells.filter(function(c){return tipOf(c)==t}).map(function(c){return K(c[0],c[1])})});
+  var dist=function(a,b){return Math.max(Math.abs(a[0]-b[0]),Math.abs(a[1]-b[1]),Math.abs(a[0]+a[1]-b[0]-b[1]))};
+  var px=function(q,r){return[U*(q+r/2),U*.866*r]};
+  var P=function(k){return k.split(",").map(Number)};
+  var myGoal=function(seatIdx){return(seats[seatIdx]+3)%6};
+  var n=2,hum=1,diff=1,seats,owner,board,ids,turn,sel,hints,last,over,winner,timer,phase,cur,fb,queue=[],asked=0,right=0;
+  cleanup=function(){clearTimeout(timer)};
+
+  function setup(){
+    var st='font-size:20px;padding:8px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)';
+    app.innerHTML=topbar("⭐ 星星跳棋")+'<div class="card"><p class="msg" style="margin-top:0">每次下旗前，都要先答對一題題庫的題目。<br>答對才能走；答錯這一回合就跳過。</p>'+
+    '<div class="row" style="justify-content:center;gap:14px"><label>玩家人數 <select id="ck_n" style="'+st+'"><option>2</option><option>3</option><option>4</option><option>6</option></select></label>'+
+    '<label>真人 <select id="ck_h" style="'+st+'"></select></label>'+
+    '<label>電腦難度 <select id="ck_d" style="'+st+'"><option value="0">簡單</option><option value="1" selected>普通</option><option value="2">困難</option></select></label></div>'+
+    '<p class="msg">多位真人時，在同一台裝置輪流操作（紅、藍、綠…）。目標：把全部棋子移到對面三角區。</p>'+
+    '<div class="row" style="justify-content:center"><button id="ck_go">開始遊戲</button></div></div>';
+    bindBack();
+    function fillHum(){var N=+$("#ck_n").value,s=$("#ck_h"),old=+s.value||1;s.innerHTML="";for(var i=1;i<=N;i++)s.add(new Option(i,i));s.value=Math.min(old,N)}
+    fillHum();$("#ck_n").onchange=fillHum;
+    $("#ck_go").onclick=function(){n=+$("#ck_n").value;hum=+$("#ck_h").value;diff=+$("#ck_d").value;start()};
+    $("#ck_go").focus({preventScroll:true});
+  }
+
+  function start(){
+    clearTimeout(timer);
+    seats=SEATS[n];owner={};seats.forEach(function(t,i){owner[t]=i});
+    board={};ids={};
+    seats.forEach(function(t,i){tipCells[t].forEach(function(k,j){board[k]=i;ids[k]=j+1})});
+    turn=0;sel=null;hints={};last=[];over=false;winner=-1;queue=[];asked=0;right=0;fb=null;cur=null;
+    app.innerHTML=topbar("⭐ 星星跳棋")+'<div class="ck"><div class="ckbar"><span id="ck_st"></span><button id="ck_again" class="ghost" style="display:none">再玩一次</button><button id="ck_set" class="ghost" style="display:none">換設定</button></div>'+
+      '<div id="ck_q"></div><svg id="ck_svg" viewBox="-192 -214 384 428" role="img" aria-label="星星跳棋棋盤"></svg></div>';
+    bindBack();
+    $("#ck_again").onclick=start;$("#ck_set").onclick=setup;
+    beginTurn();
+  }
+
+  function moves(k0){
+    var pq=P(k0),own=board[k0],res={},seen={},st=[pq];seen[k0]=1;delete board[k0];
+    D.forEach(function(d){var k=K(pq[0]+d[0],pq[1]+d[1]);if(valid[k]&&board[k]===undefined)res[k]=1});
+    while(st.length){var c=st.pop();
+      for(var i=0;i<6;i++){var d=D[i],m=K(c[0]+d[0],c[1]+d[1]),l=K(c[0]+2*d[0],c[1]+2*d[1]);
+        if(board[m]!==undefined&&valid[l]&&board[l]===undefined&&!seen[l]){seen[l]=1;res[l]=1;st.push([c[0]+2*d[0],c[1]+2*d[1]])}}}
+    board[k0]=own;return res;
+  }
+  function won(p){var g=tipCells[myGoal(p)],mine=0;for(var i=0;i<g.length;i++){var v=board[g[i]];if(v===undefined)return false;if(v===p)mine++}return mine>0}
+
+  /* 回合流程：真人先答題（ask）→ 答對才能走（move）；電腦直接走（ai） */
+  function nextItem(){if(!queue.length)queue=shuf(bank);return queue.pop()}
+  function beginTurn(){
+    if(over)return;
+    sel=null;hints={};fb=null;
+    if(turn>=hum){phase="ai";cur=null;render();timer=setTimeout(ai,n>3?250:450);return}
+    phase="ask";cur=mk(nextItem());render();
+  }
+  function answer(o){
+    if(phase!=="ask")return;
+    var ok=o===cur.a;asked++;if(ok)right++;
+    phase="fb";fb={o:o,ok:ok};render();
+    if(!ok)addWrong(sname||"本機",cur.q,cur.a,o);
+    timer=setTimeout(function(){
+      if(ok){phase="move";fb=null;render();
+        var any=false;for(var k in board)if(board[k]===turn&&Object.keys(moves(k)).length){any=true;break}
+        if(!any)passTurn()}
+      else passTurn();
+    },ok?700:1700);
+  }
+  function passTurn(){turn=(turn+1)%n;beginTurn()}
+
+  function doMove(from,to){
+    var p=board[from];delete board[from];board[to]=p;var id=ids[from];delete ids[from];ids[to]=id;
+    last=[from,to];sel=null;hints={};
+    if(won(p)){over=true;winner=p;phase="over";if(p<hum)awardBadge("checkers","⭐","星星跳棋・獲勝");render();return}
+    passTurn();
+  }
+  function ai(){
+    if(over)return;
+    var p=turn,T=APEX[myGoal(p)],dd=function(c){return dist(c,T)},gi=[],all=[];
+    for(var k in board)if(board[k]===p)gi.push(k);
+    gi.forEach(function(f){Object.keys(moves(f)).forEach(function(t){all.push([f,t])})});
+    if(!all.length){passTurn();return}
+    var inGoal=function(c){return tipOf(c)==myGoal(p)},best=null,bs=-1e9;
+    all.forEach(function(ft){var f=ft[0],t=ft[1],a=P(f),b=P(t),s=dd(a)-dd(b);
+      if(diff==0){s+=Math.random()*9}
+      else{
+        s+=.15*dd(a);if(inGoal(a)&&!inGoal(b))s-=4;
+        if(diff==1)s+=Math.random()*.4;
+        else{
+          delete board[f];board[t]=p;var b2=0;
+          for(var kk in board){if(board[kk]!==p)continue;var c=P(kk);Object.keys(moves(kk)).forEach(function(t2){var g=dd(c)-dd(P(t2));if(g>b2)b2=g})}
+          delete board[t];board[f]=p;s+=.6*b2+Math.random()*.1;
+        }
+      }
+      if(s>bs){bs=s;best=ft}
+    });
+    doMove(best[0],best[1]);
+  }
+  function click(k){
+    if(over||phase!=="move")return;
+    if(board[k]===turn){sel=k;hints=moves(k);render()}
+    else if(sel&&hints[k])doMove(sel,k);
+  }
+
+  function render(){
+    var h="";
+    cells.forEach(function(c){var xy=px(c[0],c[1]),x=xy[0],y=xy[1],k=K(c[0],c[1]),v=board[k],t=tipOf(c),fill="var(--hole)";
+      if(t>=0&&owner[t]!==undefined)fill="color-mix(in srgb,var(--k"+owner[t]+") 22%,var(--hole))";
+      h+='<circle cx="'+x+'" cy="'+y+'" r="'+U*.4+'" fill="'+fill+'" data-k="'+k+'"/>';
+      if(last.indexOf(k)>=0)h+='<circle cx="'+x+'" cy="'+y+'" r="'+U*.47+'" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 3" pointer-events="none"/>';
+      if(v!==undefined)h+='<circle cx="'+x+'" cy="'+y+'" r="'+U*.4+'" fill="var(--k'+v+')" stroke="'+(sel==k?"var(--ink)":"rgba(0,0,0,.25)")+'" stroke-width="'+(sel==k?3:1)+'" data-k="'+k+'"/><circle cx="'+(x-4)+'" cy="'+(y-5)+'" r="4" fill="#fff" opacity=".35" pointer-events="none"/><text x="'+x+'" y="'+y+'" dy=".35em" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" stroke="rgba(0,0,0,.55)" stroke-width="2.5" paint-order="stroke" pointer-events="none">'+ids[k]+'</text>';
+      if(hints[k])h+='<circle cx="'+x+'" cy="'+y+'" r="'+U*.3+'" fill="var(--ok)" opacity=".85" data-k="'+k+'"/>';
+    });
+    var sv=$("#ck_svg");sv.innerHTML=h;sv.style.opacity=(phase==="ask"||phase==="fb")?".45":"1";
+    sv.querySelectorAll("[data-k]").forEach(function(e){e.onclick=function(){click(e.getAttribute("data-k"))}});
+    var dot=function(p){return '<span class="ckdot" style="background:var(--k'+p+')"></span>'};
+    var st;
+    if(over)st="🎉 "+dot(winner)+NAMES[winner]+"方獲勝！"+(winner<hum?"":"（電腦）")+"　答對 "+right+" / "+asked+" 題";
+    else if(phase==="ai")st=dot(turn)+NAMES[turn]+"方（電腦）思考中…";
+    else if(phase==="ask")st=dot(turn)+(hum>1?NAMES[turn]+"方":"你")+"：先答對題目才能下旗";
+    else if(phase==="fb")st=dot(turn)+(fb.ok?"答對了！":"答錯了，這一回合跳過");
+    else st=dot(turn)+(hum>1?NAMES[turn]+"方":"你")+"：選一顆棋子，再點亮起的格子下旗";
+    $("#ck_st").innerHTML=st;
+    $("#ck_again").style.display=$("#ck_set").style.display=over?"":"none";
+    var qb=$("#ck_q");
+    if(phase==="ask"||phase==="fb"){
+      qb.innerHTML='<div class="q" style="font-size:30px;margin:6px 0 10px">'+esc(cur.q)+'</div><div class="opts">'+cur.opts.map(function(o){
+        var cl="";if(fb){if(o===cur.a)cl="ok";else if(o===fb.o)cl="bad"}
+        return '<button class="'+cl+'" data-o="'+esc(o)+'" style="font-size:24px;min-height:64px;padding:10px 6px">'+esc(o)+'</button>'}).join("")+'</div>';
+      qb.querySelectorAll("[data-o]").forEach(function(b){b.onclick=function(){answer(b.getAttribute("data-o"))}});
+      if(phase==="ask"){var f0=qb.querySelector("[data-o]");if(f0)f0.focus({preventScroll:true})}
+    }else qb.innerHTML="";
+  }
+  setup();
+}
+
+/* ===== 倉庫方塊（單人；每次出牌前先答題；匯入自獨立作品）===== */
+function warehouse(){
+  if(bank.length<4){app.innerHTML=topbar("📦 倉庫方塊")+'<p class="msg">「使用中」的題庫至少要 4 題才能玩。</p>';bindBack();return}
+  const TW=10,TH=15,E=id=>document.getElementById(id),TY='OTILSZJTOLIS';
+  const LV=[{gate:6,sub:2,n:[1,4,2,1,1,4,1,1,2,1,4,4]},{gate:7,sub:2,n:[8,1,1,1,5,1,5,2,2,2,1,1]},{gate:8,sub:2,n:[5,1,5,2,3,1,3,1,3,1,3,3]},{gate:9,sub:3,n:[4,2,3,4,1,1,3,6,7,2,1,1]},{gate:10,sub:3,n:[6,5,3,1,6,1,2,1,1,12,1,2]},{gate:11,sub:3,n:[1,2,3,12,1,3,1,8,2,2,3,5]},{gate:12,sub:4,n:[1,5,4,4,15,2,3,3,1,2,6,2]},{gate:13,sub:4,n:[3,1,1,7,3,2,7,1,2,10,2,8]},{gate:14,sub:4,n:[7,1,5,3,3,6,1,1,3,3,10,6]},{gate:15,sub:5,n:[6,1,14,4,5,2,1,1,1,4,2,10]},{gate:15,sub:5,n:[3,3,3,4,2,3,1,9,4,5,3]},{gate:16,sub:5,n:[3,3,3,2,4,5,2,8,8,2,1]},{gate:17,sub:5,n:[2,2,7,5,2,10,3,1,7,2,2]},{gate:18,sub:6,n:[9,2,1,13,3,2,1,3,2,10,1]},{gate:19,sub:6,n:[2,8,2,1,4,2,2,1,12,2,6]},{gate:20,sub:6,n:[11,11,5,1,4,3,1,3,2,2,3]},{gate:21,sub:7,n:[1,1,1,4,4,14,2,10,1,2,5]},{gate:22,sub:7,n:[7,1,7,4,3,8,4,10,4,8,3]},{gate:23,sub:7,n:[2,2,2,3,2,9,10,6,5,8,5]},{gate:24,sub:8,n:[2,8,14,2,1,3,5,3,2,1,3]},{gate:25,sub:8,n:[15,4,5,5,3,5,5,2,4,6,1]},{gate:26,sub:8,n:[7,3,2,1,7,1,1,5,1,7,1]},{gate:27,sub:9,n:[2,2,2,11,1,9,4,5,8,12,3]},{gate:28,sub:9,n:[6,13,2,3,7,1,5,2,3,14,3]},{gate:29,sub:9,n:[2,4,6,3,6,10,17,6,4,1,3]},{gate:30,sub:10,n:[2,2,7,9,2,4,17,7,1,2,5]},{gate:31,sub:10,n:[6,7,3,10,3,21,5,5,8,2,5]},{gate:32,sub:10,n:[21,4,4,1,4,5,1,2,19,19,1]},{gate:33,sub:11,n:[6,2,2,9,2,4,1,2,5,10,17]},{gate:34,sub:11,n:[1,9,5,1,12,2,11,3,11,14,3]},{gate:34,sub:11,n:[6,4,9,9,11,15,4,4,4,2]},{gate:35,sub:11,n:[4,13,17,4,1,4,9,5,13,9]},{gate:36,sub:12,n:[10,2,13,13,3,8,8,11,2,2]},{gate:37,sub:12,n:[1,1,1,17,19,17,1,9,8,9]},{gate:38,sub:12,n:[5,3,5,8,13,7,10,10,10,2]},{gate:39,sub:13,n:[5,14,1,7,19,6,7,6,7,13]},{gate:40,sub:13,n:[20,4,2,20,12,8,2,4,12,4]},{gate:41,sub:13,n:[1,16,1,15,1,14,6,9,1,9]},{gate:42,sub:14,n:[16,13,10,23,13,6,3,10,13,6]},{gate:43,sub:14,n:[9,6,9,18,3,3,16,9,10,3]},{gate:44,sub:14,n:[17,5,11,7,5,4,6,12,5,6]},{gate:45,sub:15,n:[6,9,7,16,1,16,13,6,16,3]},{gate:46,sub:15,n:[12,12,6,26,6,2,20,8,14,26]},{gate:47,sub:15,n:[17,4,10,11,4,14,7,11,1,14]},{gate:48,sub:16,n:[4,11,4,7,11,7,8,1,21,25]},{gate:49,sub:16,n:[16,3,13,8,17,9,8,13,4,4]},{gate:50,sub:16,n:[2,13,11,2,34,12,9,12,12,2]},{gate:51,sub:17,n:[25,9,10,1,17,19,9,7,9,6]},{gate:52,sub:17,n:[18,13,1,18,17,16,1,4,34,4]},{gate:53,sub:17,n:[11,1,1,18,11,23,4,23,6,13]},{gate:53,sub:17,n:[8,1,9,9,9,16,26,10,9]},{gate:54,sub:18,n:[11,14,11,22,14,14,7,15,7]},{gate:55,sub:18,n:[8,12,8,7,8,20,4,12,23]},{gate:56,sub:18,n:[17,2,15,2,32,5,2,17,3]},{gate:57,sub:19,n:[3,18,33,28,18,3,36,3,18]},{gate:58,sub:19,n:[19,4,12,5,11,16,7,7,23]},{gate:59,sub:19,n:[7,7,44,6,1,7,1,51,39]},{gate:60,sub:20,n:[19,19,12,5,5,29,31,19,12]},{gate:61,sub:20,n:[23,14,36,48,11,2,11,2,11]},{gate:62,sub:20,n:[14,10,9,29,5,4,5,28,29]},{gate:63,sub:21,n:[3,27,16,7,3,16,10,3,10]},{gate:64,sub:21,n:[5,34,5,22,30,12,1,12,12]},{gate:65,sub:21,n:[9,18,18,11,20,10,1,8,16]},{gate:66,sub:22,n:[16,8,27,24,1,18,8,15,34]},{gate:67,sub:22,n:[18,27,18,21,44,45,22,1,4]},{gate:68,sub:22,n:[14,5,14,13,32,22,1,31,3]},{gate:69,sub:23,n:[25,4,16,30,15,29,24,11,14]},{gate:70,sub:23,n:[42,14,23,26,2,28,39,2,5]},{gate:71,sub:23,n:[2,26,14,2,16,16,69,69,53]},{gate:72,sub:24,n:[21,18,3,37,12,39,12,30,57]},{gate:72,sub:24,n:[16,31,24,16,1,37,24,1]},{gate:73,sub:24,n:[15,11,29,36,36,10,8,29]},{gate:74,sub:24,n:[1,15,20,56,17,35,1,1]},{gate:75,sub:25,n:[46,75,5,46,20,41,5,24]},{gate:76,sub:25,n:[16,53,23,31,3,3,34,4]},{gate:77,sub:25,n:[36,48,51,63,29,26,3,48]},{gate:78,sub:26,n:[22,1,31,1,26,23,33,54]},{gate:79,sub:26,n:[45,53,59,11,15,19,35,15]},{gate:80,sub:26,n:[14,27,8,39,39,38,46,7]},{gate:81,sub:27,n:[5,64,32,10,44,34,7,69]},{gate:82,sub:27,n:[26,70,11,15,17,56,12,23]},{gate:83,sub:27,n:[45,11,38,8,16,78,10,9]},{gate:84,sub:28,n:[78,37,10,65,27,20,55,74]},{gate:85,sub:28,n:[40,38,14,21,3,68,13,28]},{gate:86,sub:28,n:[54,11,84,9,6,40,25,35]},{gate:87,sub:29,n:[19,69,58,84,57,87,68,50]},{gate:88,sub:29,n:[91,28,71,88,83,37,62,61]},{gate:89,sub:29,n:[42,55,22,27,85,83,16,40]},{gate:90,sub:30,n:[52,31,63,59,32,42,28,75]},{gate:91,sub:30,n:[6,15,13,82,19,77,51,52]},{gate:91,sub:30,n:[55,26,22,18,58,69,37]},{gate:92,sub:30,n:[94,7,70,42,69,92,7]},{gate:93,sub:31,n:[48,17,24,86,79,21,64]},{gate:94,sub:31,n:[13,89,93,36,32,74,1]},{gate:95,sub:31,n:[33,76,35,45,1,10,51]},{gate:96,sub:32,n:[45,67,12,9,9,78,77]},{gate:97,sub:32,n:[99,27,21,3,39,76,25]},{gate:98,sub:32,n:[58,8,86,43,16,94,32]},{gate:99,sub:33,n:[37,62,85,64,23,63,86]},{gate:100,sub:33,n:[8,18,43,92,63,85,73]}];
+  let ftimer=null,qtimer=null,qOpen=false,okN=0,queue=[];
+  const pkey='wh_lv_'+(sname||'guest');
+  app.innerHTML=topbar("📦 倉庫方塊")+`<div class="wh" id="wh_main"><div id="wh_info"></div><div id="wh_msg"></div>
+<div class="whstage"><section class="whpan"><div class="whgoal">目標 <b id="wh_gn">8</b> 格</div><div class="whgw" id="wh_gw"><canvas id="wh_tc"></canvas></div></section>
+<section class="whpan"><div class="whct" id="wh_cnt">卡牌</div><div class="whcar"><button class="wharr" id="wh_pv" aria-label="上一張">◀</button><div id="wh_cardwrap"></div><button class="wharr" id="wh_nx" aria-label="下一張">▶</button></div><div class="whbar"><button class="whb whgo" id="wh_play">出牌</button></div></section></div>
+<div class="whbar"><button class="whb" id="wh_re">重新開始</button><button class="whb" id="wh_next" style="display:none">下一關 ▶</button></div>
+<details class="whrules"><summary>遊戲規則</summary>每次出牌前，要先答對一題題庫的題目，答錯這張牌就不會打出去。選一張卡牌，卡牌上的數字會加到小倉庫的總和，總和是幾，就有幾格綠色小格子被填滿。總和剛好等於目標，就過關。紅色卡牌可以扣掉它的數字；綠色卡牌可以把上一張出的卡牌取回。總和太多又沒辦法補救時，這關會重新開始。</details></div><div id="wh_q" class="whq"></div>`;
+  bindBack();
+  cleanup=function(){clearTimeout(ftimer);clearTimeout(qtimer);removeEventListener('keydown',kd);removeEventListener('resize',draw)};
+  const nextItem=()=>{if(!queue.length)queue=shuf(bank);return queue.pop()};
+  function request(i){
+    if(!G||G.won||G.fail||qOpen)return;
+    const c=G.cards[i];if(!c||c.used)return;
+    if(c.sp=='G'&&!G.hist.length)return say('還沒有可以取回的卡牌');
+    const q=mk(nextItem()),ov=E('wh_q');qOpen=true;
+    ov.innerHTML='<div class="whqc"><div class="whqt">出牌前，先答對這一題</div><div class="q" style="font-size:30px;margin:6px 0 12px">'+esc(q.q)+'</div><div class="opts">'+q.opts.map(o=>'<button data-o="'+esc(o)+'" style="font-size:24px;min-height:64px;padding:10px 6px">'+esc(o)+'</button>').join('')+'</div></div>';
+    ov.style.display='flex';E('wh_main').inert=true;
+    const bs=ov.querySelectorAll('[data-o]');let lock=false;
+    bs[0].focus({preventScroll:true});
+    bs.forEach(b=>{b.onclick=()=>{if(lock)return;lock=true;const o=b.getAttribute('data-o'),ok=o===q.a;
+      b.classList.add(ok?'ok':'bad');if(!ok){bs.forEach(x=>{if(x.getAttribute('data-o')===q.a)x.classList.add('ok')});addWrong(sname||'本機',q.q,q.a,o)}else okN++;
+      qtimer=setTimeout(()=>{ov.style.display='none';ov.innerHTML='';qOpen=false;E('wh_main').inert=false;
+        if(ok)play(i);else say('答錯了，這張牌沒有打出去，再選一張牌試試');
+        const pb=E('wh_play');if(pb)pb.focus({preventScroll:true})},ok?500:1500)}});
+  }
+  let G;
+function load(i){const L=LV[i];G={lv:i,cur:0,S:0,hist:[],won:false,fail:false,cards:L.n.map((n,k)=>({t:TY[k],n,sp:0,used:false})).concat([{t:'R',n:L.sub,sp:'R',used:false},{t:'G',n:0,sp:'G',used:false}])};
+ E('wh_next').style.display='none';hand();say(`目標：把小倉庫湊到 ${L.gate} 格`)}
+const av=()=>G.cards.map((c,i)=>c.used?-1:i).filter(i=>i>=0);
+function face(c){if(c.sp=='G')return'<div class="whbig">↩</div><b style="font-size:30px">取回</b><small>上一張卡牌</small>';
+ const n=c.n,sz=n<=20?26:n<=50?13:8,per=n<=20?5:10,cs=Array.from({length:n},(_,i)=>`<i style="width:${sz}px;height:${sz}px;background:${c.sp=='R'?'#d9534f':['#27b4e8','#ffc21a','#a66bf0','#4cc24f'][Math.floor(i/per)%4]}"></i>`).join('');
+ return`<div class="whcells" style="width:${per*(sz+4)}px">${cs}</div><b>${c.sp=='R'?'−':''}${c.n}</b>${c.sp=='R'?'<small>扣除</small>':''}`}
+function hand(dir){const a=av();if(!a.length){E('wh_cardwrap').innerHTML='<div class="whempty">沒有卡牌了</div>';E('wh_cnt').textContent='卡牌 0';return}
+ if(G.cards[G.cur].used){const nx=a.find(i=>i>G.cur);G.cur=nx!=null?nx:a[0]}
+ const c=G.cards[G.cur];E('wh_cnt').textContent=`卡牌 ${a.indexOf(G.cur)+1} / ${a.length}`;
+ E('wh_cardwrap').innerHTML=`<div class="whcard ${c.sp||''} ${dir?'s'+dir:''}">${face(c)}</div>`}
+function nav(d){const a=av();if(a.length<2||G.won)return;G.cur=a[(a.indexOf(G.cur)+d+a.length)%a.length];hand(d>0?'r':'l')}
+let sx=null;const cwp=E('wh_cardwrap');cwp.addEventListener('pointerdown',e=>{sx=e.clientX});cwp.addEventListener('pointercancel',()=>{sx=null});
+cwp.addEventListener('pointerup',e=>{if(sx==null)return;if(Math.abs(e.clientX-sx)>40)nav(e.clientX<sx?1:-1);else request(G.cur);sx=null});
+E('wh_pv').onclick=()=>nav(-1);E('wh_nx').onclick=()=>nav(1);E('wh_play').onclick=()=>request(G.cur);
+function play(i){if(G.won||G.fail)return;const c=G.cards[i],g=LV[G.lv].gate;if(!c||c.used)return;
+ if(c.sp=='G'){if(!G.hist.length)return say('還沒有可以取回的卡牌');const o=G.hist.pop();G.S-=o.d;o.c.used=false}
+ else if(c.sp=='R'){const d=Math.min(c.n,G.S);G.S-=d;G.hist.push({c,d:-d})}
+ else{G.S+=c.n;G.hist.push({c,d:c.n})}
+ c.used=true;const S=G.S;hand();
+ if(S==g){G.won=true;if(G.lv+1>(+ls(pkey)||0))ls(pkey,String(G.lv+1));if(G.lv==9)awardBadge('warehouse10','📦','倉庫方塊・通過第 10 關');if(G.lv==LV.length-1)awardBadge('warehouse100','📦','倉庫方塊・100 關全部通關');say(G.lv==LV.length-1?`🏆 剛好 ${g}！全部通關！`:`🎉 剛好 ${g}！過關！`,1);if(G.lv<LV.length-1)E('wh_next').style.display='inline-block';return}
+ if(S>g){const has=t=>G.cards.some(x=>x.sp==t&&!x.used);
+  if(has('R')||(has('G')&&G.hist.length))return say('⚠ 太多了！可以用紅色卡扣掉，或用綠色卡取回');
+  G.fail=true;say('💥 太多了，沒辦法補救，再試一次！');ftimer=setTimeout(()=>load(G.lv),1800);return}
+ say(c.sp=='G'?'↩ 已取回上一張卡牌':c.sp=='R'?'➖ 已扣掉':'✔ 已放進小倉庫',1)}
+function say(t,ok){const m=E('wh_msg');m.textContent=t;m.className=ok?'ok':'';draw()}
+function draw(){if(!G)return;const L=LV[G.lv],cv=E('wh_tc'),c=cv.getContext('2d'),d=devicePixelRatio||1,cw=cv.clientWidth,ch=cv.clientHeight,z=Math.min(cw/TW,ch/TH),S=G.S;
+ if(cv.width!=Math.round(cw*d)){cv.width=Math.round(cw*d);cv.height=Math.round(ch*d)}
+ c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.setTransform(d*z,0,0,d*z,0,0);
+ for(let y=0;y<TH;y++)for(let x=0;x<TW;x++){c.fillStyle=(x+y)&1?'#dfbd84':'#e8c994';c.fillRect(x,y,1,1)}
+ for(let k=0;k<150;k++){const x=k%TW,y=(k-x)/TW;
+  if(k<S){c.fillStyle=k<L.gate?'#2f9e5b':'#e8554e';c.beginPath();c.roundRect(x+.08,y+.08,.84,.84,.15);c.fill();c.fillStyle='rgba(255,255,255,.3)';c.fillRect(x+.16,y+.14,.68,.12)}
+  else if(k<L.gate){c.fillStyle='rgba(47,158,91,.2)';c.beginPath();c.roundRect(x+.08,y+.08,.84,.84,.15);c.fill();c.strokeStyle='rgba(47,158,91,.55)';c.lineWidth=.05;c.stroke()}}
+ c.save();c.setLineDash([.5,.35]);c.strokeStyle='#ff6fae';c.lineWidth=.14;c.beginPath();c.moveTo(TW/2,0);c.lineTo(TW/2,TH);c.stroke();c.restore();
+ c.font='bold 3.4px sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineWidth=.25;c.strokeStyle='rgba(20,60,30,.7)';c.strokeText(S,TW/2,TH/2);c.fillStyle='#fff';c.fillText(S,TW/2,TH/2);
+ E('wh_gn').textContent=L.gate;E('wh_info').innerHTML=`<span>關卡<b>${G.lv+1} / ${LV.length}</b></span><span>總和<b>${S}</b></span><span>答對<b>${okN}</b></span>`}
+
+E('wh_re').onclick=()=>{if(!qOpen)load(G.lv)};E('wh_next').onclick=()=>{if(!qOpen)load(G.lv+1)};
+function kd(e){if(qOpen||!G)return;var tg=e.target&&e.target.tagName;
+ if(e.key=='r'||e.key=='R')load(G.lv);else if(e.key=='ArrowLeft')nav(-1);else if(e.key=='ArrowRight')nav(1);
+ else if((e.key=='Enter'||e.key==' ')&&tg!='BUTTON'&&tg!='SELECT'&&tg!='INPUT'){e.preventDefault();request(G.cur)}}
+addEventListener('keydown',kd);addEventListener('resize',draw);
+for(let r=0;r<TH;r++){const s=document.createElement('span');s.className='whrl '+(r%2?'whr':'whl');s.textContent=r+1;s.style.top=`calc(4px + (100% - 8px) * ${(r+.5)/TH})`;E('wh_gw').appendChild(s)}
+
+  load(Math.min(LV.length-1,+ls(pkey)||0));
 }
 
 /* ===== 魯濱遜漂流記（單人卡牌生存，匯入自獨立作品）===== */
