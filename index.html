@@ -22,7 +22,7 @@ button:disabled{opacity:.45}
 .game{text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);padding:18px}
 .game b{display:block;font-size:22px;margin-bottom:4px}.game span{color:var(--mute);font-size:15px;font-weight:400}
 .bdg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 12px;margin:0 0 12px;font-size:16px}.bdg .bd{font-size:28px;line-height:1}.bdg .mute{color:var(--mute);font-size:14px}.bdgtoast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:var(--pri);color:#fff;border-radius:999px;padding:10px 18px;font-weight:700;z-index:99;box-shadow:0 4px 14px rgba(0,0,0,.3);animation:bdgin .4s}.bdgtoast span{font-size:24px}@keyframes bdgin{from{transform:translate(-50%,-30px);opacity:0}}
-.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}.top .sp{flex:1}
+.top{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px}.top button{white-space:nowrap;flex:0 0 auto}.top .sp{flex:1}
 .q{font-size:44px;text-align:center;margin:18px 0;font-weight:700;word-break:break-all}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .opts button{background:var(--card);color:var(--ink);border:3px solid var(--line);font-size:32px;padding:18px 8px;min-height:84px}
@@ -333,6 +333,34 @@ button.wharr{width:52px;height:84px;border:0;border-radius:16px;background:#fff;
 .whq{display:none;position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 .whqc{background:var(--card);color:var(--ink);border-radius:20px;padding:18px;width:100%;max-width:640px}.whqt{text-align:center;color:var(--mute);font-weight:700}
 @media(max-width:760px){.whstage{grid-template-columns:1fr}}
+/* ===== 學生角色選擇與冒險地圖 ===== */
+.zx-avg{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:10px;margin:12px 0}
+.zx-avb{font-size:46px;line-height:1;padding:12px 0;background:var(--card);color:var(--ink);border:3px solid var(--line);min-height:84px}
+.zx-avb[aria-pressed="true"]{border-color:var(--pri);background:var(--pri);transform:scale(1.06)}
+.zx-mpst{min-height:34px;text-align:center;font-weight:700;margin:2px 0 8px}
+.zx-mpw{display:flex;justify-content:center}
+.zx-mp{--t:min(48px,calc((100vw - 56px) / 15));position:relative;display:grid;grid-template-columns:repeat(15,var(--t));grid-auto-rows:var(--t);border:4px solid var(--line);border-radius:14px;overflow:hidden;background:#b4dc97;touch-action:none;user-select:none}
+.zx-mpc{display:flex;align-items:center;justify-content:center;font-size:calc(var(--t) * .72);line-height:1;color:#000}
+.zx-mpc.g0{background:#bfe3a3}.zx-mpc.g1{background:#b4dc97}.zx-mpc.w{background:#6bb7e8}
+.zx-mpc.ic{background:radial-gradient(circle,#fff6c8 0 52%,#f4c542 53% 66%,transparent 67%),#b4dc97;animation:mpp 1.6s ease-in-out infinite}
+@keyframes mpp{50%{transform:scale(1.1)}}
+.zx-mpp{position:absolute;left:0;top:0;width:var(--t);height:var(--t);display:flex;align-items:center;justify-content:center;font-size:calc(var(--t) * .8);line-height:1;transform:translate(calc(var(--t) * var(--x)),calc(var(--t) * var(--y)));transition:transform .12s linear;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35));pointer-events:none}
+.zx-dpad{display:grid;grid-template-columns:repeat(3,76px);grid-template-rows:repeat(2,76px);gap:8px;justify-content:center;margin:14px 0}
+.zx-dpad button{font-size:30px;padding:0;min-height:76px;touch-action:none}.zx-dpad .u{grid-column:2;grid-row:1}.zx-dpad .l{grid-column:1;grid-row:2}.zx-dpad .d{grid-column:2;grid-row:2}.zx-dpad .r{grid-column:3;grid-row:2}
+@media(prefers-reduced-motion:reduce){.zx-mpc.ic{animation:none}.zx-mpp{transition:none}}
+/* ===== 射飛鏢 ===== */
+.zx-dtb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}.zx-dsc{background:var(--card);border:3px solid var(--line);border-radius:14px;padding:8px 12px;text-align:center}.zx-dsc.on{border-color:var(--pri);box-shadow:0 0 0 3px var(--pri)}
+.zx-dn{display:block;font-size:44px;font-weight:800;line-height:1.1}.zx-dsc small{display:block;font-size:20px;letter-spacing:4px;min-height:26px}
+.zx-dmsg{min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:20px;margin:4px 0}
+#d_cv{display:block;width:100%;max-width:760px;aspect-ratio:800/640;margin:0 auto;border:4px solid var(--line);border-radius:14px;touch-action:manipulation}
+.zx-dthrow{min-height:76px;font-size:26px;padding:0 32px;width:min(100%,460px);margin-top:12px}
+.zx-dround{text-align:center;font-weight:800;font-size:20px;margin:4px 0 8px}
+.zx-dcells{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;max-width:260px;margin:8px auto 4px;min-height:24px}
+.zx-dcells i{aspect-ratio:1;border-radius:4px;background:rgba(0,0,0,.14);box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
+#d_g0 i.f{background:#e74c3c}#d_g1 i.f{background:#3b82f6}#d_g0 i.n{background:#ff9f43;animation:dpop .35s}#d_g1 i.n{background:#7fb3ff;animation:dpop .35s}
+.zx-dcells i.g{outline:3px solid #f4c542;outline-offset:1px;position:relative}.zx-dcells i.g::after{content:"🏁";position:absolute;right:-3px;top:-16px;font-size:14px}
+@keyframes dpop{from{transform:scale(.3)}}
+@media(prefers-reduced-motion:reduce){.zx-dcells i.n{animation:none}}
 </style>
 </head>
 <body>
@@ -405,6 +433,176 @@ function roleSel(){
 function switchBtn(){return '<button class="ghost" id="zt">注音：'+(zon?"開":"關")+'</button><button class="ghost" id="sw">切換身分</button>'}
 function bindSwitch(){$("#sw").onclick=function(){role=null;ls("role_v1","");go(roleSel)};$("#zt").onclick=function(){zon=!zon;ls("zy_v1",zon?"1":"0");go(home)}}
 
+/* ===== 學生：選角色 → 冒險地圖（走到遊戲圖示就進入；原本的清單仍可用）===== */
+var zx_homeMode="map",zx_mapPos=null,zx_mapLast=null;
+var zx_AVS=["🧒","👦","👧","🧑‍🚀","🧙","🧙‍♀️","🦸","🦸‍♀️","🧚","🧝","🥷","🤴","👸","🐱","🐶","🐰","🦊","🐼","🐯","🦁","🐵","🐸","🦄","🐲"];
+var zx_MAP_ROWS=["TTTTTTTTTTTTTTT","T.C...T..J..K.T","T...T.....T...T","T.A...ww....G.T","T..T..ww..T...T","T.....B...I...T","T.T.......T.H.T","T...E..L....T.T","T.D...T....F..T","T..T......T...T","TTTTTTTTTTTTTTT"];
+var zx_MAP_G={A:["⚔️","國字勇者",function(){go(rpg)}],B:["🏹","射飛鏢 20 局",function(){go(zx_darts)}],C:["🃏","翻牌配對",function(){go(memory)}],D:["🏝️","魯濱遜漂流記",function(){go(robinson)}],E:["🎨","白板",function(){go(whiteboard)}],F:["🎣","老漁夫釣魚",function(){go(fishGame)}],G:["🔧","水管工",function(){zx_launch("水管工",function(){return pipeGame},"pipe-game.js")}],H:["🧱","數字積木建築師",function(){zx_launch("數字積木建築師",function(){return numBlocks},"num-blocks.js")}],I:["🖌️","國字小書法家",function(){zx_launch("國字小書法家",function(){return calligraphyGame},"calligraphy-game.js")}],J:["⭐","星星跳棋",function(){go(checkers)}],K:["📦","倉庫方塊",function(){go(warehouse)}],L:["🙋","多人連線",function(){go(join)}]};
+function zx_avatarGet(){return ls("avatar_v1_"+sname)||""}
+function zx_avatarPick(){
+  var cur=zx_avatarGet();
+  app.innerHTML='<div class="top"><h1 style="margin:0" class="nz">選擇你的角色</h1><div class="sp"></div>'+switchBtn()+'</div><p class="sub nz">挑一個喜歡的外表，然後進入冒險地圖！</p><div class="zx-avg">'+zx_AVS.map(function(a){return '<button class="zx-avb" data-a="'+a+'" aria-label="角色 '+a+'" aria-pressed="'+(a===cur)+'">'+a+'</button>'}).join("")+'</div><div class="row" style="justify-content:center"><button id="av_go"'+(cur?"":" disabled")+'>進入地圖 ▶</button></div>';
+  bindSwitch();var pick=cur;
+  app.querySelectorAll(".zx-avb").forEach(function(b){b.onclick=function(){pick=b.getAttribute("data-a");app.querySelectorAll(".zx-avb").forEach(function(x){x.setAttribute("aria-pressed",x===b)});$("#av_go").disabled=false}});
+  $("#av_go").onclick=function(){if(!pick)return;ls("avatar_v1_"+sname,pick);zx_homeMode="map";go(home)};
+  var f=app.querySelector('.zx-avb[aria-pressed="true"]')||app.querySelector(".zx-avb");if(f)f.focus({preventScroll:true});
+}
+function zx_mapHome(){
+  var W=15,H=zx_MAP_ROWS.length,av=zx_avatarGet(),busy=false,timer=null,hold=null;
+  if(!zx_mapPos)zx_mapPos={x:7,y:6};
+  var cells="";
+  for(var y=0;y<H;y++)for(var x=0;x<W;x++){var c=zx_MAP_ROWS[y].charAt(x);
+    if(c==="T")cells+='<div class="zx-mpc g0">🌳</div>';
+    else if(c==="w")cells+='<div class="zx-mpc w"></div>';
+    else if(zx_MAP_G[c])cells+='<div class="zx-mpc ic" title="'+zx_MAP_G[c][1]+'">'+zx_MAP_G[c][0]+'</div>';
+    else cells+='<div class="zx-mpc g'+((x+y)%2)+'"></div>'}
+  app.innerHTML='<div class="top"><h1 style="margin:0">'+av+' '+nz(sname)+'</h1><div class="sp"></div><button class="ghost" id="mp_av">😀 換造型</button><button class="ghost" id="mp_ls">📋 清單</button>'+switchBtn()+'</div>'+badgeStrip()+
+    '<div class="zx-mpst nz" id="mp_st"></div><div class="zx-mpw"><div class="zx-mp" role="application" aria-label="冒險地圖：用方向鍵或下方按鈕移動，走到遊戲圖示就進入遊戲">'+cells+'<div class="zx-mpp" id="mpp">'+av+'</div></div></div>'+
+    '<div class="zx-dpad"><button class="u" data-d="0,-1" aria-label="上">▲</button><button class="l" data-d="-1,0" aria-label="左">◀</button><button class="d" data-d="0,1" aria-label="下">▼</button><button class="r" data-d="1,0" aria-label="右">▶</button></div>';
+  bindSwitch();
+  $("#mp_av").onclick=function(){go(zx_avatarPick)};$("#mp_ls").onclick=function(){zx_homeMode="list";go(home)};
+  function at(x,y){return zx_MAP_ROWS[y]?zx_MAP_ROWS[y].charAt(x):"T"}
+  function place(){var m=$("#mpp");m.style.setProperty("--x",zx_mapPos.x);m.style.setProperty("--y",zx_mapPos.y);
+    var near="";[[0,0],[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){var g=zx_MAP_G[at(zx_mapPos.x+d[0],zx_mapPos.y+d[1])];if(g&&!near)near=g[0]+" "+g[1]});
+    $("#mp_st").textContent=near?"靠近了："+near+"（走上去就進入遊戲）":"用方向鍵或下方按鈕移動，走到遊戲圖示就進入遊戲"}
+  function step(dx,dy){if(busy)return;var nx=zx_mapPos.x+dx,ny=zx_mapPos.y+dy,c=at(nx,ny);if(c==="T"||c==="w")return;
+    zx_mapLast={x:zx_mapPos.x,y:zx_mapPos.y};zx_mapPos={x:nx,y:ny};place();
+    var g=zx_MAP_G[c];if(g){busy=true;stop();$("#mp_st").textContent="進入："+g[0]+" "+g[1]+"…";
+      timer=setTimeout(function(){zx_mapPos=zx_mapLast;g[2]()},450)}}
+  function stop(){clearInterval(hold);hold=null}
+  app.querySelectorAll(".zx-dpad button").forEach(function(b){var d=b.getAttribute("data-d").split(",").map(Number);
+    b.addEventListener("pointerdown",function(e){e.preventDefault();stop();step(d[0],d[1]);hold=setInterval(function(){step(d[0],d[1])},170)});
+    ["pointerup","pointerleave","pointercancel"].forEach(function(t){b.addEventListener(t,stop)});
+    b.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();step(d[0],d[1])}})});
+  function kd(e){var t=e.target&&e.target.tagName;if(t==="INPUT"||t==="TEXTAREA"||t==="SELECT")return;
+    var k={ArrowUp:[0,-1],w:[0,-1],W:[0,-1],ArrowDown:[0,1],s:[0,1],S:[0,1],ArrowLeft:[-1,0],a:[-1,0],A:[-1,0],ArrowRight:[1,0],d:[1,0],D:[1,0]}[e.key];
+    if(k){e.preventDefault();step(k[0],k[1])}}
+  document.addEventListener("keydown",kd);
+  cleanup=function(){document.removeEventListener("keydown",kd);stop();clearTimeout(timer)};
+  place();
+}
+
+/* ===== 射飛鏢（20 局）：右邊數值棒定高低、下面數值棒定左右，按鈕停住數值；每局目標不同，對手是電腦 ===== */
+function zx_darts(){
+  var CW=800,CH=640,CX=340,CY=250,R=200,RANGE=R*1.12,VAL=[1,2,5,10,20,30];
+  var COL=["#34495e","#ecf0f1","#2f8f5b","#f1e4c3","#d9432f","#ffd23f"];
+  var DIFF=[["簡單",2.6,.36],["普通",1.9,.24],["困難",1.35,.14]];
+  var TARGETS=[10,10,12,12,13,15,17,19,20,20,20,23,25,27,29,30,35,40,45,50],round=0,wins=[0,0];
+  var diff=1,rem,turn,left,snap,phase,vv,hh,vlock,hlock,stuck,fly,popup,msg,raf=null,timers=[],t0=0,vph=0,hph=0,cv,g;
+  var later=function(f,ms){var t=setTimeout(f,ms);timers.push(t)};
+  cleanup=function(){cancelAnimationFrame(raf);timers.forEach(clearTimeout);timers=[];document.removeEventListener("keydown",kd)};
+  function kd(e){var t=e.target&&e.target.tagName;if((e.key===" "||e.key==="Enter")&&t!=="BUTTON"&&t!=="INPUT"&&t!=="SELECT"){e.preventDefault();press()}}
+  function setup(){
+    cleanup();
+    app.innerHTML=topbar("🏹 射飛鏢・20 局")+'<div class="card"><p class="msg nz" style="margin-top:0">一共 <b>20 局</b>，每一局的目標數字都不一樣（10、10、12……最後一局 50）。每回合射 3 支飛鏢，把射中的分數加起來，<b>剛好湊到目標數字，就贏下這一局！</b>超過目標就「爆掉」，這回合的分數不算。<br>靶上<b>越靠中間分數越高</b>，最外圈只有 1 分。20 局結束，贏比較多局的人獲勝。</p><p class="msg nz">只有一個按鈕：第一下停住右邊的「高低」棒，第二下停住下面的「左右」棒，飛鏢就射出去。</p><div class="row" style="justify-content:center">'+DIFF.map(function(d,i){return '<button class="'+(i===diff?'':'ghost')+'" data-d="'+i+'">'+d[0]+'</button>'}).join("")+'</div><div class="row" style="justify-content:center"><button id="d_go">開始比賽</button></div></div>';
+    bindBack();
+    app.querySelectorAll("[data-d]").forEach(function(b){b.onclick=function(){diff=+b.getAttribute("data-d");app.querySelectorAll("[data-d]").forEach(function(x){x.className=+x.getAttribute("data-d")===diff?"":"ghost"})}});
+    $("#d_go").onclick=play;$("#d_go").focus({preventScroll:true});
+  }
+  function play(){
+    round=0;wins=[0,0];rem=[TARGETS[0],TARGETS[0]];turn=0;stuck=[];fly=null;popup=null;
+    app.innerHTML=topbar("🏹 射飛鏢・"+DIFF[diff][0])+'<div class="zx-dround nz" id="d_rnd"></div><div class="zx-dtb"><div class="zx-dsc" id="d_p"><b>🙋 你</b><span class="zx-dn" id="d_r0"></span><div class="zx-dcells" id="d_g0" role="img"></div><small id="d_k0"></small></div><div class="zx-dsc" id="d_c"><b>🤖 電腦</b><span class="zx-dn" id="d_r1"></span><div class="zx-dcells" id="d_g1" role="img"></div><small id="d_k1"></small></div></div><div class="zx-dmsg nz" id="d_msg" role="status" aria-live="polite"></div><canvas id="d_cv" role="img" aria-label="飛鏢靶：越靠中間分數越高；右邊是高低數值棒，下面是左右數值棒"></canvas><div class="row" style="justify-content:center" id="d_ctl"><button class="zx-dthrow" id="d_btn"></button></div>';
+    bindBack();cv=$("#d_cv");var dpr=Math.min(2,window.devicePixelRatio||1);cv.width=CW*dpr;cv.height=CH*dpr;g=cv.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);
+    $("#d_btn").onclick=press;document.addEventListener("keydown",kd);
+    startTurn(0);t0=performance.now();loop(t0);
+  }
+  function setMsg(t){msg=t;var m=$("#d_msg");if(m)m.textContent=t}
+  function grid(w){var T=TARGETS[round],tot=T-rem[w],prev=(turn===w&&phase!=="over"&&phase!=="roundend")?T-snap:tot,h="";
+    for(var k=0;k<T;k++)h+='<i class="'+(k<prev?"f":k<tot?"n":"")+(k===T-1?" g":"")+'"></i>';
+    var e=$("#d_g"+w);e.innerHTML=h;e.setAttribute("aria-label",(w?"電腦":"你")+"已湊到 "+tot+"，目標 "+T)}
+  function ui(){var T=TARGETS[round];$("#d_rnd").textContent="第 "+(round+1)+" / "+TARGETS.length+" 局　目標："+T+"　戰績　你 "+wins[0]+"：電腦 "+wins[1];
+    [0,1].forEach(function(w){$("#d_r"+w).textContent=rem[w]===0?"達成！":"還差 "+rem[w];grid(w)});
+    [0,1].forEach(function(w){var k=$("#d_k"+w);k.textContent=(turn===w&&phase!=="over")?"●".repeat(left)+"○".repeat(3-left):""});
+    $("#d_p").classList.toggle("on",turn===0&&phase!=="over");$("#d_c").classList.toggle("on",turn===1&&phase!=="over");
+    var b=$("#d_btn");if(!b)return;b.disabled=!(phase==="v"||phase==="h");
+    b.textContent=phase==="v"?"① 停住「高低」":phase==="h"?"② 停住「左右」":phase==="cpu"?"電腦回合…":phase==="roundend"?"下一局準備中…":"飛鏢飛行中…"}
+  function startTurn(w){turn=w;left=3;snap=rem[w];stuck=[];nextDart()}
+  function nextDart(){fly=null;ui();
+    if(turn===0){phase="v";vlock=hlock=null;vph=Math.random();hph=Math.random();t0=performance.now();setMsg("輪到你！按按鈕，停住右邊的數值棒。");ui()}
+    else{phase="cpu";setMsg("電腦準備射飛鏢…");ui();later(cpuThrow,900)}}
+  var tri=function(t,period,ph){var p=((t/1000)/period+ph)%1;return p<.5?-1+4*p:3-4*p};
+  function press(){
+    if(phase==="v"){vlock=vv;phase="h";ui();setMsg("再按一次，停住下面的數值棒。")}
+    else if(phase==="h"){hlock=hh;phase="fly";ui();shoot(CX+hlock*RANGE,CY+vlock*RANGE,0)}}
+  function cpuThrow(){
+    var rv=rem[1],best=0;VAL.forEach(function(v,i){if(v<=rv)best=i});
+    var rmid=best===VAL.length-1?0:R*(VAL.length-best-.5)/VAL.length;
+    var tx=CX,ty=CY-rmid,s=R*DIFF[diff][2],gs=function(){return(Math.random()+Math.random()+Math.random()-1.5)*1.6};
+    phase="fly";ui();shoot(tx+gs()*s,ty+gs()*s,1)}
+  function shoot(tx,ty,w){fly={sx:CX,sy:478-100,tx:tx,ty:ty,t:performance.now(),w:w}}
+  function value(x,y){var d=Math.hypot(x-CX,y-CY);if(d>R)return 0;return VAL[Math.min(VAL.length-1,Math.floor((R-d)/(R/VAL.length)))]}
+  function land(f){
+    var v=value(f.tx,f.ty);stuck.push({x:f.tx,y:f.ty,w:f.w});popup={x:f.tx,y:f.ty,t:performance.now(),txt:v?"+"+v:"沒中"};fly=null;
+    var who=f.w===0?"你":"電腦",nr=rem[f.w]-v;
+    if(nr<0){rem[f.w]=snap;ui();setMsg(who+"射中 "+v+" 分，但超過了！爆掉了，這回合分數作廢。");later(function(){endTurn()},1700);return}
+    rem[f.w]=nr;ui();
+    if(nr===0){finish(f.w);return}
+    left--;setMsg(who+(v?"射中 "+v+" 分！還剩 "+nr+" 分。":"沒有射中靶。"));
+    if(left<=0)later(endTurn,1400);else later(nextDart,1100)}
+  function endTurn(){var n=1-turn;stuck=[];startTurn(n)}
+  function finish(w){phase="roundend";wins[w]++;ui();
+    setMsg("第 "+(round+1)+" 局："+(w===0?"🎉 剛好湊到 "+TARGETS[round]+"，這局你贏了！":"電腦先湊到 "+TARGETS[round]+"，這局電腦贏。"));
+    if(round>=TARGETS.length-1)later(matchEnd,1900);
+    else later(function(){round++;rem=[TARGETS[round],TARGETS[round]];startTurn(round%2)},2300)}
+  function matchEnd(){phase="over";ui();var a=wins[0],b=wins[1];
+    setMsg(a>b?"🏆 20 局結束，你贏了 "+a+" 局、電腦贏 "+b+" 局，你是總冠軍！":a<b?"20 局結束，你贏了 "+a+" 局、電腦贏 "+b+" 局，電腦獲勝，再挑戰一次！":"20 局結束，雙方各贏 "+a+" 局，平手！");
+    if(a>b)awardBadge("darts","🏹","射飛鏢・贏過電腦");
+    $("#d_ctl").innerHTML='<button id="d_again">再玩一次</button><button class="ghost" id="d_set">換難度</button>';$("#d_again").onclick=function(){cleanup();play()};$("#d_set").onclick=setup;$("#d_again").focus({preventScroll:true})}
+  function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+  function ell(x,y,rx,ry,rot,fill,stroke){g.beginPath();g.ellipse(x,y,rx,ry,rot||0,0,7);g.fillStyle=fill;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=2;g.stroke()}}
+  function drawStuck(s){g.save();g.translate(s.x,s.y);g.strokeStyle="#333";g.lineWidth=4;g.beginPath();g.moveTo(0,0);g.lineTo(-5,18);g.stroke();
+    g.fillStyle=s.w===0?"#e74c3c":"#3b82f6";g.beginPath();g.moveTo(-5,18);g.lineTo(-14,30);g.lineTo(2,30);g.closePath();g.fill();ell(0,0,3,3,0,"#dfe3e8");g.restore()}
+  function drawHand(showDart){var x=CX,y=478,skin="#f2c59b",shade="#cf9c6d";
+    if(showDart){g.fillStyle="#4b4f58";g.fillRect(x-7,y-60,14,86);g.fillStyle="#9aa0a8";for(var k=0;k<5;k++)g.fillRect(x-7,y-34+k*10,14,3);
+      g.fillStyle="#dfe3e8";g.beginPath();g.moveTo(x-5,y-60);g.lineTo(x+5,y-60);g.lineTo(x,y-118);g.closePath();g.fill()}
+    g.fillStyle=skin;rr(x-46,y+55,92,130,18);g.fill();g.fillStyle="#3a6ea5";rr(x-56,y+96,112,40,10);g.fill();
+    g.fillStyle=skin;rr(x-48,y-4,96,80,30);g.fill();g.strokeStyle=shade;g.lineWidth=2;g.stroke();
+    [[-34,0],[-11,-8],[12,-8],[35,0]].forEach(function(p){ell(x+p[0],y+p[1],15,18,0,skin,shade)});
+    ell(x-48,y+26,14,26,-.35,skin,shade)}
+  function drawBar(vertical,val,locked,active){
+    var x,y,w,h;if(vertical){x=730;y=CY-RANGE;w=40;h=RANGE*2}else{x=CX-RANGE;y=596;w=RANGE*2;h=34}
+    var gr=vertical?g.createLinearGradient(0,y,0,y+h):g.createLinearGradient(x,0,x+w,0);
+    gr.addColorStop(0,"#9aa3ad");gr.addColorStop(.35,"#f1c40f");gr.addColorStop(.5,"#2ecc71");gr.addColorStop(.65,"#f1c40f");gr.addColorStop(1,"#9aa3ad");
+    g.fillStyle=gr;rr(x,y,w,h,8);g.fill();g.lineWidth=active?5:3;g.strokeStyle=active?"#ff7a00":"#222";g.stroke();
+    var p=vertical?y+(val+1)/2*h:x+(val+1)/2*w;
+    g.fillStyle=locked?"#1f7a44":"#111";g.beginPath();
+    if(vertical){g.moveTo(x-6,p);g.lineTo(x-22,p-12);g.lineTo(x-22,p+12);g.closePath();g.fill();g.fillRect(x,p-3,w,6)}
+    else{g.moveTo(p,y-6);g.lineTo(p-12,y-22);g.lineTo(p+12,y-22);g.closePath();g.fill();g.fillRect(p-3,y,6,h)}
+    g.fillStyle="#222";g.font="bold 18px sans-serif";g.textAlign="center";g.textBaseline="alphabetic";
+    if(vertical)g.fillText("高低",x+w/2,y-8);else g.fillText("左右",x+w+24,y+h/2+6)}
+  function draw(now){
+    g.clearRect(0,0,CW,CH);g.fillStyle="#d9c7a3";g.fillRect(0,0,CW,CH);g.fillStyle="#c9b58c";for(var i=0;i<CW;i+=40)g.fillRect(i,0,2,CH);
+    g.fillStyle="rgba(0,0,0,.18)";ell(CX+6,CY+8,R+14,R+14,0,"rgba(0,0,0,.18)");ell(CX,CY,R+12,R+12,0,"#3b2a1a");
+    for(var k=0;k<VAL.length;k++){ell(CX,CY,R*(VAL.length-k)/VAL.length,R*(VAL.length-k)/VAL.length,0,COL[k])}
+    g.strokeStyle="rgba(0,0,0,.45)";g.lineWidth=2;for(var j=1;j<=VAL.length;j++){g.beginPath();g.arc(CX,CY,R*j/VAL.length,0,7);g.stroke()}
+    g.font="bold 20px sans-serif";g.textAlign="center";g.textBaseline="middle";g.lineWidth=4;
+    for(var m=0;m<VAL.length;m++){var rm=m===VAL.length-1?0:R*(VAL.length-m-.5)/VAL.length;g.strokeStyle="#111";g.fillStyle="#fff";g.strokeText(VAL[m],CX,CY-rm);g.fillText(VAL[m],CX,CY-rm)}
+    if(phase==="h"&&vlock!=null){g.setLineDash([8,8]);g.strokeStyle="#ff7a00";g.lineWidth=3;g.beginPath();g.moveTo(CX-RANGE,CY+vlock*RANGE);g.lineTo(CX+RANGE,CY+vlock*RANGE);g.stroke();g.setLineDash([])}
+    g.font="bold 26px sans-serif";g.textAlign="left";g.textBaseline="alphabetic";g.fillStyle="#3b2a1a";g.fillText("第 "+(round+1)+" 局　目標 "+TARGETS[round],16,34);
+    stuck.forEach(drawStuck);
+    drawHand(phase==="v"||phase==="h"||phase==="cpu");
+    if(fly){var p=Math.min(1,(now-fly.t)/480),e=1-Math.pow(1-p,2),x=fly.sx+(fly.tx-fly.sx)*e,y=fly.sy+(fly.ty-fly.sy)*e,sc=1-.55*e;
+      g.save();g.translate(x,y);g.scale(sc,sc);g.fillStyle="#4b4f58";g.fillRect(-7,0,14,70);g.fillStyle=fly.w===0?"#e74c3c":"#3b82f6";g.beginPath();g.moveTo(-7,70);g.lineTo(-20,92);g.lineTo(20,92);g.lineTo(7,70);g.closePath();g.fill();g.fillStyle="#dfe3e8";g.beginPath();g.moveTo(-5,0);g.lineTo(5,0);g.lineTo(0,-50);g.closePath();g.fill();g.restore();
+      if(p>=1)land(fly)}
+    drawBar(true,vlock!=null?vlock:vv,vlock!=null,phase==="v");drawBar(false,hlock!=null?hlock:hh,hlock!=null,phase==="h");
+    if(popup&&now-popup.t<900){var q=(now-popup.t)/900;g.globalAlpha=1-q;g.font="bold 34px sans-serif";g.textAlign="center";g.lineWidth=6;g.strokeStyle="#fff";g.strokeText(popup.txt,popup.x,popup.y-30-q*30);g.fillStyle="#c0392b";g.fillText(popup.txt,popup.x,popup.y-30-q*30);g.globalAlpha=1}}
+  function loop(now){
+    var per=DIFF[diff][1];if(phase==="v")vv=tri(now-t0,per,vph);if(phase==="h")hh=tri(now-t0,per*.85,hph);
+    if(phase!=="v"&&vlock==null)vv=0;if(hlock==null&&phase!=="h")hh=0;
+    draw(now);raf=requestAnimationFrame(loop)}
+  setup();
+}
+
+/* ===== 外部遊戲安全啟動：檔案沒載入或啟動失敗時，在畫面上說明原因 ===== */
+function zx_launch(label,getFn,file){
+  var f=null;try{f=getFn()}catch(e){f=null}
+  if(typeof f!=="function"){zx_fail(label,file,"沒有找到這個遊戲的程式（"+file+" 沒有載入）");return}
+  try{go(f)}catch(e){zx_fail(label,file,(e&&e.message)||String(e))}
+}
+function zx_fail(label,file,why){
+  app.innerHTML=topbar("⚠️ 無法開啟："+esc(label))+'<div class="card"><p class="msg" style="margin-top:0">「'+esc(label)+'」打不開。</p><p class="msg">原因：'+esc(why)+'</p><p class="msg">這個遊戲的程式放在另一個檔案（'+esc(file)+'）。如果是在預覽畫面開啟，通常只有主檔案，請改用放在網站上的完整版本；網站上也打不開的話，請把這段原因告訴老師。</p></div>';
+  bindBack();
+}
 /* ===== 主畫面 ===== */
 function home(){
   if(!role){roleSel();return}
@@ -418,9 +616,11 @@ function home(){
     bindSwitch();$("#th").onclick=function(){go(host)};$("#tb").onclick=function(){go(bankEd)};$("#ts").onclick=function(){go(statsView)};$("#tr").onclick=function(){go(rpgSet)};$("#tf").onclick=function(){go(fishEd)};
     return;
   }
-  app.innerHTML='<div class="top"><h1 style="margin:0">🧒 '+nz(sname)+'</h1><div class="sp"></div>'+switchBtn()+'</div>'+badgeStrip()+'<h2>單人遊戲</h2><div class="grid">'+
+  if(!zx_avatarGet()){zx_avatarPick();return}
+  if(zx_homeMode!=="list"){zx_mapHome();return}
+  app.innerHTML='<div class="top"><h1 style="margin:0">'+zx_avatarGet()+' '+nz(sname)+'</h1><div class="sp"></div><button class="ghost" id="tomap">🗺️ 地圖</button>'+switchBtn()+'</div>'+badgeStrip()+'<h2>單人遊戲</h2><div class="grid">'+
   '<button class="game" id="g0"><b>⚔️ 國字勇者</b><span>走迷宮打怪，答對選擇題攻擊，找到寶箱通關</span></button>'+
-  '<button class="game" id="g1"><b>🎯 選擇題挑戰</b><span>看題目，選出正確答案</span></button>'+
+  ''+
   '<button class="game" id="g2"><b>🃏 翻牌配對</b><span>國字配注音、注音配國字</span></button>'+
   '<button class="game" id="g4"><b>🏝️ 魯濱遜漂流記</b><span>單人卡牌生存，活過 14 回合</span></button>'+
   '<button class="game" id="g7"><b>🎣 老漁夫釣魚</b><span>下鉤釣出答案正確的魚</span></button>'+
@@ -428,11 +628,12 @@ function home(){
   '<button class="game" id="g9"><b>🧱 數字積木建築師</b><span>用十位、個位積木認識數字，共五關</span></button>'+
   '<button class="game" id="g11"><b>⭐ 星星跳棋</b><span>每次下旗前先答題，答對才能走，先到對面獲勝</span></button>'+
   '<button class="game" id="g12"><b>📦 倉庫方塊</b><span>出牌前先答題，用數字卡湊出剛好的格數，共 100 關</span></button>'+
+  '<button class="game" id="g13"><b>🏹 射飛鏢</b><span>兩條數值棒定高低與左右，共 20 局、每局目標不同，對戰電腦</span></button>'+
   '<button class="game" id="g8"><b>🔧 水管工</b><span>答對題目才能鋪水管，讓水流到終點</span></button>'+
   '<button class="game" id="g6"><b>🎨 白板</b><span>用手指或滑鼠自由畫畫</span></button>'+
   '</div><h2>多人遊戲</h2><div class="grid"><button class="game" id="gj"><b>🙋 多人連線</b><span>輸入老師的房號加入（選擇題搶答、蛇棋、戳戳樂）</span></button></div>';
   bindSwitch();
-  $("#g0").onclick=function(){go(rpg)};$("#g1").onclick=function(){go(quiz)};$("#g2").onclick=function(){go(memory)};$("#g4").onclick=function(){go(robinson)};$("#g6").onclick=function(){go(whiteboard)};$("#g8").onclick=function(){go(pipeGame)};$("#g9").onclick=function(){go(numBlocks)};$("#g10").onclick=function(){go(calligraphyGame)};$("#g7").onclick=function(){go(fishGame)};$("#g11").onclick=function(){go(checkers)};$("#g12").onclick=function(){go(warehouse)};$("#gj").onclick=function(){go(join)};
+  $("#g0").onclick=function(){go(rpg)};$("#g2").onclick=function(){go(memory)};$("#g4").onclick=function(){go(robinson)};$("#g6").onclick=function(){go(whiteboard)};$("#g8").onclick=function(){zx_launch("水管工",function(){return pipeGame},"pipe-game.js")};$("#g9").onclick=function(){zx_launch("數字積木建築師",function(){return numBlocks},"num-blocks.js")};$("#g10").onclick=function(){zx_launch("國字小書法家",function(){return calligraphyGame},"calligraphy-game.js")};$("#g7").onclick=function(){go(fishGame)};$("#g11").onclick=function(){go(checkers)};$("#g12").onclick=function(){go(warehouse)};$("#g13").onclick=function(){go(zx_darts)};$("#gj").onclick=function(){go(join)};$("#tomap").onclick=function(){zx_homeMode="map";go(home)};
 }
 
 /* ===== 分數統計（老師）===== */
@@ -1313,7 +1514,7 @@ function rpgSet(){
   '<label>怪物攻擊力（愛心數）<input type="number" id="rs_matk" min="1" max="20"></label></div>'+
   '<label class="rsc"><input type="checkbox" id="rs_vt"> 直式顯示</label></div>'+
   '<div class="card" style="margin-top:12px"><b>圖片</b>'+
-  '<div class="rsu">勇者圖片 <span class="rth" id="rs_th_hero"></span><label class="rbtn">上傳<input type="file" accept="image/*" hidden id="rs_hero"></label><button class="ghost" id="rs_hero_x">移除</button></div>'+
+  '<div class="rsu">勇者圖片（學生有選自己的角色時，以學生選的 emoji 為主） <span class="rth" id="rs_th_hero"></span><label class="rbtn">上傳<input type="file" accept="image/*" hidden id="rs_hero"></label><button class="ghost" id="rs_hero_x">移除</button></div>'+
   '<div class="rsu">怪物圖片（最多 10 張，依序出現，點圖可移除）<span class="rsm" id="rs_th_mons"></span><label class="rbtn">上傳（可多選）<input type="file" accept="image/*" multiple hidden id="rs_monup"></label><button class="ghost" id="rs_mon_x">全部移除</button></div>'+
   '<div class="rsu">背景圖片 <span class="rth" id="rs_th_bg"></span><label class="rbtn">上傳<input type="file" accept="image/*" hidden id="rs_bgup"></label><button class="ghost" id="rs_bg_x">移除</button></div></div>'+
   '<div class="card" style="margin-top:12px"><b>📚 題目來源：平台題庫</b><p class="sub" style="font-size:15px;margin:4px 0 8px">國字勇者和其他遊戲共用「題庫」的題目，學生用 4 選 1 作答。答對造成「總攻擊力」點傷害；答錯攻擊落空，勇者失去 1 顆愛心。擊敗「寶箱出現所需擊殺數」隻怪物後寶箱會出現，碰到寶箱即通關。每次攻擊後怪物會反擊，讓勇者失去「怪物攻擊力」顆愛心，除非勇者持有護盾。</p><p class="nz">目前題庫共 '+bank.length+' 題（至少要 4 題才能玩）</p><button class="ghost" id="rs_bank">📚 前往題庫</button></div>'+
@@ -1403,7 +1604,7 @@ function rpg(){
   }
   function start(){
     pool=bank.slice();queue=[];hp=S.cfg.hhp;dn=0;shield=0;mi=0;ok=0;over=false;busy=false;mh=S.cfg.mhp;
-    $('defeat').style.display='none';$('victory').style.display='none';rpgFig($('hero'),S.cfg.hero,'🧙');
+    $('defeat').style.display='none';$('victory').style.display='none';rpgFig($('hero'),zx_avatarGet()?"":S.cfg.hero,zx_avatarGet()||'🧙');
     buildMap();showMap();
   }
   function showMap(){$('battle').style.display='none';$('mapview').style.display='block';mode='map';held=null;stats()}
@@ -1512,10 +1713,10 @@ function rpg(){
       g.fillStyle='#000';g.fillText('🛡️',sx,sy);
     });
     g.fillStyle='rgba(0,0,0,.22)';g.beginPath();g.ellipse(H.px,H.py+30,24,8,0,0,7);g.fill();
-    var hi=getImg(S.cfg.hero);
+    var hi=zx_avatarGet()?null:getImg(S.cfg.hero);
     g.save();g.translate(H.px,H.py-4);g.scale(H.face,1);
     if(hi){var hs=48,r=Math.min(hs/hi.naturalWidth,hs/hi.naturalHeight);g.drawImage(hi,-hi.naturalWidth*r/2,-hi.naturalHeight*r/2,hi.naturalWidth*r,hi.naturalHeight*r)}
-    else{g.font='56px '+EMF;g.fillStyle='#000';g.fillText('🧙',0,0)}
+    else{g.font='56px '+EMF;g.fillStyle='#000';g.fillText(zx_avatarGet()||'🧙',0,0)}
     g.restore();
     g.restore();
     var f=g.createRadialGradient(w/2,w/2,w*.16,w/2,w/2,w*.55);
