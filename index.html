@@ -313,8 +313,8 @@ table{width:100%;border-collapse:collapse}td{padding:6px 4px;border-bottom:1px s
 #ck_svg{display:block;margin:0 auto;width:min(100%,900px);max-height:calc(100vh - 170px)}
 /* ===== 倉庫方塊 ===== */
 .wh{color:#3a2a1a;max-width:1100px;margin:auto}
-#wh_info{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0}#wh_info span{background:#fffbea;border:2px solid #e3b866;border-radius:14px;padding:5px 12px;font-size:16px;color:#8a6a3a;box-shadow:0 3px 0 #d39b45}#wh_info b{font-size:20px;color:#3a2a1a;margin-left:4px}
-#wh_msg{min-height:48px;display:flex;align-items:center;justify-content:center;background:#fffdf3;border:3px solid #e3b866;border-radius:22px;padding:8px 16px;margin:6px auto 14px;max-width:640px;color:#c0392b;font-size:18px;font-weight:800;box-shadow:0 4px 0 #d39b45;text-align:center}#wh_msg.ok{color:#1f7a44;background:#effbe9;border-color:#8fd19a}
+#wh_info{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0}#wh_info>span{background:#fffbea;border:2px solid #e3b866;border-radius:14px;padding:5px 12px;font-size:16px;color:#8a6a3a;box-shadow:0 3px 0 #d39b45}#wh_info b{font-size:20px;color:#3a2a1a;margin-left:4px}
+#wh_msg{min-height:48px;display:block;line-height:1.9;background:#fffdf3;border:3px solid #e3b866;border-radius:22px;padding:8px 16px;margin:6px auto 14px;max-width:640px;color:#c0392b;font-size:18px;font-weight:800;box-shadow:0 4px 0 #d39b45;text-align:center}#wh_msg.ok{color:#1f7a44;background:#effbe9;border-color:#8fd19a}
 .whstage{display:grid;grid-template-columns:minmax(300px,400px) 1fr;gap:18px;align-items:start}.whpan{border-radius:22px;padding:12px;border:3px solid #c89346;background:linear-gradient(#f6e3bd,#e9c58a);box-shadow:0 8px 0 #b17b2f,0 14px 24px #0003}
 .whgoal{display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:10px;background:#2f9e5b;color:#fff;border-radius:14px;padding:6px 14px;border:3px solid #1f7a44;box-shadow:0 4px 0 #1f7a44;font-weight:800}.whgoal b{font-size:28px;color:#ffe066;line-height:1}
 .whgw{position:relative;width:calc(100% - 64px);margin:0 auto}#wh_tc{display:block;width:100%;aspect-ratio:2/3;border:4px solid #b7864d;border-radius:10px;box-shadow:0 5px 0 #8f6330;background:#e8c994}
@@ -351,16 +351,22 @@ button.wharr{width:52px;height:84px;border:0;border-radius:16px;background:#fff;
 /* ===== 射飛鏢 ===== */
 .zx-dtb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}.zx-dsc{background:var(--card);border:3px solid var(--line);border-radius:14px;padding:8px 12px;text-align:center}.zx-dsc.on{border-color:var(--pri);box-shadow:0 0 0 3px var(--pri)}
 .zx-dn{display:block;font-size:44px;font-weight:800;line-height:1.1}.zx-dsc small{display:block;font-size:20px;letter-spacing:4px;min-height:26px}
-.zx-dmsg{min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:20px;margin:4px 0}
+.zx-dmsg{min-height:52px;display:block;line-height:1.9;text-align:center;font-weight:700;font-size:20px;margin:4px 0}
 #d_cv{display:block;width:100%;max-width:760px;aspect-ratio:800/640;margin:0 auto;border:4px solid var(--line);border-radius:14px;touch-action:manipulation}
 .zx-dthrow{min-height:76px;font-size:26px;padding:0 32px;width:min(100%,460px);margin-top:12px}
 .zx-dround{text-align:center;font-weight:800;font-size:20px;margin:4px 0 8px}
-.zx-dcells{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;max-width:260px;margin:8px auto 4px;min-height:24px}
-.zx-dcells i{aspect-ratio:1;border-radius:4px;background:rgba(0,0,0,.14);box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
-#d_g0 i.f{background:#e74c3c}#d_g1 i.f{background:#3b82f6}#d_g0 i.n{background:#ff9f43;animation:dpop .35s}#d_g1 i.n{background:#7fb3ff;animation:dpop .35s}
-.zx-dcells i.g{outline:3px solid #f4c542;outline-offset:1px;position:relative}.zx-dcells i.g::after{content:"🏁";position:absolute;right:-3px;top:-16px;font-size:14px}
+.zx-bd{position:relative;padding:0 30px;margin:8px auto 4px;max-width:340px}
+.zx-bdb{display:grid;grid-template-columns:repeat(10,1fr);aspect-ratio:2/1;border:4px solid #b7864d;border-radius:10px;box-shadow:0 4px 0 #8f6330;background:conic-gradient(#dfc08c 25%,#e8d0a0 0 50%,#dfc08c 0 75%,#e8d0a0 0) 0 0/20% 40%;overflow:hidden}
+.zx-bdb i{display:block;margin:1px;border-radius:4px}
+#d_g0 .zx-bdb i.f{background:#e74c3c;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.35)}
+#d_g0 .zx-bdb i.n{background:#ff9f43;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.4);animation:dpop .35s}
+#d_g1 .zx-bdb i.gl{background:rgba(47,158,91,.4);border:2px solid rgba(47,158,91,.9)}
+.zx-bdb i.g{outline:3px solid #f4c542;outline-offset:-1px}
+.zx-bdn{position:absolute;left:30px;right:30px;top:4px;bottom:4px;display:grid;place-items:center;font-size:clamp(34px,10vw,56px);font-weight:900;line-height:1;color:#fff;-webkit-text-stroke:2px #4d6b3a;paint-order:stroke fill;pointer-events:none}
+.zx-rl{position:absolute;transform:translateY(-50%);width:28px;text-align:center;font-size:15px;font-weight:800;color:#c2487f}.zx-rl.l{left:0}.zx-rl.r{right:0}
 @keyframes dpop{from{transform:scale(.3)}}
-@media(prefers-reduced-motion:reduce){.zx-dcells i.n{animation:none}}
+@media(max-width:560px){.zx-dtb{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#d_g0 .zx-bdb i.n{animation:none}}
 </style>
 </head>
 <body>
@@ -482,71 +488,67 @@ function zx_mapHome(){
   place();
 }
 
-/* ===== 射飛鏢（20 局）：右邊數值棒定高低、下面數值棒定左右，按鈕停住數值；每局目標不同，對手是電腦 ===== */
+/* ===== 射飛鏢（20 局，單人）：右邊數值棒定高低、下面數值棒定左右，按鈕停住數值；每局目標數字不同 ===== */
 function zx_darts(){
   var CW=800,CH=640,CX=340,CY=250,R=200,RANGE=R*1.12,VAL=[1,2,5,10,20,30];
   var COL=["#34495e","#ecf0f1","#2f8f5b","#f1e4c3","#d9432f","#ffd23f"];
-  var DIFF=[["簡單",2.6,.36],["普通",1.9,.24],["困難",1.35,.14]];
-  var TARGETS=[10,10,12,12,13,15,17,19,20,20,20,23,25,27,29,30,35,40,45,50],round=0,wins=[0,0];
-  var diff=1,rem,turn,left,snap,phase,vv,hh,vlock,hlock,stuck,fly,popup,msg,raf=null,timers=[],t0=0,vph=0,hph=0,cv,g;
+  var DIFF=[["簡單",2.6],["普通",1.9],["困難",1.35]];
+  var TARGETS=[10,10,12,12,13,15,17,19,20,20,20,23,25,27,29,30,35,40,45,50],round=0;
+  var diff=1,tot=0,prev=0,snap=0,left=3,phase,vv,hh,vlock,hlock,stuck,fly,popup,msg,raf=null,timers=[],t0=0,vph=0,hph=0,cv,g;
   var later=function(f,ms){var t=setTimeout(f,ms);timers.push(t)};
   cleanup=function(){cancelAnimationFrame(raf);timers.forEach(clearTimeout);timers=[];document.removeEventListener("keydown",kd)};
   function kd(e){var t=e.target&&e.target.tagName;if((e.key===" "||e.key==="Enter")&&t!=="BUTTON"&&t!=="INPUT"&&t!=="SELECT"){e.preventDefault();press()}}
   function setup(){
     cleanup();
-    app.innerHTML=topbar("🏹 射飛鏢・20 局")+'<div class="card"><p class="msg nz" style="margin-top:0">一共 <b>20 局</b>，每一局的目標數字都不一樣（10、10、12……最後一局 50）。每回合射 3 支飛鏢，把射中的分數加起來，<b>剛好湊到目標數字，就贏下這一局！</b>超過目標就「爆掉」，這回合的分數不算。<br>靶上<b>越靠中間分數越高</b>，最外圈只有 1 分。20 局結束，贏比較多局的人獲勝。</p><p class="msg nz">只有一個按鈕：第一下停住右邊的「高低」棒，第二下停住下面的「左右」棒，飛鏢就射出去。</p><div class="row" style="justify-content:center">'+DIFF.map(function(d,i){return '<button class="'+(i===diff?'':'ghost')+'" data-d="'+i+'">'+d[0]+'</button>'}).join("")+'</div><div class="row" style="justify-content:center"><button id="d_go">開始比賽</button></div></div>';
+    app.innerHTML=topbar("🏹 射飛鏢・20 局")+'<div class="card"><p class="msg nz" style="margin-top:0">一共 <b>20 局</b>，每一局的目標數字都不一樣（10、10、12……最後一局 50）。每回合射 3 支飛鏢，把射中的分數加起來，<b>剛好湊到目標數字，就完成這一局！</b>超過目標就「爆掉」，這回合的分數不算。<br>靶上<b>越靠中間分數越高</b>，最外圈只有 1 分。</p><p class="msg nz">只有一個按鈕：第一下停住右邊的「高低」棒，第二下停住下面的「左右」棒，飛鏢就射出去。</p><div class="row" style="justify-content:center">'+DIFF.map(function(d,i){return '<button class="'+(i===diff?'':'ghost')+'" data-d="'+i+'">'+d[0]+'</button>'}).join("")+'</div><div class="row" style="justify-content:center"><button id="d_go">開始</button></div></div>';
     bindBack();
     app.querySelectorAll("[data-d]").forEach(function(b){b.onclick=function(){diff=+b.getAttribute("data-d");app.querySelectorAll("[data-d]").forEach(function(x){x.className=+x.getAttribute("data-d")===diff?"":"ghost"})}});
     $("#d_go").onclick=play;$("#d_go").focus({preventScroll:true});
   }
   function play(){
-    round=0;wins=[0,0];rem=[TARGETS[0],TARGETS[0]];turn=0;stuck=[];fly=null;popup=null;
-    app.innerHTML=topbar("🏹 射飛鏢・"+DIFF[diff][0])+'<div class="zx-dround nz" id="d_rnd"></div><div class="zx-dtb"><div class="zx-dsc" id="d_p"><b>🙋 你</b><span class="zx-dn" id="d_r0"></span><div class="zx-dcells" id="d_g0" role="img"></div><small id="d_k0"></small></div><div class="zx-dsc" id="d_c"><b>🤖 電腦</b><span class="zx-dn" id="d_r1"></span><div class="zx-dcells" id="d_g1" role="img"></div><small id="d_k1"></small></div></div><div class="zx-dmsg nz" id="d_msg" role="status" aria-live="polite"></div><canvas id="d_cv" role="img" aria-label="飛鏢靶：越靠中間分數越高；右邊是高低數值棒，下面是左右數值棒"></canvas><div class="row" style="justify-content:center" id="d_ctl"><button class="zx-dthrow" id="d_btn"></button></div>';
+    round=0;tot=0;prev=0;snap=0;stuck=[];fly=null;popup=null;
+    app.innerHTML=topbar("🏹 射飛鏢・"+DIFF[diff][0])+'<div class="zx-dround nz" id="d_rnd"></div><div class="zx-dtb"><div class="zx-dsc" id="d_goal"><b>🎯 目標</b><div class="zx-bd" id="d_g1" role="img"></div></div><div class="zx-dsc on" id="d_p"><b>🙋 你已投</b><div class="zx-bd" id="d_g0" role="img"></div><small id="d_k0"></small></div></div><div class="zx-dmsg nz" id="d_msg" role="status" aria-live="polite"></div><canvas id="d_cv" role="img" aria-label="飛鏢靶：越靠中間分數越高；右邊是高低數值棒，下面是左右數值棒"></canvas><div class="row" style="justify-content:center" id="d_ctl"><button class="zx-dthrow" id="d_btn"></button></div>';
     bindBack();cv=$("#d_cv");var dpr=Math.min(2,window.devicePixelRatio||1);cv.width=CW*dpr;cv.height=CH*dpr;g=cv.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);
     $("#d_btn").onclick=press;document.addEventListener("keydown",kd);
-    startTurn(0);t0=performance.now();loop(t0);
+    startTurn();t0=performance.now();loop(t0);
   }
   function setMsg(t){msg=t;var m=$("#d_msg");if(m)m.textContent=t}
-  function grid(w){var T=TARGETS[round],tot=T-rem[w],prev=(turn===w&&phase!=="over"&&phase!=="roundend")?T-snap:tot,h="";
-    for(var k=0;k<T;k++)h+='<i class="'+(k<prev?"f":k<tot?"n":"")+(k===T-1?" g":"")+'"></i>';
-    var e=$("#d_g"+w);e.innerHTML=h;e.setAttribute("aria-label",(w?"電腦":"你")+"已湊到 "+tot+"，目標 "+T)}
-  function ui(){var T=TARGETS[round];$("#d_rnd").textContent="第 "+(round+1)+" / "+TARGETS.length+" 局　目標："+T+"　戰績　你 "+wins[0]+"：電腦 "+wins[1];
-    [0,1].forEach(function(w){$("#d_r"+w).textContent=rem[w]===0?"達成！":"還差 "+rem[w];grid(w)});
-    [0,1].forEach(function(w){var k=$("#d_k"+w);k.textContent=(turn===w&&phase!=="over")?"●".repeat(left)+"○".repeat(3-left):""});
-    $("#d_p").classList.toggle("on",turn===0&&phase!=="over");$("#d_c").classList.toggle("on",turn===1&&phase!=="over");
+  function board(id,kind,filled,fresh,num){var T=TARGETS[round],h='<div class="zx-bdb">';
+    for(var k=0;k<50;k++){var c=kind==="goal"?(k<T?"gl":""):(k<filled?"f":k<fresh?"n":"");if(kind==="goal"&&k===T-1)c+=" g";h+='<i class="'+c+'"></i>'}
+    h+='</div><div class="zx-bdn">'+num+'</div>';
+    for(var r=0;r<5;r++)h+='<span class="zx-rl '+(r%2?"r":"l")+'" style="top:'+((r+.5)*20)+'%">'+(r+1)*10+'</span>';
+    $(id).innerHTML=h}
+  function ui(){var T=TARGETS[round];
+    $("#d_rnd").textContent="第 "+(round+1)+" / "+TARGETS.length+" 局";
+    board("#d_g1","goal",0,0,T);
+    board("#d_g0","me",prev,tot,tot);
+    $("#d_g1").setAttribute("aria-label","目標 "+T+" 分");
+    $("#d_g0").setAttribute("aria-label","你已經投了 "+tot+" 分，目標 "+T);
+    $("#d_k0").textContent=(phase==="over"||phase==="roundend")?"":"●".repeat(left)+"○".repeat(3-left);
     var b=$("#d_btn");if(!b)return;b.disabled=!(phase==="v"||phase==="h");
-    b.textContent=phase==="v"?"① 停住「高低」":phase==="h"?"② 停住「左右」":phase==="cpu"?"電腦回合…":phase==="roundend"?"下一局準備中…":"飛鏢飛行中…"}
-  function startTurn(w){turn=w;left=3;snap=rem[w];stuck=[];nextDart()}
-  function nextDart(){fly=null;ui();
-    if(turn===0){phase="v";vlock=hlock=null;vph=Math.random();hph=Math.random();t0=performance.now();setMsg("輪到你！按按鈕，停住右邊的數值棒。");ui()}
-    else{phase="cpu";setMsg("電腦準備射飛鏢…");ui();later(cpuThrow,900)}}
+    b.textContent=phase==="v"?"① 停住「高低」":phase==="h"?"② 停住「左右」":phase==="roundend"?"下一局準備中…":"飛鏢飛行中…"}
+  function startTurn(){left=3;snap=tot;prev=tot;stuck=[];nextDart()}
+  function nextDart(){fly=null;phase="v";vlock=hlock=null;vph=Math.random();hph=Math.random();t0=performance.now();setMsg("按按鈕，停住右邊的數值棒。");ui()}
   var tri=function(t,period,ph){var p=((t/1000)/period+ph)%1;return p<.5?-1+4*p:3-4*p};
   function press(){
     if(phase==="v"){vlock=vv;phase="h";ui();setMsg("再按一次，停住下面的數值棒。")}
-    else if(phase==="h"){hlock=hh;phase="fly";ui();shoot(CX+hlock*RANGE,CY+vlock*RANGE,0)}}
-  function cpuThrow(){
-    var rv=rem[1],best=0;VAL.forEach(function(v,i){if(v<=rv)best=i});
-    var rmid=best===VAL.length-1?0:R*(VAL.length-best-.5)/VAL.length;
-    var tx=CX,ty=CY-rmid,s=R*DIFF[diff][2],gs=function(){return(Math.random()+Math.random()+Math.random()-1.5)*1.6};
-    phase="fly";ui();shoot(tx+gs()*s,ty+gs()*s,1)}
-  function shoot(tx,ty,w){fly={sx:CX,sy:478-100,tx:tx,ty:ty,t:performance.now(),w:w}}
+    else if(phase==="h"){hlock=hh;phase="fly";ui();shoot(CX+hlock*RANGE,CY+vlock*RANGE)}}
+  function shoot(tx,ty){fly={sx:CX,sy:478-100,tx:tx,ty:ty,t:performance.now(),w:0}}
   function value(x,y){var d=Math.hypot(x-CX,y-CY);if(d>R)return 0;return VAL[Math.min(VAL.length-1,Math.floor((R-d)/(R/VAL.length)))]}
   function land(f){
-    var v=value(f.tx,f.ty);stuck.push({x:f.tx,y:f.ty,w:f.w});popup={x:f.tx,y:f.ty,t:performance.now(),txt:v?"+"+v:"沒中"};fly=null;
-    var who=f.w===0?"你":"電腦",nr=rem[f.w]-v;
-    if(nr<0){rem[f.w]=snap;ui();setMsg(who+"射中 "+v+" 分，但超過了！爆掉了，這回合分數作廢。");later(function(){endTurn()},1700);return}
-    rem[f.w]=nr;ui();
-    if(nr===0){finish(f.w);return}
-    left--;setMsg(who+(v?"射中 "+v+" 分！還剩 "+nr+" 分。":"沒有射中靶。"));
-    if(left<=0)later(endTurn,1400);else later(nextDart,1100)}
-  function endTurn(){var n=1-turn;stuck=[];startTurn(n)}
-  function finish(w){phase="roundend";wins[w]++;ui();
-    setMsg("第 "+(round+1)+" 局："+(w===0?"🎉 剛好湊到 "+TARGETS[round]+"，這局你贏了！":"電腦先湊到 "+TARGETS[round]+"，這局電腦贏。"));
+    var T=TARGETS[round],v=value(f.tx,f.ty),nt=tot+v;stuck.push({x:f.tx,y:f.ty,w:0});popup={x:f.tx,y:f.ty,t:performance.now(),txt:v?"+"+v:"沒中"};fly=null;
+    if(nt>T){tot=snap;prev=snap;ui();setMsg("射中 "+v+" 分，但超過目標了！爆掉了，這回合分數作廢。");later(startTurn,1700);return}
+    prev=tot;tot=nt;ui();
+    if(nt===T){finish();return}
+    left--;setMsg(v?"射中 "+v+" 分！":"沒有射中靶。");ui();
+    if(left<=0)later(startTurn,1400);else later(nextDart,1100)}
+  function finish(){phase="roundend";ui();
+    setMsg("第 "+(round+1)+" 局：🎉 剛好湊到 "+TARGETS[round]+"，完成！");
     if(round>=TARGETS.length-1)later(matchEnd,1900);
-    else later(function(){round++;rem=[TARGETS[round],TARGETS[round]];startTurn(round%2)},2300)}
-  function matchEnd(){phase="over";ui();var a=wins[0],b=wins[1];
-    setMsg(a>b?"🏆 20 局結束，你贏了 "+a+" 局、電腦贏 "+b+" 局，你是總冠軍！":a<b?"20 局結束，你贏了 "+a+" 局、電腦贏 "+b+" 局，電腦獲勝，再挑戰一次！":"20 局結束，雙方各贏 "+a+" 局，平手！");
-    if(a>b)awardBadge("darts","🏹","射飛鏢・贏過電腦");
+    else later(function(){round++;tot=0;prev=0;snap=0;startTurn()},2300)}
+  function matchEnd(){phase="over";ui();
+    setMsg("🏆 20 局全部完成！");
+    awardBadge("darts","🏹","射飛鏢・完成 20 局");
     $("#d_ctl").innerHTML='<button id="d_again">再玩一次</button><button class="ghost" id="d_set">換難度</button>';$("#d_again").onclick=function(){cleanup();play()};$("#d_set").onclick=setup;$("#d_again").focus({preventScroll:true})}
   function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
   function ell(x,y,rx,ry,rot,fill,stroke){g.beginPath();g.ellipse(x,y,rx,ry,rot||0,0,7);g.fillStyle=fill;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=2;g.stroke()}}
@@ -580,7 +582,7 @@ function zx_darts(){
     if(phase==="h"&&vlock!=null){g.setLineDash([8,8]);g.strokeStyle="#ff7a00";g.lineWidth=3;g.beginPath();g.moveTo(CX-RANGE,CY+vlock*RANGE);g.lineTo(CX+RANGE,CY+vlock*RANGE);g.stroke();g.setLineDash([])}
     g.font="bold 26px sans-serif";g.textAlign="left";g.textBaseline="alphabetic";g.fillStyle="#3b2a1a";g.fillText("第 "+(round+1)+" 局　目標 "+TARGETS[round],16,34);
     stuck.forEach(drawStuck);
-    drawHand(phase==="v"||phase==="h"||phase==="cpu");
+    drawHand(phase==="v"||phase==="h");
     if(fly){var p=Math.min(1,(now-fly.t)/480),e=1-Math.pow(1-p,2),x=fly.sx+(fly.tx-fly.sx)*e,y=fly.sy+(fly.ty-fly.sy)*e,sc=1-.55*e;
       g.save();g.translate(x,y);g.scale(sc,sc);g.fillStyle="#4b4f58";g.fillRect(-7,0,14,70);g.fillStyle=fly.w===0?"#e74c3c":"#3b82f6";g.beginPath();g.moveTo(-7,70);g.lineTo(-20,92);g.lineTo(20,92);g.lineTo(7,70);g.closePath();g.fill();g.fillStyle="#dfe3e8";g.beginPath();g.moveTo(-5,0);g.lineTo(5,0);g.lineTo(0,-50);g.closePath();g.fill();g.restore();
       if(p>=1)land(fly)}
@@ -628,7 +630,7 @@ function home(){
   '<button class="game" id="g9"><b>🧱 數字積木建築師</b><span>用十位、個位積木認識數字，共五關</span></button>'+
   '<button class="game" id="g11"><b>⭐ 星星跳棋</b><span>每次下旗前先答題，答對才能走，先到對面獲勝</span></button>'+
   '<button class="game" id="g12"><b>📦 倉庫方塊</b><span>出牌前先答題，用數字卡湊出剛好的格數，共 100 關</span></button>'+
-  '<button class="game" id="g13"><b>🏹 射飛鏢</b><span>兩條數值棒定高低與左右，共 20 局、每局目標不同，對戰電腦</span></button>'+
+  '<button class="game" id="g13"><b>🏹 射飛鏢</b><span>兩條數值棒定高低與左右，共 20 局、每局目標數字不同</span></button>'+
   '<button class="game" id="g8"><b>🔧 水管工</b><span>答對題目才能鋪水管，讓水流到終點</span></button>'+
   '<button class="game" id="g6"><b>🎨 白板</b><span>用手指或滑鼠自由畫畫</span></button>'+
   '</div><h2>多人遊戲</h2><div class="grid"><button class="game" id="gj"><b>🙋 多人連線</b><span>輸入老師的房號加入（選擇題搶答、蛇棋、戳戳樂）</span></button></div>';
