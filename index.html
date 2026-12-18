@@ -2374,7 +2374,35 @@ function getRoom(cb){
   cb(roomApi);
 }
 function noRoom(e){var C=window.GAME_CONFIG||{},why=window.__roomErr||(e&&e.message)||"連線失敗";
-  app.innerHTML=topbar("多人連線")+'<p class="msg">目前無法連線。請確認網路，或請老師檢查網站的連線設定。單人遊戲仍可使用。</p><div class="card nz" style="font-size:13px;word-break:break-all;color:var(--mute)">診斷資訊（給老師看）<br>原因：'+esc(why)+'<br>網址：'+esc(C.SUPABASE_URL||"（空）")+'<br>金鑰長度：'+esc(String((C.SUPABASE_KEY||"").length))+'，開頭：'+esc((C.SUPABASE_KEY||"").slice(0,16))+'</div>';bindBack()}
+  app.innerHTML=topbar("多人連線")+'<p class="msg">目前無法連線。請確認網路，或請老師檢查網站的連線設定。單人遊戲仍可使用。</p><div class="card nz" style="font-size:13px;word-break:break-all;color:var(--mute)">診斷資訊（給老師看）<br>原因：'+esc(why)+'<br>網址：'+esc(C.SUPABASE_URL||"（空）")+'<br>金鑰長度：'+esc(String((C.SUPABASE_KEY||"").length))+'，開頭：'+esc((C.SUPABASE_KEY||"").slice(0,16))+'</div>';bindBack();zx_netcheck(C)}
+/* 連線失敗時自動檢查：①專案有沒有回應 ②WebSocket 能不能連上，並說明可能原因（只讀取，不改任何遊戲資料）*/
+function zx_netcheck(C){
+  var u=String(C.SUPABASE_URL||"").replace(/\/+$/,""),k=String(C.SUPABASE_KEY||"");
+  if(!u||!k)return;
+  var box=document.createElement("div");box.className="card nz";box.style.cssText="margin-top:12px;font-size:16px;line-height:1.8;word-break:break-all";
+  box.innerHTML='<b>連線檢查（自動）</b><div id="zx_nc1">① 專案有沒有回應：檢查中…</div><div id="zx_nc2">② 即時連線（WebSocket）：檢查中…</div><div id="zx_nc3" style="margin-top:8px;color:var(--mute)"></div>';
+  app.appendChild(box);
+  function set(id,t){var el=document.getElementById(id);if(el)el.textContent=t}
+  var r1=null,r2=null;
+  function hint(){
+    if(r1===null||r2===null)return;
+    var t;
+    if(r1==="down")t="結論：連不到 Supabase 專案。最常見的原因是免費專案閒置超過 7 天會自動暫停——請老師登入 supabase.com，打開這個專案，按「Restore project（恢復專案）」，等幾分鐘後再試。若專案沒有暫停，才是學校或網路擋住了 supabase.co。";
+    else if(r2==="open")t="結論：專案和網路都正常，WebSocket 也能連上。問題在頻道設定：請老師到 Supabase →（左側）Realtime → Settings，確認沒有開「Enable private-only channels」，並且「Allow public access」是開著的；另外請確認網站用的 supabase.js 是較新的版本（支援 sb_publishable_ 金鑰）。";
+    else t="結論：專案有回應，但 WebSocket 連不上。可能是這個網路（例如學校）擋住即時連線，請改用手機熱點或其他網路試試；如果換網路也一樣，請老師檢查 Supabase 專案的 Realtime 是否有被關閉。";
+    set("zx_nc3",t)}
+  try{
+    var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},7000);
+    fetch(u+"/rest/v1/",{headers:{apikey:k},signal:ctl?ctl.signal:undefined}).then(function(r){clearTimeout(tm);r1="up";set("zx_nc1","① 專案有回應（HTTP "+r.status+"）→ 專案是運作中的");hint()}).catch(function(err){clearTimeout(tm);r1="down";set("zx_nc1","① 專案沒有回應（"+((err&&err.name==="AbortError")?"逾時":"連不上")+"）→ 專案可能已暫停，或網路擋住了 supabase.co");hint()});
+  }catch(e){r1="down";set("zx_nc1","① 無法檢查："+e.message);hint()}
+  try{
+    var host=u.replace(/^https?:\/\//,""),ws=new WebSocket("wss://"+host+"/realtime/v1/websocket?apikey="+encodeURIComponent(k)+"&vsn=1.0.0"),done=false;
+    var t2=setTimeout(function(){if(done)return;done=true;try{ws.close()}catch(x){}r2="fail";set("zx_nc2","② WebSocket 逾時 → 即時連線被擋住，或專案沒有啟動");hint()},7000);
+    ws.onopen=function(){if(done)return;done=true;clearTimeout(t2);r2="open";set("zx_nc2","② WebSocket 可以連上 → 即時連線本身沒問題");try{ws.close()}catch(x){}hint()};
+    ws.onclose=function(ev){if(done)return;done=true;clearTimeout(t2);r2="fail";set("zx_nc2","② WebSocket 被關閉（代碼 "+ev.code+"）→ 連不上即時伺服器");hint()};
+  }catch(e){r2="fail";set("zx_nc2","② 無法檢查："+e.message);hint()}
+}
+
 
 function host(){
   getRoom(function(R){
