@@ -5,7 +5,7 @@ function calligraphyGame() {
   var KEY = "cg_" + (sname || "guest"), loaded = false;
   var BADGE = { 1: ["🖌️", "控筆"], 2: ["✍️", "筆順"], 3: ["🧩", "結構"], 4: ["🏆", "寫得好看"] };
   app.innerHTML = topbar("🖌️ 國字小書法家") +
-    '<iframe id="cg_f" src="calligraphy.html" title="國字小書法家" style="width:100%;height:calc(100vh - 96px);height:calc(100dvh - 96px);min-height:520px;border:0;border-radius:12px;background:#fff"></iframe>';
+    '<iframe id="cg_f" src="calligraphy.html" title="國字小書法家" style="width:100%;height:calc(100vh - 96px);height:calc(100dvh - 96px);min-height:520px;border:0;border-radius:0;background:#2a1d66"></iframe>';
   bindBack();
   var fr = document.getElementById("cg_f");
   function onMsg(e) {

@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>國字小書法家</title>
 <style>
-:root{--bg:#E8F0F2;--ink:#1E2B33;--card:#fff;--line:#BFD0D6;--seal:#C8372D;--ok:#2F7D5B;--track:#B9D3DC;--sub:#5B6F79;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151D22;--ink:#E6EEF1;--card:#1F2A31;--line:#34454E;--seal:#E4574C;--ok:#5CBF93;--track:#3A5560;--sub:#9DB0B9}}
+:root{--bg:#2a1d66;--ink:#1c1247;--card:#fff;--line:#b9aee6;--seal:#d92743;--ok:#0f8a55;--track:#cfc6f2;--sub:#5b4f86;--k:#130c33;color-scheme:light;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
 main{max-width:420px;margin:0 auto;padding:16px}
@@ -63,12 +62,63 @@ canvas{width:100%;aspect-ratio:1;background:var(--card);border:2px solid var(--l
 .pc.on svg{filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
 .pc.bad{outline:2px dashed var(--seal);outline-offset:-2px}
 .rw{text-align:left;font-size:14px;padding:6px 2px;border-bottom:1px solid var(--line)}
+
+/* ===== 夜晚街機風（2026-12）===== */
+:root{--px:0 -4px 0 var(--k),0 4px 0 var(--k),-4px 0 0 var(--k),4px 0 0 var(--k);--px6:0 -6px 0 var(--k),0 6px 0 var(--k),-6px 0 0 var(--k),6px 0 0 var(--k)}
+html{background:#2a1d66 repeating-conic-gradient(#33247a 0 25%,#2a1d66 0 50%) 0 0/96px 96px}
+body{background:none;color:#fff;font-weight:700}
+main{max-width:640px;padding:14px 16px}
+h1.k{font-family:inherit;font-weight:900;font-size:30px}
+.in h1.hm{display:none}
+p.s{color:#e6e0ff;font-size:17px;line-height:1.6}p.s b{color:#ffd84a!important}
+.lv,.btn,.cd{border:0;border-radius:0;color:#1c1247;font-weight:900;box-shadow:var(--px),inset 0 -7px 0 rgba(19,12,51,.18)}
+.lv{background:#fff;padding:12px 14px 18px;margin:0 4px 22px;width:calc(100% - 8px)}.lv b{font-size:20px}.lv small{font-size:15px}
+.lv[disabled]{opacity:1;background:#b3a9dc}.lv[disabled] small{color:#3a2d6b}
+.lv .ch{flex:none;width:auto;min-width:68px;height:68px;padding:0 6px;border:0;border-radius:0;background:#ffd84a;color:#1c1247;box-shadow:inset 0 0 0 4px var(--k)}.lv[disabled] .ch{background:#cfc6f2}
+.lv:nth-of-type(2) .ch{background:#8fdcff}.lv:nth-of-type(3) .ch{background:#ffb3c1}.lv:nth-of-type(4) .ch{background:#8be8bb}.lv[disabled] .ch{background:#cfc6f2!important}
+.st{font-size:20px;color:#c81e45}
+.btn{background:#ffd84a;padding:10px 18px 16px;font-size:18px;min-height:52px;margin:4px}.btn.g{background:#fff;color:#1c1247;border:0}
+.btn:active,.lv:active,.cd:active{transform:translateY(3px)}.btn:disabled{background:#b3a9dc;cursor:default}
+.lv:focus-visible,.btn:focus-visible,.cd:focus-visible{outline:4px solid #38bdf2;outline-offset:5px}
+.top{margin-bottom:12px}.row{gap:16px}
+canvas{border:0;border-radius:0;box-shadow:var(--px6);margin:8px auto}
+.msg{font-size:18px;min-height:30px;margin:18px 4px}.msg:not(:empty){background:#fff;color:#1c1247;box-shadow:var(--px);padding:12px 14px}.msg .pop{color:#c81e45;font-size:28px;letter-spacing:3px}
+.rw{border-bottom:3px solid #cfc6f2;font-size:16px;line-height:1.6;font-weight:500;padding:8px 2px}.rw b{font-weight:900}
+.big{color:#ffd84a;text-shadow:0 5px 0 var(--k)}
+.pool{gap:20px;justify-content:center;padding:4px}.cd{background:#fff;padding:12px 18px 18px;font-size:22px;min-height:60px}.cd[disabled]{opacity:1;background:#b3a9dc;color:#5b4f86}
+.sv{width:min(360px,78vw);border:0;border-radius:0;box-shadow:var(--px6);margin:10px auto}
+.board{outline:0;border-radius:0;box-shadow:var(--px6)}
+.pc{border:0;border-radius:0;box-shadow:var(--px)}.pc.on,.pc.ok{box-shadow:none}.pc.up{box-shadow:var(--px),0 14px 0 rgba(19,12,51,.35)}.pc.bad{outline:4px dashed var(--seal)}
+.lic{font-size:12px;text-align:center;color:#cfc6f2;font-weight:400;margin:0 16px 14px}
+/* 直式注音：注音在字右側，輕聲點在上、調號在右 */
+.zy{display:inline-flex;align-items:center;margin:0 .04em;white-space:nowrap}.zb{display:inline-flex;align-items:center;height:1.35em;margin-left:.06em}.zb>span{font:500 .4em/1 "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;position:relative;display:flex;flex-direction:column;align-items:center;padding-right:.62em}
+.zb i{font-style:normal;line-height:1;display:block}.zb .q{line-height:.55}.zb .t{position:absolute;right:0;bottom:.45em}
+p.s,.msg,.rw,.lv small,.lv b{line-height:1.75}
+@media(max-width:480px){.lv{gap:12px;padding:10px 10px 16px}.lv .ch{font-size:36px;min-width:64px;height:60px}.lv b{font-size:18px}.lv small{font-size:14px}.st{font-size:16px;letter-spacing:0}}
+@media(min-width:760px){
+ main:has(>canvas),main:has(>.arena),main:has(>.sv){max-width:960px;display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:30px;grid-template-rows:auto auto auto 1fr;align-items:start}
+ main>.top{grid-column:1/-1}main>canvas,main>.arena,main>.sv{grid-column:1;grid-row:2/span 3;justify-self:center}
+ main:has(>canvas)>:is(p,.msg,.row),main:has(>.arena)>:is(p,.msg,.row),main:has(>.sv)>:is(.msg,.pool){grid-column:2}
+ main>canvas{width:min(100%,calc(100vh - 110px))}main>.arena{width:min(100%,calc(100vh - 200px));margin-top:8px}main>.sv{width:min(100%,calc(100vh - 110px),520px)}
+ main>.msg{width:calc(100% - 8px);box-sizing:border-box;justify-self:center}
+}
+@media(prefers-reduced-motion:no-preference){.pop{display:inline-block}}
 </style>
 </head>
-<body>
+<body><script>if(parent!==window)document.documentElement.className="in"</script>
 <main id="app"></main>
-<p class="s" style="text-align:center;font-size:12px;margin:0 16px 16px">筆順字形資料：Make Me a Hanzi／hanzi-writer-data（Arphic Public License）</p>
+<p class="lic">筆順字形資料：Make Me a Hanzi／hanzi-writer-data（Arphic Public License）</p>
 <script>
+/* ===== 注音：跟著平台的「注音：開／關」。表由平台字典產生，破音字放在詞裡 ===== */
+(function(){let on=true;try{on=localStorage.getItem('zy_v1')!=='0'}catch(e){}if(!on)return;
+const C={"一":"|ㄧ|","三":"|ㄙㄢ|","上":"|ㄕㄤ|ˋ","下":"|ㄒㄧㄚ|ˋ","不":"|ㄅㄨ|ˋ","並":"|ㄅㄧㄥ|ˋ","中":"|ㄓㄨㄥ|","主":"|ㄓㄨ|ˇ","之":"|ㄓ|","也":"|ㄧㄝ|ˇ","了":"˙|ㄌㄜ|","互":"|ㄏㄨ|ˋ","人":"|ㄖㄣ|ˊ","他":"|ㄊㄚ|","以":"|ㄧ|ˇ","仰":"|ㄧㄤ|ˇ","件":"|ㄐㄧㄢ|ˋ","位":"|ㄨㄟ|ˋ","低":"|ㄉㄧ|","住":"|ㄓㄨ|ˋ","來":"|ㄌㄞ|ˊ","例":"|ㄌㄧ|ˋ","依":"|ㄧ|","俐":"|ㄌㄧ|ˋ","保":"|ㄅㄠ|ˇ","修":"|ㄒㄧㄡ|","個":"|ㄍㄜ|ˋ","偏":"|ㄆㄧㄢ|","停":"|ㄊㄧㄥ|ˊ","傾":"|ㄑㄧㄥ|","像":"|ㄒㄧㄤ|ˋ","先":"|ㄒㄧㄢ|","兩":"|ㄌㄧㄤ|ˇ","六":"|ㄌㄧㄡ|ˋ","其":"|ㄑㄧ|ˊ","再":"|ㄗㄞ|ˋ","出":"|ㄔㄨ|","分":"|ㄈㄣ|","切":"|ㄑㄧㄝ|","到":"|ㄉㄠ|ˋ","則":"|ㄗㄜ|ˊ","前":"|ㄑㄧㄢ|ˊ","力":"|ㄌㄧ|ˋ","努":"|ㄋㄨ|ˇ","勻":"|ㄩㄣ|ˊ","勾":"|ㄍㄡ|","包":"|ㄅㄠ|","化":"|ㄏㄨㄚ|ˋ","十":"|ㄕ|ˊ","協":"|ㄒㄧㄝ|ˊ","卡":"|ㄎㄚ|ˇ","去":"|ㄑㄩ|ˋ","又":"|ㄧㄡ|ˋ","口":"|ㄎㄡ|ˇ","可":"|ㄎㄜ|ˇ","右":"|ㄧㄡ|ˋ","同":"|ㄊㄨㄥ|ˊ","向":"|ㄒㄧㄤ|ˋ","哪":"|ㄋㄚ|ˇ","問":"|ㄨㄣ|ˋ","回":"|ㄏㄨㄟ|ˊ","困":"|ㄎㄨㄣ|ˋ","國":"|ㄍㄨㄛ|ˊ","圍":"|ㄨㄟ|ˊ","圓":"|ㄩㄢ|ˊ","在":"|ㄗㄞ|ˋ","均":"|ㄐㄩㄣ|","垂":"|ㄔㄨㄟ|ˊ","塊":"|ㄎㄨㄞ|ˋ","墜":"|ㄓㄨㄟ|ˋ","壓":"|ㄧㄚ|","外":"|ㄨㄞ|ˋ","夠":"|ㄍㄡ|ˋ","大":"|ㄉㄚ|ˋ","太":"|ㄊㄞ|ˋ","央":"|ㄧㄤ|","好":"|ㄏㄠ|ˇ","始":"|ㄕ|ˇ","子":"|ㄗ|ˇ","字":"|ㄗ|ˋ","它":"|ㄊㄚ|","完":"|ㄨㄢ|ˊ","宮":"|ㄍㄨㄥ|","家":"|ㄐㄧㄚ|","寫":"|ㄒㄧㄝ|ˇ","寬":"|ㄎㄨㄢ|","對":"|ㄉㄨㄟ|ˋ","小":"|ㄒㄧㄠ|ˇ","就":"|ㄐㄧㄡ|ˋ","展":"|ㄓㄢ|ˇ","川":"|ㄔㄨㄢ|","工":"|ㄍㄨㄥ|","左":"|ㄗㄨㄛ|ˇ","師":"|ㄕ|","平":"|ㄆㄧㄥ|ˊ","序":"|ㄒㄩ|ˋ","度":"|ㄉㄨ|ˋ","建":"|ㄐㄧㄢ|ˋ","形":"|ㄒㄧㄥ|ˊ","彼":"|ㄅㄧ|ˇ","後":"|ㄏㄡ|ˋ","得":"|ㄉㄜ|ˊ","從":"|ㄘㄨㄥ|ˊ","微":"|ㄨㄟ|ˊ","心":"|ㄒㄧㄣ|","快":"|ㄎㄨㄞ|ˋ","忽":"|ㄏㄨ|","想":"|ㄒㄧㄤ|ˇ","慢":"|ㄇㄢ|ˋ","成":"|ㄔㄥ|ˊ","或":"|ㄏㄨㄛ|ˋ","手":"|ㄕㄡ|ˇ","扣":"|ㄎㄡ|ˋ","把":"|ㄅㄚ|ˇ","折":"|ㄓㄜ|ˊ","拉":"|ㄌㄚ|","拍":"|ㄆㄞ|","拖":"|ㄊㄨㄛ|","拼":"|ㄆㄧㄣ|","持":"|ㄔ|ˊ","指":"|ㄓ|ˇ","按":"|ㄢ|ˋ","捺":"|ㄋㄚ|ˋ","排":"|ㄆㄞ|ˊ","控":"|ㄎㄨㄥ|ˋ","描":"|ㄇㄧㄠ|ˊ","提":"|ㄊㄧ|ˊ","撇":"|ㄆㄧㄝ|ˇ","擠":"|ㄐㄧ|ˇ","擺":"|ㄅㄞ|ˇ","收":"|ㄕㄡ|","放":"|ㄈㄤ|ˋ","散":"|ㄙㄢ|ˇ","整":"|ㄓㄥ|ˇ","料":"|ㄌㄧㄠ|ˋ","斜":"|ㄒㄧㄝ|ˊ","斷":"|ㄉㄨㄢ|ˋ","方":"|ㄈㄤ|","明":"|ㄇㄧㄥ|ˊ","星":"|ㄒㄧㄥ|","是":"|ㄕ|ˋ","時":"|ㄕ|ˊ","曲":"|ㄑㄩ|","書":"|ㄕㄨ|","最":"|ㄗㄨㄟ|ˋ","會":"|ㄏㄨㄟ|ˋ","有":"|ㄧㄡ|ˇ","木":"|ㄇㄨ|ˋ","本":"|ㄅㄣ|ˇ","林":"|ㄌㄧㄣ|ˊ","果":"|ㄍㄨㄛ|ˇ","格":"|ㄍㄜ|ˊ","框":"|ㄎㄨㄤ|","條":"|ㄊㄧㄠ|ˊ","構":"|ㄍㄡ|ˋ","標":"|ㄅㄧㄠ|","樣":"|ㄧㄤ|ˋ","橫":"|ㄏㄥ|ˊ","次":"|ㄘ|ˋ","正":"|ㄓㄥ|ˋ","此":"|ㄘ|ˇ","段":"|ㄉㄨㄢ|ˋ","每":"|ㄇㄟ|ˇ","比":"|ㄅㄧ|ˇ","沒":"|ㄇㄟ|ˊ","河":"|ㄏㄜ|ˊ","沿":"|ㄧㄢ|ˊ","法":"|ㄈㄚ|ˇ","淺":"|ㄑㄧㄢ|ˇ","湊":"|ㄘㄡ|ˋ","準":"|ㄓㄨㄣ|ˇ","照":"|ㄓㄠ|ˋ","甚":"|ㄕㄣ|ˋ","用":"|ㄩㄥ|ˋ","田":"|ㄊㄧㄢ|ˊ","由":"|ㄧㄡ|ˊ","留":"|ㄌㄧㄡ|ˊ","畫":"|ㄏㄨㄚ|ˋ","白":"|ㄅㄞ|ˊ","的":"˙|ㄉㄜ|","目":"|ㄇㄨ|ˋ","直":"|ㄓ|ˊ","相":"|ㄒㄧㄤ|","看":"|ㄎㄢ|ˋ","短":"|ㄉㄨㄢ|ˇ","碰":"|ㄆㄥ|ˋ","確":"|ㄑㄩㄝ|ˋ","示":"|ㄕ|ˋ","稍":"|ㄕㄠ|","稱":"|ㄔㄥ|","穩":"|ㄨㄣ|ˇ","空":"|ㄎㄨㄥ|","窄":"|ㄓㄞ|ˇ","立":"|ㄌㄧ|ˋ","第":"|ㄉㄧ|ˋ","筆":"|ㄅㄧ|ˇ","粗":"|ㄘㄨ|","約":"|ㄩㄝ|","紅":"|ㄏㄨㄥ|ˊ","純":"|ㄔㄨㄣ|ˊ","級":"|ㄐㄧ|ˊ","細":"|ㄒㄧ|ˋ","結":"|ㄐㄧㄝ|ˊ","綠":"|ㄌㄩ|ˋ","緊":"|ㄐㄧㄣ|ˇ","線":"|ㄒㄧㄢ|ˋ","緣":"|ㄩㄢ|ˊ","績":"|ㄐㄧ|","置":"|ㄓ|ˋ","美":"|ㄇㄟ|ˇ","能":"|ㄋㄥ|ˊ","腕":"|ㄨㄢ|ˋ","至":"|ㄓ|ˋ","與":"|ㄩ|ˇ","舒":"|ㄕㄨ|","色":"|ㄙㄜ|ˋ","花":"|ㄏㄨㄚ|","落":"|ㄌㄨㄛ|ˋ","著":"˙|ㄓㄜ|","處":"|ㄔㄨ|ˋ","號":"|ㄏㄠ|ˋ","行":"|ㄒㄧㄥ|ˊ","被":"|ㄅㄟ|ˋ","裡":"|ㄌㄧ|ˇ","要":"|ㄧㄠ|ˋ","規":"|ㄍㄨㄟ|","視":"|ㄕ|ˋ","覺":"|ㄐㄩㄝ|ˊ","角":"|ㄐㄧㄠ|ˇ","解":"|ㄐㄧㄝ|ˇ","評":"|ㄆㄧㄥ|ˊ","試":"|ㄕ|ˋ","調":"|ㄊㄧㄠ|ˊ","議":"|ㄧ|ˋ","變":"|ㄅㄧㄢ|ˋ","讓":"|ㄖㄤ|ˋ","豎":"|ㄕㄨ|ˋ","資":"|ㄗ|","起":"|ㄑㄧ|ˇ","超":"|ㄔㄠ|","距":"|ㄐㄩ|ˋ","跟":"|ㄍㄣ|","軌":"|ㄍㄨㄟ|ˇ","軸":"|ㄓㄡ|ˊ","轉":"|ㄓㄨㄢ|ˇ","近":"|ㄐㄧㄣ|ˋ","返":"|ㄈㄢ|ˇ","退":"|ㄊㄨㄟ|ˋ","這":"|ㄓㄜ|ˋ","速":"|ㄙㄨ|ˋ","連":"|ㄌㄧㄢ|ˊ","進":"|ㄐㄧㄣ|ˋ","遍":"|ㄅㄧㄢ|ˋ","過":"|ㄍㄨㄛ|ˋ","道":"|ㄉㄠ|ˋ","達":"|ㄉㄚ|ˊ","避":"|ㄅㄧ|ˋ","還":"|ㄏㄞ|ˊ","邊":"|ㄅㄧㄢ|","部":"|ㄅㄨ|ˋ","重":"|ㄓㄨㄥ|ˋ","鉤":"|ㄍㄡ|","錯":"|ㄘㄨㄛ|ˋ","鎖":"|ㄙㄨㄛ|ˇ","長":"|ㄔㄤ|ˊ","開":"|ㄎㄞ|","間":"|ㄐㄧㄢ|","關":"|ㄍㄨㄢ|","離":"|ㄌㄧ|ˊ","靠":"|ㄎㄠ|ˋ","面":"|ㄇㄧㄢ|ˋ","項":"|ㄒㄧㄤ|ˋ","順":"|ㄕㄨㄣ|ˋ","頓":"|ㄉㄨㄣ|ˋ","顆":"|ㄎㄜ|","題":"|ㄊㄧ|ˊ","首":"|ㄕㄡ|ˇ","體":"|ㄊㄧ|ˇ","高":"|ㄍㄠ|","鬆":"|ㄙㄨㄥ|","黏":"|ㄋㄧㄢ|ˊ","點":"|ㄉㄧㄢ|ˇ","齊":"|ㄑㄧ|ˊ"};
+const W={"部分":["|ㄅㄨ|ˋ","|ㄈㄣ|ˋ"],"每行":["|ㄇㄟ|ˇ","|ㄏㄤ|ˊ"],"排行":["|ㄆㄞ|ˊ","|ㄏㄤ|ˊ"],"沒中":["|ㄇㄟ|ˊ","|ㄓㄨㄥ|ˋ"],"重來":["|ㄔㄨㄥ|ˊ","|ㄌㄞ|ˊ"],"重整":["|ㄔㄨㄥ|ˊ","|ㄓㄥ|ˇ"],"空格":["|ㄎㄨㄥ|ˋ","|ㄍㄜ|ˊ"],"空白":["|ㄎㄨㄥ|ˋ","|ㄅㄞ|ˊ"],"格子":["|ㄍㄜ|ˊ","˙|ㄗ|"],"位子":["|ㄨㄟ|ˋ","˙|ㄗ|"],"寫得":["|ㄒㄧㄝ|ˇ","˙|ㄉㄜ|"],"了解":["|ㄌㄧㄠ|ˇ","|ㄐㄧㄝ|ˇ"],"出沒":["|ㄔㄨ|","|ㄇㄛ|ˋ"],"勻稱":["|ㄩㄣ|ˊ","|ㄔㄥ|ˋ"],"離得":["|ㄌㄧ|ˊ","˙|ㄉㄜ|"],"變得":["|ㄅㄧㄢ|ˋ","˙|ㄉㄜ|"],"一樣":["|ㄧ|","|ㄧㄤ|ˋ"],"落在":["|ㄌㄨㄛ|ˋ","|ㄗㄞ|ˋ"],"直直落下":["|ㄓ|ˊ","|ㄓ|ˊ","|ㄌㄨㄛ|ˋ","|ㄒㄧㄚ|ˋ"],"田字格":["|ㄊㄧㄢ|ˊ","|ㄗ|ˋ","|ㄍㄜ|ˊ"]};
+const L=Math.max(...Object.keys(W).map(k=>k.length)),H=/[\u4e00-\u9fff]/;
+const mk=(c,z)=>{const e=document.createElement('span');e.className='zy';const [q,b,t]=z.split('|');e.innerHTML='<span class="zc">'+c+'</span><span class="zb"><span>'+(q?'<i class="q">'+q+'</i>':'')+[...b].map(x=>'<i>'+x+'</i>').join('')+(t?'<span class="t">'+t+'</span>':'')+'</span></span>';return e};
+const node=n=>{const t=n.nodeValue,f=document.createDocumentFragment();let i=0;while(i<t.length){let d=0;for(let l=Math.min(L,t.length-i);l>1&&!d;l--){const w=W[t.substr(i,l)];if(w){w.forEach((z,j)=>f.append(mk(t[i+j],z)));i+=l;d=1}}if(d)continue;f.append(C[t[i]]?mk(t[i],C[t[i]]):t[i]);i++}n.replaceWith(f)};
+const run=()=>{const w=document.createTreeWalker(document.getElementById('app'),NodeFilter.SHOW_TEXT),a=[];let n;while(n=w.nextNode())if(H.test(n.nodeValue)&&!n.parentElement.closest('.zy,svg'))a.push(n);a.forEach(node);ob.takeRecords()};
+const ob=new MutationObserver(run);ob.observe(document.getElementById('app'),{childList:true,subtree:true,characterData:true});
+})();
 const app=document.getElementById('app');
 /* 平台整合：與外層平台用 postMessage 溝通（進度存取、通關通知） */
 const post=m=>{try{parent!==window&&parent.postMessage(Object.assign({src:'calligraphy'},m),'*')}catch(e){}};
@@ -86,7 +136,7 @@ function home(){
   saveP();
   const l1=prog[1].length>=5;
   const lv=(ch,name,desc,st,dis,go)=>`<button class="lv" ${dis?'disabled':''} onclick="${go}"><span class="ch k">${ch}</span><span><b>${name}</b><small>${desc}</small></span><span class="st">${st}</span></button>`;
-  app.innerHTML=`<h1 class="k">國字小書法家</h1><p class="s">先穩、再順、再美、最後寫得好看。目前稱號：<b>${title(total())}</b>（${total()} 顆星）</p>`+
+  app.innerHTML=`<h1 class="k hm">國字小書法家</h1><p class="s">先穩、再順、再美、最後寫得好看。目前稱號：<b>${title(total())}</b>（${total()} 顆星）</p>`+
    lv('穩','第 1 關・控筆','沿著軌道描線',S(Math.min(3,Math.floor(sum(prog[1])/5))),false,'lvl1(0)')+
    lv('順','第 2 關・筆順','把筆畫排成正確順序',l1?S(Math.min(3,Math.floor(sum(prog[2])/5))):'🔒',!l1,'lvl2()')+
    lv('美','第 3 關・結構','把部件拼進正確位置',window.__u3?S(Math.min(3,Math.floor(sum(prog[3])/5))):'🔒',!window.__u3,'lvl3()')+
@@ -168,7 +218,7 @@ function done2(){
   const t=sum(prog[2]);window.__u3=1;post({type:'level',level:2,stars:t});saveP();
   app.innerHTML=`<h1 class="k">第 2 關完成</h1><div class="big">${S(Math.min(3,Math.floor(t/5)))}</div>
   <p class="s" style="text-align:center">本關得到 ${t} 顆星。目前稱號：<b>${title(total())}</b></p>
-  <div class="row"><button class="btn" onclick="home()">回主畫面</button></div>`;
+  <div class="row"><button class="btn" onclick="home()">回關卡</button></div>`;
 }
 
 /* ---------- 第 3 關 ---------- */
@@ -200,9 +250,9 @@ function lvl3(){
       e.onpointerup=()=>{if(!drag)return;drag=false;e.classList.remove('up');e.style.transition='';
         const cx=e.offsetLeft+e.offsetWidth/2,cy=e.offsetTop+e.offsetHeight/2;
         if(cx<0||cx>W||cy<0||cy>W){home();return}
-        setBox(e,cx-bw/2,cy-bh/2,bw,bh);e.style.padding='12px';e.classList.add('on','drop');setTimeout(()=>e.classList.remove('drop'),300);
+        e.style.transition='none';setBox(e,cx-bw/2,cy-bh/2,bw,bh);e.style.padding='12px';e.classList.add('on','drop');setTimeout(()=>e.classList.remove('drop'),300);
         e.on=true;e.style.zIndex=bw*bh>W*W*.3?2:3;ck.disabled=!P.every(p=>p.on);
-        if(outside(e)){e.classList.add('bad');m.textContent='超出田字格了，部件要整個放在框裡。'}};
+        if(outside(e)){e.classList.add('bad');m.textContent='超出田字格了，部件要整個放在框裡。'}e.style.transition=''};
       P.push(e);ar.appendChild(e);
     });
     const perms=a=>a.length<2?[a]:a.flatMap((x,i)=>perms(a.filter((_,j)=>j!=i)).map(r=>[x,...r]));
@@ -230,7 +280,7 @@ function lvl3(){
       const first=evalPerm(P.map(p=>p.idx));let r=first.ok?first:null;
       if(!r)for(const pm of ps){const v=evalPerm(pm);if(v.ok){r=v;break}}
       if(!r){miss++;P.forEach((p,j)=>p.classList.toggle('bad',first.bad.includes(j)));m.textContent=first.msg;return}
-      locked=true;ck.disabled=true;P.forEach(p=>p.classList.add('ok'));
+      locked=true;ck.disabled=true;P.forEach(p=>{p.classList.remove('bad');p.classList.add('ok')});
       const st=miss==0?3:miss==1?2:1;prog[3][k]=st;
       m.innerHTML=`<span class="pop">${S(st)}</span><br>拼好了「${c}」！`;
       ck.outerHTML=`<button class="btn" onclick="${k<4?`window.__n3(${k+1})`:'done3()'}">${k<4?'下一題':'看成績'}</button>`};
@@ -241,7 +291,7 @@ function done3(){
   const t=sum(prog[3]);window.__u4=1;post({type:'level',level:3,stars:t});saveP();
   app.innerHTML=`<h1 class="k">第 3 關完成</h1><div class="big">${S(Math.min(3,Math.floor(t/5)))}</div>
   <p class="s" style="text-align:center">本關得到 ${t} 顆星。目前稱號：<b>${title(total())}</b></p>
-  <div class="row"><button class="btn" onclick="home()">回主畫面</button></div>`;
+  <div class="row"><button class="btn" onclick="home()">回關卡</button></div>`;
 }
 const CH4=[{"c":"十","g":[0,0]},{"c":"人","g":[0,0]},{"c":"大","g":[0,0,0]},{"c":"工","g":[0,0,0]},{"c":"三","g":[0,0,0]},{"c":"川","g":[0,0,0]},{"c":"木","g":[0,0,0,0]},{"c":"目","g":[0,0,0,0,0]},{"c":"明","g":[0,0,0,0,1,1,1,1]},{"c":"好","g":[0,0,0,1,1,1]},{"c":"林","g":[0,0,0,0,1,1,1,1]},{"c":"河","g":[0,0,0,1,2,2,2,1]},{"c":"花","g":[0,0,0,1,1,2,2],"top":[0]},{"c":"字","g":[0,1,1,2,2,2],"top":[0,1]},{"c":"想","g":[0,0,0,0,1,1,1,1,1,2,2,2,2],"top":[0,1]},{"c":"困","g":[0,0,1,1,1,1,0]},{"c":"問","g":[0,0,0,0,0,0,0,0,1,1,1]}];
 /* ---------- 第 4 關：寫得好看（六大視覺幾何指標） ---------- */
@@ -280,7 +330,7 @@ function lvl4(k,keep){
   cv.onpointermove=e=>{if(!cur)return;const q=mk(e),a=cur[cur.length-1],v=dist(q,a)/Math.max(1,q[2]-a[2]),wd=e.pointerType=='pen'&&e.pressure>0?12+22*e.pressure:Math.max(12,Math.min(34,34-9*v));q[3]=a[3]*.6+wd*.4;cur.push(q);draw()};
   cv.onpointerup=()=>{if(!cur)return;if(cur.length>=3)strokes.push(cur);cur=null;draw();if(strokes.length==n)finish()};
   document.getElementById('un').onclick=()=>{if(done)return;strokes.pop();draw();m.textContent=''};
-  document.getElementById('gd').onclick=e=>{guide=!guide;e.target.textContent='描紅：'+(guide?'開':'關');draw()};
+  document.getElementById('gd').onclick=e=>{guide=!guide;e.currentTarget.textContent='描紅：'+(guide?'開':'關');draw()};
   const finish=()=>{
     done=true;draw();
     const b=document.getElementById('b'),retry=`<button class="btn g" onclick="lvl4(${k},1)">再寫一次</button>`;
@@ -338,7 +388,7 @@ function done4(){
   const t=sum(prog[4]);post({type:'level',level:4,stars:t});saveP();
   app.innerHTML=`<h1 class="k">第 4 關完成</h1><div class="big">${S(Math.min(3,Math.floor(t/5)))}</div>
   <p class="s" style="text-align:center">本關得到 ${t} 顆星。目前稱號：<b>${title(total())}</b></p>
-  <div class="row"><button class="btn" onclick="home()">回主畫面</button></div>`;
+  <div class="row"><button class="btn" onclick="home()">回關卡</button></div>`;
 }
 home();
 post({type:'ready'});

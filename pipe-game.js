@@ -11,7 +11,7 @@ var PP_FAIL = {
 
 function pipeGame() {
   app.innerHTML = topbar("🔧 水管工") +
-    '<p class="sub">每一步（放水管、轉水管、拆水管）都要先答對題庫的題目。水流不等人，答快一點！</p>' +
+    '<p class="sub">每一步（放水管、轉水管、拆水管）都要先答對題庫的題目。每答一題，水就前進一格，想好再答！</p>' +
     '<div class="grid">' + PipeEngine.DIFFS.map(function (d, i) {
       return '<button class="game" data-d="' + i + '"><b>' + d.name + '</b><span>' + d.size + '×' + d.size + ' 地圖</span></button>';
     }).join("") + '</div>';
@@ -24,18 +24,20 @@ function pipePlay(di) {
   var PE = PipeEngine, DX = PE.DX, DY = PE.DY;
   if (!document.getElementById("ppcss")) {
     var st = document.createElement("style"); st.id = "ppcss";
-    st.textContent =
-      "#pp .hud{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px}#pp .hud span{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:6px 12px;font-weight:700;font-size:16px}" +
-      "#pp .wrap{overflow:auto;border:3px solid var(--line);border-radius:14px;background:var(--card);max-width:100%;touch-action:manipulation;-webkit-user-select:none;user-select:none}#pp canvas{display:block;margin:0 auto}" +
-      "#pp .modes,#pp .types{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}#pp .modes button{flex:1}" +
-      "#pp .modes button{padding:8px 4px;font-size:16px;white-space:nowrap}#pp .modes button.on{outline:4px solid var(--ink)}#pp .modes button:not(.on){opacity:.65}" +
-      "#pp .types button{flex:1;min-width:70px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px;background:var(--card);color:var(--ink);border:3px solid var(--line)}" +
-      "#pp .types button.on{border-color:var(--pri);background:var(--c1)}#pp .types canvas{width:44px;height:44px}" +
-      "#pp .mv{display:flex;gap:8px;align-items:center}#pp .mv .msg{flex:1;margin:0;text-align:left}" +
-      "#pp_log{font-size:13px;color:var(--mute);max-height:110px;overflow:auto;border-top:1px solid var(--line);padding-top:8px;margin-top:10px}" +
-      "#pp_ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;align-items:center;justify-content:center;padding:16px}" +
-      "#pp_ov .box{background:var(--card);color:var(--ink);border-radius:16px;padding:18px;max-width:440px;width:100%;max-height:92vh;overflow:auto;text-align:center}" +
-      "#pp_ov .q{font-size:40px;margin:10px 0}#pp_ov .opts button{font-size:30px;min-height:70px}";
+    st.textContent = `#pp{--card:#fff;--ink:#1c1247;--mute:#5b4f86;--line:#cfc6f2;--k:#130c33}
+#app:has(#pp) .top{margin-bottom:14px}
+#pp .hud{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin:0 4px 16px}#pp .hud>span{background:#fff;color:#1c1247;padding:8px 14px;font-weight:900;font-size:17px;box-shadow:0 -4px 0 var(--k),0 4px 0 var(--k),-4px 0 0 var(--k),4px 0 0 var(--k)}
+#pp .wrap{overflow:auto;background:var(--k);max-width:100%;margin:0 6px;box-shadow:0 -6px 0 var(--k),0 6px 0 var(--k),-6px 0 0 var(--k),6px 0 0 var(--k);touch-action:manipulation;-webkit-user-select:none;user-select:none}#pp canvas{display:block;margin:0 auto}
+#pp .modes,#pp .types{display:flex;gap:14px;margin:20px 4px;flex-wrap:wrap}#pp .modes button{flex:1;padding:10px 4px 14px;font-size:17px;white-space:nowrap;background:#fff}#pp .modes button.on{background:#ffd84a}
+#pp .types button{flex:1;min-width:70px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px 14px;background:#fff;font-size:15px}#pp .types button.on{background:#ffd84a}#pp .types canvas{width:48px;height:48px}#pp .types #pp_rot{flex-direction:row;background:#38bdf2;font-size:17px;justify-content:center}
+#pp .row{margin:0 4px}#pp #pp_skip{font-size:15px;padding:8px 10px 12px}
+#pp .mv{margin:18px 4px 0}#pp .mv .msg{margin:0;text-align:left;color:#fff;font-weight:700;font-size:16px}
+#pp_log{font-size:14px;color:#d9d0ff;max-height:96px;overflow:auto;margin:10px 4px 0}
+#pp_ov{display:none;position:fixed;inset:0;background:rgba(19,12,51,.8);z-index:50;align-items:center;justify-content:center;padding:20px}
+#pp_ov .box{background:#efeaff;color:#1c1247;padding:20px;max-width:560px;width:100%;max-height:92vh;overflow:auto;text-align:center;box-shadow:0 -8px 0 var(--k),0 8px 0 var(--k),-8px 0 0 var(--k),8px 0 0 var(--k)}
+#pp_ov .q{font-size:48px}#pp_ov .box>.pxi{margin:4px auto 10px;display:block}#pp_ov .row{margin:20px 4px 4px}
+@media(max-height:820px){#pp_ov{padding:12px}#pp_ov .box{padding:12px 18px}#pp_ov .q{font-size:38px;margin:6px auto 14px}#pp_ov .opts button{min-height:84px;font-size:32px}#pp_ov .row{margin:16px 4px 4px}#pp_ov .row button{min-height:44px;padding:6px 10px 10px}}
+@media(min-width:900px){#pp{display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:26px;grid-template-rows:auto auto auto auto auto 1fr;align-items:start}#pp .hud{grid-column:1/-1}#pp .wrap{grid-column:1;grid-row:2/span 5;justify-self:center}#pp .modes,#pp .row,#pp .types,#pp .mv,#pp_log{grid-column:2}#pp .modes{margin-top:4px}#pp .types button{min-width:calc(50% - 10px)}#pp_ov .row{grid-column:auto}}`; // 夜晚街機風（2026-12）
     document.head.appendChild(st);
   }
   var diff = PE.DIFFS[di] || PE.DIFFS[0];
@@ -43,15 +45,30 @@ function pipePlay(di) {
   var mode = "place", ptype = "straight", prot = 0, pending = null, lastTick = performance.now(), raf = 0, ended = false, qlock = false, hit = null;
   var pop = "";
   var N = level.size;
+  // 像素圖：沿用首頁的像素圖工具（pxURL）；沒有時退回 emoji
+  var IMG = {};
+  if (typeof PXA !== "undefined" && typeof pxURL === "function") {
+    if (!PXA.spr.rock) Object.assign(PXA.spr, {
+      rock: "............|....kkkkk...|...khhhhhk..|..khwwhhhhk.|.khwhhhhhhhk|.khhhhhhhhhk|khhhhhhhhtth|khhhhhhhtttk|khhhhhttttk.|kkhhttttttkk|.kkkkkkkkkk.|............",
+      tap: "...kkkkkk...|...krrrrk...|....khhk....|.kkkkhhkkkkk|khhhhhhhhhhk|khhwwwwhhhhk|khhhhhhhhhkk|khhkkkkkkk..|khhk........|khhk........|kkkk........|.bb.........",
+      splash: "b....bb....b|.b...bb...b.|..bb.bb.bb..|...bbbbbb...|.bbbwwwwbbb.|bbbwwwwwwbbb|bbbwwwwwwbbb|.bbbwwwwbbb.|...bbbbbb...|..bb.bb.bb..|.b...bb...b.|b....bb....b"
+    });
+    ["rock", "tap", "house", "splash"].forEach(function (n) { var im = new Image(); im.src = pxURL(n); IMG[n] = im; });
+  }
+  function icon(n, emo, x, y, z) { // 把圖畫在格子中央
+    var im = IMG[n], mx = x * cs + cs / 2, my = y * cs + cs / 2;
+    if (im && im.complete && im.naturalWidth) { var w = cs * z; ctx.imageSmoothingEnabled = false; ctx.drawImage(im, mx - w / 2, my - w * im.naturalHeight / im.naturalWidth / 2, w, w * im.naturalHeight / im.naturalWidth); }
+    else { ctx.font = Math.floor(cs * z * .8) + "px sans-serif"; ctx.fillStyle = "#000"; ctx.fillText(emo, mx, my + 2); }
+  }
 
   app.innerHTML = topbar("🔧 水管工・" + diff.name) +
-    '<div id="pp"><div class="hud"><span id="pp_st" class="nz"></span><span id="pp_cnt" class="nz"></span></div>' +
+    '<div id="pp"><div class="hud"><span id="pp_st"></span><span id="pp_cnt"></span></div>' +
     '<div class="wrap" id="pp_wrap"><canvas id="pp_c"></canvas></div>' +
     '<div class="modes"><button data-m="place">➕ 放水管</button><button data-m="rotate">🔄 轉一下</button><button data-m="remove">🗑️ 拆掉</button></div>'+
-    '<div class="row"><button class="ghost nz" id="pp_skip" style="flex:1">⏭ 跳過這回合（不答題，水流前進一格）</button></div>' +
-    '<div class="types" id="pp_types">' + PE.TYPES.map(function (t) { return '<button data-t="' + t + '"><canvas width="88" height="88"></canvas><span class="nz">' + PE.NAMES[t] + ' <b></b></span></button>'; }).join("") +
-    '<button id="pp_rot" class="nz" style="flex-basis:100%;min-height:44px">↻ 轉換放置方向</button></div>' +
-    '<div class="mv"><div class="msg nz" id="pp_msg">先選動作，再點格子，答對題目才會執行。每答一題（對或錯）算一回合，水流等完出發回合後，每回合前進一格</div></div><div id="pp_log" class="nz"></div>' +
+    '<div class="row"><button class="ghost" id="pp_skip" style="flex:1">⏭ 跳過這回合（不答題，水流前進一格）</button></div>' +
+    '<div class="types" id="pp_types">' + PE.TYPES.map(function (t) { return '<button data-t="' + t + '"><canvas width="88" height="88"></canvas><span>' + PE.NAMES[t] + ' <b></b></span></button>'; }).join("") +
+    '<button id="pp_rot" style="flex-basis:100%;min-height:44px">↻ 轉換放置方向</button></div>' +
+    '<div class="mv"><div class="msg" id="pp_msg">先選動作，再點格子，答對題目才會執行。每答一題（對或錯）算一回合，水流等完出發回合後，每回合前進一格</div></div><div id="pp_log"></div>' +
     '<div id="pp_ov"><div class="box" id="pp_box"></div></div></div>';
   bindBack();
 
@@ -62,8 +79,8 @@ function pipePlay(di) {
   function log(m) { var d = document.createElement("div"); d.textContent = m; var L = $("#pp_log"); L.insertBefore(d, L.firstChild); while (L.childNodes.length > 20) L.removeChild(L.lastChild); }
 
   function layout() {
-    var w = $("#pp_wrap").clientWidth - 6;
-    cs = Math.max(36, Math.floor(Math.min(w, 640) / N));
+    var w = (window.innerWidth >= 900 ? $("#pp").clientWidth - 390 : $("#pp").clientWidth - 14);
+    cs = Math.max(36, Math.floor(Math.min(w, 640, Math.max(420, window.innerHeight - 190)) / N));
     cv.style.width = cs * N + "px"; cv.style.height = cs * N + "px";
     cv.width = cs * N * dpr; cv.height = cs * N * dpr;
   }
@@ -78,16 +95,18 @@ function pipePlay(di) {
     function P(d, f) { return [cx + DX[d] * size * 0.5 * f, cy + DY[d] * size * 0.5 * f]; }
     c.save(); c.globalAlpha = alpha == null ? 1 : alpha; c.lineCap = "butt";
     function seg(w, col, a, b) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
-    function dot(r, col) { c.fillStyle = col; c.beginPath(); c.arc(cx, cy, r, 0, 7); c.fill(); }
-    ops.forEach(function (d) { seg(size * 0.44, "#4a5866", [cx, cy], P(d, 1)); }); dot(size * 0.22, "#4a5866");
-    ops.forEach(function (d) { seg(size * 0.32, "#c9d3dc", [cx, cy], P(d, 1)); }); dot(size * 0.16, "#c9d3dc");
+    function dot(r, col) { c.fillStyle = col; c.fillRect(cx - r, cy - r, r * 2, r * 2); }
+    ops.forEach(function (d) { seg(size * 0.5, "#130c33", [cx, cy], P(d, 1)); }); dot(size * 0.25, "#130c33");
+    ops.forEach(function (d) { seg(size * 0.38, "#9aa3c7", [cx, cy], P(d, 1)); }); dot(size * 0.19, "#9aa3c7");
+    ops.forEach(function (d) { seg(size * 0.2, "#cfd6ee", [cx, cy], P(d, 1)); }); dot(size * 0.1, "#cfd6ee");
+    ops.forEach(function (d) { seg(size * 0.58, "#130c33", P(d, 1), P(d, .8)); seg(size * 0.46, "#9aa3c7", P(d, 1), P(d, .86)); }); // 接口
     if (fill) {
       var any = false;
       ops.forEach(function (d) {
         var f = fill[d] || 0; if (f <= 0) return; any = true;
-        if (entry && entry[d]) seg(size * 0.22, "#2d8cff", P(d, 1), P(d, 1 - f)); else seg(size * 0.22, "#2d8cff", [cx, cy], P(d, f));
+        if (entry && entry[d]) seg(size * 0.28, "#38bdf2", P(d, 1), P(d, 1 - f)); else seg(size * 0.28, "#38bdf2", [cx, cy], P(d, f));
       });
-      if (any) dot(size * 0.11, "#2d8cff");
+      if (any) dot(size * 0.14, "#38bdf2");
     }
     c.restore();
   }
@@ -106,22 +125,21 @@ function pipePlay(di) {
   function draw(now) {
     var p = Math.min(1, (now - lastTick) / 600);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, cs * N, cs * N);
-    var x, y, isDark = getComputedStyle(document.body).colorScheme === "dark";
+    var x, y;
     for (y = 0; y < N; y++) for (x = 0; x < N; x++) {
-      ctx.fillStyle = ((x + y) % 2 ? "#eef3f7" : "#e3eaf0"); if (isDark) ctx.fillStyle = (x + y) % 2 ? "#3a3f46" : "#33383f";
+      ctx.fillStyle = (x + y) % 2 ? "#efeaff" : "#dcd3f7";
       ctx.fillRect(x * cs, y * cs, cs, cs);
     }
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    level.obstacles.forEach(function (o) { ctx.font = Math.floor(cs * 0.7) + "px sans-serif"; ctx.fillText("🪨", o.x * cs + cs / 2, o.y * cs + cs / 2 + 2); });
+    level.obstacles.forEach(function (o) { icon("rock", "🪨", o.x, o.y, .86); });
     // 水源
-    var sc = level.source; ctx.fillStyle = "#2d8cff"; ctx.fillRect(sc.x * cs + 3, sc.y * cs + 3, cs - 6, cs - 6);
-    ctx.save(); ctx.translate(sc.x * cs, sc.y * cs); ctx.lineCap = "butt";
-    var o = pt(cs / 2, cs / 2, sc.dir, 1); ctx.strokeStyle = "#4a5866"; ctx.lineWidth = cs * .44; ctx.beginPath(); ctx.moveTo(cs / 2, cs / 2); ctx.lineTo(o[0], o[1]); ctx.stroke();
-    ctx.strokeStyle = "#2d8cff"; ctx.lineWidth = cs * .22; ctx.beginPath(); ctx.moveTo(cs / 2, cs / 2); ctx.lineTo(o[0], o[1]); ctx.stroke(); ctx.restore();
-    ctx.font = Math.floor(cs * 0.5) + "px sans-serif"; ctx.fillText("💧", sc.x * cs + cs / 2 - cs * 0.12, sc.y * cs + cs / 2);
+    var sc = level.source; ctx.save(); ctx.translate(sc.x * cs, sc.y * cs); ctx.fillStyle = "#130c33"; ctx.fillRect(0, 0, cs, cs); ctx.fillStyle = "#38bdf2"; ctx.fillRect(3, 3, cs - 6, cs - 6);
+    var o = pt(cs / 2, cs / 2, sc.dir, 1); ctx.lineCap = "butt"; ctx.strokeStyle = "#130c33"; ctx.lineWidth = cs * .5; ctx.beginPath(); ctx.moveTo(cs * .8, cs / 2); ctx.lineTo(o[0], o[1]); ctx.stroke();
+    ctx.strokeStyle = "#8fdcff"; ctx.lineWidth = cs * .28; ctx.beginPath(); ctx.moveTo(cs * .8, cs / 2); ctx.lineTo(o[0], o[1]); ctx.stroke(); ctx.restore();
+    icon("tap", "💧", sc.x - .06, sc.y, .7);
     // 終點
-    var tg = level.target; ctx.fillStyle = S.status === "won" ? "#58c26b" : "#f0b84a"; ctx.fillRect(tg.x * cs + 3, tg.y * cs + 3, cs - 6, cs - 6);
-    ctx.font = Math.floor(cs * 0.62) + "px sans-serif"; ctx.fillText("🏠", tg.x * cs + cs / 2, tg.y * cs + cs / 2 + 2);
+    var tg = level.target; ctx.fillStyle = "#130c33"; ctx.fillRect(tg.x * cs, tg.y * cs, cs, cs); ctx.fillStyle = S.status === "won" ? "#35d08a" : "#ffd84a"; ctx.fillRect(tg.x * cs + 3, tg.y * cs + 3, cs - 6, cs - 6);
+    icon("house", "🏠", tg.x, tg.y, .74);
     // 水管
     for (var k in S.pipes) {
       var pp = S.pipes[k], f = cellFill(pp.x, pp.y, p);
@@ -132,9 +150,9 @@ function pipePlay(di) {
     if (pending && pending.mode === "place") {
       ctx.save(); ctx.translate(pending.x * cs, pending.y * cs); drawPipe(ctx, cs, pending.type, pending.rot, null, null, 0.55); ctx.restore();
     }
-    if (pending) { ctx.strokeStyle = "#f08a24"; ctx.lineWidth = 3; ctx.strokeRect(pending.x * cs + 2, pending.y * cs + 2, cs - 4, cs - 4); }
-    if (S.failure) { ctx.font = Math.floor(cs * 0.8) + "px sans-serif"; ctx.fillText("💦", S.failure.x * cs + cs / 2, S.failure.y * cs + cs / 2); }
-    if (hit) { ctx.strokeStyle = "#d9453d"; ctx.lineWidth = 3; ctx.strokeRect(hit.x * cs + 2, hit.y * cs + 2, cs - 4, cs - 4); if (now - hit.t > 600) hit = null; }
+    if (pending) { ctx.strokeStyle = "#ff7a00"; ctx.lineWidth = 4; ctx.strokeRect(pending.x * cs + 2, pending.y * cs + 2, cs - 4, cs - 4); }
+    if (S.failure) icon("splash", "💦", S.failure.x, S.failure.y, .8);
+    if (hit) { ctx.strokeStyle = "#d92743"; ctx.lineWidth = 4; ctx.strokeRect(hit.x * cs + 2, hit.y * cs + 2, cs - 4, cs - 4); if (now - hit.t > 600) hit = null; }
   }
 
   /* ---------- 介面更新 ---------- */
@@ -149,7 +167,7 @@ function pipePlay(di) {
   function hud() {
     if (S.status === "flow") {
       var rd = "第 " + (S.rounds + 1) + " 回合・";
-      setTxt("pp_st", S.wait > 0 ? rd + "⏳ 水流 " + S.wait + " 回合後出發" : rd + "💧 答完一題，水流前進一格");
+      setTxt("pp_st", S.wait > 0 ? rd + "⏳ 水流 " + S.wait + " 回合後流出" : rd + "💧 答完一題，水流前進一格");
     } else setTxt("pp_st", S.status === "won" ? "🎉 成功！" : "💥 失敗");
     setTxt("pp_cnt", "水管 " + PE.counts(S) + " 根");
   }
@@ -213,10 +231,10 @@ function pipePlay(di) {
     addStat("pipe", sname || "本機", won ? 1 : 0, PE.counts(S));
     if (won && typeof awardBadge === "function") awardBadge("pipe_" + diff.id, { easy: "💧", mid: "🌊", hard: "🔧" }[diff.id] || "🔧", "水管工・" + diff.name + "通關");
     var st = S.stats[ME] || { place: 0, rotate: 0, remove: 0 };
-    $("#pp_box").innerHTML = '<h2 style="margin:0 0 8px">' + (won ? "🎉 水流到終點了！" : "💥 失敗了") + '</h2>' +
+    $("#pp_box").innerHTML = (typeof pxI === "function" ? pxI(won ? "trophy" : "splash", 96) : "") + '<h2 style="margin:0 0 8px">' + (won ? "🎉 水流到終點了！" : "💥 失敗了") + '</h2>' +
       '<p>' + (won ? "太棒了，管線接通！" : (PP_FAIL[S.failure && S.failure.reason] || "")) + '</p>' +
-      '<p class="nz" style="color:var(--mute)">放 ' + st.place + ' 次・轉 ' + st.rotate + ' 次・拆 ' + st.remove + ' 次</p>' +
-      '<div class="row"><button id="pp_again">再玩一次</button><button class="ghost" id="pp_home">主畫面</button></div>';
+      '<p style="color:var(--mute)">放 ' + st.place + ' 次・轉 ' + st.rotate + ' 次・拆 ' + st.remove + ' 次</p>' +
+      '<div class="row"><button id="pp_again">再玩一次</button><button class="ghost" id="pp_home">回首頁</button></div>';
     $("#pp_ov").style.display = "flex"; pending = null;
     $("#pp_again").onclick = function () { go(pipePlay, di); }; $("#pp_home").onclick = function () { go(home); };
   }
