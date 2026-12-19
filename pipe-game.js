@@ -11,7 +11,7 @@ var PP_FAIL = {
 
 function pipeGame() {
   app.innerHTML = topbar("🔧 水管工") +
-    '<p class="sub">每一步（放水管、轉水管、拆水管）都要先答對題庫的題目。每答一題，水就前進一格，想好再答！</p>' +
+    '<p class="sub">每一步（放水管、拆水管）都要先答對題庫的題目。每答一題，水就前進一格，想好再答！</p>' +
     '<div class="grid">' + PipeEngine.DIFFS.map(function (d, i) {
       return '<button class="game" data-d="' + i + '"><b>' + d.name + '</b><span>' + d.size + '×' + d.size + ' 地圖</span></button>';
     }).join("") + '</div>';
@@ -64,7 +64,7 @@ function pipePlay(di) {
   app.innerHTML = topbar("🔧 水管工・" + diff.name) +
     '<div id="pp"><div class="hud"><span id="pp_st"></span><span id="pp_cnt"></span></div>' +
     '<div class="wrap" id="pp_wrap"><canvas id="pp_c"></canvas></div>' +
-    '<div class="modes"><button data-m="place">➕ 放水管</button><button data-m="rotate">🔄 轉一下</button><button data-m="remove">🗑️ 拆掉</button></div>'+
+    '<div class="modes"><button data-m="place">➕ 放水管</button><button data-m="remove">🗑️ 拆掉</button></div>'+
     '<div class="row"><button class="ghost" id="pp_skip" style="flex:1">⏭ 跳過這回合（不答題，水流前進一格）</button></div>' +
     '<div class="types" id="pp_types">' + PE.TYPES.map(function (t) { return '<button data-t="' + t + '"><canvas width="88" height="88"></canvas><span>' + PE.NAMES[t] + ' <b></b></span></button>'; }).join("") +
     '<button id="pp_rot" style="flex-basis:100%;min-height:44px">↻ 轉換放置方向</button></div>' +
@@ -209,7 +209,7 @@ function pipePlay(di) {
   }
 
   /* ---------- 操作 ---------- */
-  app.querySelectorAll(".modes button").forEach(function (b) { b.onclick = function () { mode = b.dataset.m; icons(); say(mode === "place" ? "選水管種類，點空格放下去" : mode === "rotate" ? "點自己的水管，轉 90 度" : "點自己的水管，拆掉還給水管庫"); }; });
+  app.querySelectorAll(".modes button").forEach(function (b) { b.onclick = function () { mode = b.dataset.m; icons(); say(mode === "place" ? "選水管種類，點空格放下去" : "點自己的水管，拆掉還給水管庫"); }; });
   app.querySelectorAll("#pp_types button[data-t]").forEach(function (b) { b.onclick = function () { ptype = b.dataset.t; mode = "place"; icons(); }; });
   $("#pp_rot").onclick = function () { prot = (prot + 1) % 4; icons(); };
   cv.addEventListener("pointerdown", function (e) {
@@ -233,7 +233,7 @@ function pipePlay(di) {
     var st = S.stats[ME] || { place: 0, rotate: 0, remove: 0 };
     $("#pp_box").innerHTML = (typeof pxI === "function" ? pxI(won ? "trophy" : "splash", 96) : "") + '<h2 style="margin:0 0 8px">' + (won ? "🎉 水流到終點了！" : "💥 失敗了") + '</h2>' +
       '<p>' + (won ? "太棒了，管線接通！" : (PP_FAIL[S.failure && S.failure.reason] || "")) + '</p>' +
-      '<p style="color:var(--mute)">放 ' + st.place + ' 次・轉 ' + st.rotate + ' 次・拆 ' + st.remove + ' 次</p>' +
+      '<p style="color:var(--mute)">放 ' + st.place + ' 次・拆 ' + st.remove + ' 次</p>' +
       '<div class="row"><button id="pp_again">再玩一次</button><button class="ghost" id="pp_home">回首頁</button></div>';
     $("#pp_ov").style.display = "flex"; pending = null;
     $("#pp_again").onclick = function () { go(pipePlay, di); }; $("#pp_home").onclick = function () { go(home); };
