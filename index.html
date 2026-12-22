@@ -682,7 +682,7 @@ html body #ld button{margin:0;border:0;border-radius:0;min-height:72px;font-size
 #pr .pp{position:absolute;transform:translateX(-50%);font-weight:900;font-size:26px;background:#fff;padding:2px 10px;box-shadow:0 0 0 4px var(--k);animation:prpp 1.3s steps(6) forwards;white-space:nowrap;z-index:3}#pr .pp.ok{background:#b9f2d6}#pr .pp.no{background:#ffc2cf}@keyframes prpp{to{transform:translate(-50%,-50px);opacity:0}}
 #pr .cd{background:#efeaff;padding:12px;margin:0 6px 18px;box-shadow:var(--bx)}#pr .cd:empty{display:none}#pr .tg{text-align:center;font-weight:900;font-size:22px}#pr .tg b{display:inline-block;background:#ffd84a;font-size:40px;padding:0 16px;box-shadow:inset 0 0 0 4px var(--k);margin-left:8px}
 #pr .eq{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin:12px 0;min-height:60px}#pr .ppc{display:inline-flex;flex-direction:column;align-items:center;background:#fff;padding:2px 12px;box-shadow:inset 0 0 0 4px var(--c,#b3a9dc)}#pr .ppc b{font-size:30px;line-height:1.2}#pr .ppc small{font-size:14px;font-weight:700}#pr .ppc.em{font-size:28px;font-weight:900;color:#8f85c4;min-width:56px;justify-content:center;min-height:54px}#pr .eq .no{background:#d3214a;color:#fff;font-weight:900;padding:6px 12px;font-size:22px}
-#pr .row2{display:flex;gap:18px;align-items:stretch}#pr .sg{display:grid;gap:14px;flex:none}html body #pr .sg button{width:64px;min-height:56px;margin:0;font-size:32px;padding:0 0 6px;background:#fff}html body #pr .sg button.on{background:#ffa23f}
+#pr .row2{display:flex;gap:18px;align-items:stretch}#pr .row2 .cs{flex:1}#pr .sp{margin:0 0 8px;font-weight:900;color:#c2410c;text-align:center}#pr .sg{display:grid;gap:14px;flex:none}html body #pr .sg button{width:64px;min-height:56px;margin:0;font-size:32px;padding:0 0 6px;background:#fff}html body #pr .sg button.on{background:#ffa23f}
 #pr .cs{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}html body #pr .cs button{margin:0;min-height:126px;padding:4px 2px 12px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}#pr .cs b{font-size:34px}#pr .cs small{font-size:14px}html body #pr .cs button.sel{background:#ffd84a}html body #pr .cs button.tk,html body #pr .cs button.tk:disabled{background:#cfc6f2;opacity:1}html body #pr .cs button:disabled{opacity:.55}
 #pr .btns{display:flex;flex-wrap:wrap;gap:18px;margin:0 6px 16px}#pr .btns button{flex:1 1 110px}#pr .pk{justify-content:center}#pr .pk button{background:#fff;flex:0 1 130px}html body #pr .pk button.on{background:#ffd84a}
 #pr.set .pan{background:#efeaff;padding:12px;margin:0 6px 20px;box-shadow:var(--bx);text-align:center}#pr.set .pan p{font-weight:900;font-size:20px;margin:6px 0 10px}#pr .tl{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:10px}#pr .tc{flex:1 1 150px;max-width:230px;background:#fff;padding:0 0 8px;display:grid;gap:4px;align-content:start;box-shadow:0 0 0 4px var(--k);font-weight:700}#pr .tc>b{background:var(--c);padding:5px;font-size:20px}
@@ -2346,7 +2346,7 @@ var MPR={
  hlstart:["🎲 葫蘆問",2,[["book","輪到你先答題，答對才能擲骰子"],["boom","走到的格子，會再跳到配對的格子"],["cat","格子上有人，就把他頂走"],["trophy","剛好走到最後一格就獲勝，多的要往回走"]]],
  bgstart:["👑 莊家來了",2,[["heart","每個人有 100 格血量"],["book","每一輪先答題，答錯扣 8 格"],["crown","輪流當莊家，大家偷偷選一張牌"],["cards","和莊家選到一樣的牌，就扣牌上的數字"],["trophy","血量歸零就出局，留到最後的人獲勝"]]],
  tpstart:["💎 神廟尋寶",2,[["book","先答題，答對的人平分寶藏"],["ghost","同一種災難出現兩次，還在神廟的人背包全空"],["torch","每一次都要選：繼續探險，或回營地"],["tent","回到營地，寶藏就安全了"],["idol","一個人單獨離開，才能拿神像"],["trophy","一共 5 回合，寶藏最多的人獲勝"]]],
- prstart:["🏴‍☠️ 海盜大作戰",2,[["pship","分成 2～3 隊，每隊最多 3 個人"],["cards","每一題：一人選一張牌，再選＋或－，加起來要剛好等於目標數字"],["heart","撈木桶：答對就把木桶拉上船，船加血，最多 5 個。木桶飄走就拿不到"],["bomb","海戰：時間內答對越多，開砲打別隊的船越多次"],["ghost","海怪：答對 3 題打倒它。海怪準備好就每秒攻擊，船血扣光就輸"],["trophy","打倒海怪的隊都贏"]]],
+ prstart:["🏴‍☠️ 海盜大作戰",2,[["pship","分成 2～3 隊，每隊最多 3 個人"],["cards","每一題：一人選一張牌，合起來要剛好等於目標數字。兩人一隊用加法；三人一隊時，有一個人可以選＋或－"],["heart","撈木桶：答對就把木桶拉上船，船加血，最多 5 個。木桶飄走就拿不到"],["bomb","海戰：時間內答對越多，開砲打別隊的船越多次"],["ghost","海怪：答對 3 題打倒它。海怪準備好就每秒攻擊，船血扣光就輸"],["trophy","打倒海怪的隊都贏"]]],
  kcstart:["🧩 拼拼王國",2,[["book","分隊輪流，答對才能拼一塊地圖"],["puz","路接路，城堡接城堡，草地接草地"],["cat","可以派一個小人占地盤，有人的地方不能放"],["castle","蓋完就算分：路每塊 1 分，城堡每塊 2 分"],["trophy","地圖拼完，分數最高的隊獲勝"]]]};
 function mpRule(k){return '<div id="mpr" data-k="'+k+'"><h2>遊戲規則</h2><ol>'+MPR[k][2].map(function(x,i){return '<li><em class="nz">'+(i+1)+"</em>"+(PXA.spr[x[0]]?pxI(x[0],44):"")+"<p>"+x[1]+"</p></li>"}).join("")+"</ol></div>"}
 
@@ -2474,7 +2474,7 @@ var BAR=["..kkkkkk..",".kssssssk.","knnqnnqnnk","knnqnnqnnk","kssssssssk","knnqn
 var MON=["......kkkkkkkk......","....kkvvvvvvvvkk....","...kvvvvvvvvvvvvk...","..kvvvvvvvvvvvvvvk..","..kvvwwwvvvvwwwvvk..","..kvwwkkwvvwwkkwvk..","..kvwwkkwvvwwkkwvk..","..kvvwwwvvvvwwwvvk..","..kvvvvvvvvvvvvvvk..","..kvvvkkkkkkkkvvvk..","..kvvvkrrrrrrkvvvk..","...kvvvkkkkkkvvvk...","..kvkvvkvvvvkvvkvk..",".kvk.kvvk..kvvk.kvk.","kvk..kvk....kvk..kvk","kvk.kvk......kvk.kvk",".kk..kk......kk..kk."];
 var BALL=[".kk.","kssk","kssk",".kk."];
 // 發牌：5 張 1～R，選 k 張配上＋－，一定湊得出目標
-function deal(R,k){for(var z=0;z<500;z++){var h=[],i;for(i=0;i<5;i++)h.push(1+Math.floor(Math.random()*R));var id=shuf([0,1,2,3,4]).slice(0,k),t=0;id.forEach(function(c,j){t+=(j&&Math.random()<.35?-1:1)*h[c]});if(t>=2&&t!==h[0]+0*0)return{h:h,t:t}}return{h:[1,2,3,4,5],t:3}}
+function deal(R,k){for(var z=0;z<500;z++){var h=[],i;for(i=0;i<5;i++)h.push(1+Math.floor(Math.random()*R));var id=shuf([0,1,2,3,4]).slice(0,k),t=h[id[0]]+h[id[1]];if(k===3)t+=(Math.random()<.4?-1:1)*h[id[2]];if(t>=2)return{h:h,t:t}}return{h:[1,2,3,4,5],t:3}}
 function eq(T,P,show){var a=T.pk.slice().sort(function(x,y){return y[2]-x[2]});return a.map(function(x,i){return '<span class="ppc" style="--c:'+T.col+'"><b>'+(x[2]<0?"－":i?"＋":"")+T.h[x[1]]+"</b><small>"+nz(P[x[0]][0])+"</small></span>"}).join("")}
 function total(T){var s=0;T.pk.forEach(function(x){s+=x[2]*T.h[x[1]]});return s}
 return{SET:SET,TEAM:TEAM,svg:svg,ship:ship,BAR:BAR,MON:MON,BALL:BALL,PAL:PAL,deal:deal,eq:eq,total:total}})();
@@ -2497,7 +2497,7 @@ function prHost(X){
  function mem(i){var a=[];P.forEach(function(p,j){if(p.team===i)a.push(j)});return a}
  function on(i){return mem(i).filter(function(j){return live(P[j])})}
  function need(i){return Math.max(2,Math.min(3,on(i).length||mem(i).length))}
- function newQ(t){var d=PR.deal(R,need(t.i));t.h=d.h;t.tgt=d.t;t.pk=[];t.k=need(t.i);t.qi=++qn;t.bad=0}
+ function newQ(t){var d=PR.deal(R,need(t.i));t.h=d.h;t.tgt=d.t;t.pk=[];t.k=need(t.i);t.qi=++qn;t.bad=0;var o=on(t.i);if(!o.length)o=mem(t.i);t.sp=t.k===3&&o.length?o[t.qi%o.length]:-1} // 三人時輪流一人可選加減
  function ev(t,k,x){t.ev={k:k,id:++eid,x:x||0}}
  function begin(){T=[];for(var i=0;i<n;i++){T.push({i:i,n:PR.TEAM[i][0],col:PR.TEAM[i][1],hp:S.hp,bn:0,dn:0,ev:0,bar:0,mon:0,ms:0,hit:0,out:0});newQ(T[i])}
   app.innerHTML=topbar("🏴‍☠️ 海盜大作戰")+'<div id="pr" class="host"><div class="bar"><span class="say" id="prs"></span><span class="sec nz" id="prt"></span></div><div class="tms" id="prm" style="--n:'+n+'"></div><div class="btns"><button id="prnx">下一個階段</button><button class="ghost" id="prend">結束遊戲</button></div></div>';bindBack();
@@ -2505,14 +2505,19 @@ function prHost(X){
   offs.push(X.rm.on("prpk",pick));tk=setInterval(tick,250);r=0;round()}
  function round(){r++;ph="brl";dl=Date.now()+S.rt*1000;T.forEach(function(t){t.bar=0;t.wait=Date.now()+1500});sync()}
  function msg(){var now=Date.now();return{g:gid,ph:ph,r:r,R:R,t:Math.max(0,Math.ceil((dl-now)/1000)),P:P.map(function(p){return[p.name,p.peer,p.team,live(p)?1:0]}),
-  T:T.map(function(t){return{n:t.n,col:t.col,hp:t.hp,bn:t.bn,h:t.h,tgt:t.tgt,pk:t.pk,k:t.k,qi:t.qi,bad:t.bad,ev:t.ev,out:t.out,dn:t.dn,bar:t.bar?{id:t.bar.id,p:(now-t.bar.t0)/(S.bd*1000),d:S.bd}:0,
+  T:T.map(function(t){return{n:t.n,col:t.col,hp:t.hp,bn:t.bn,h:t.h,tgt:t.tgt,pk:t.pk,k:t.k,sp:t.sp,qi:t.qi,bad:t.bad,ev:t.ev,out:t.out,dn:t.dn,bar:t.bar?{id:t.bar.id,p:(now-t.bar.t0)/(S.bd*1000),d:S.bd}:0,
    mon:t.mon?{hp:t.mon,pr:Math.max(0,Math.ceil((t.ms-now)/1000))}:0}})}}
  function sync(){beat=0;X.rm.emit("prst",msg()).catch(function(){});draw()}
  // 收到學生選牌：點同一張就取消
  function pick(m){var v=m.data;if(gone||!v)return;var pi=-1;P.forEach(function(p,i){if(p.peer===m.peer)pi=i});if(pi<0)return;var t=T[P[pi].team];if(!t||t.qi!==v.qi||t.out||t.dn||!active(t))return;
-  var j=-1;t.pk.forEach(function(x,i){if(x[0]===pi&&x[1]===v.c)j=i});if(j>=0){t.pk.splice(j,1);sync();return}
-  if(t.pk.some(function(x){return x[1]===v.c})||t.pk.length>=t.k||v.c<0||v.c>4)return;var mine=t.pk.filter(function(x){return x[0]===pi}).length,o=Math.max(1,on(t.i).length);if(mine>=Math.ceil(t.k/o))return;
-  t.pk.push([pi,v.c,v.s<0?-1:1]);if(t.pk.length===t.k)check(t);sync()}
+  var j=-1;t.pk.forEach(function(x,i){if(x[0]===pi&&x[1]===v.c)j=i});
+  if(v.on===0){if(j>=0)t.pk.splice(j,1);sync();return}
+  if(j>=0||t.bad){sync();return} // 已經收到了：再回報一次
+  if(t.pk.some(function(x){return x[1]===v.c})||v.c<0||v.c>4){sync();return}
+  var o=Math.max(1,on(t.i).length),lim=Math.ceil(t.k/o),mine=t.pk.filter(function(x){return x[0]===pi});
+  if(mine.length>=lim)t.pk.splice(t.pk.indexOf(mine[0]),1); // 換一張
+  if(t.pk.length>=t.k){sync();return}
+  t.pk.push([pi,v.c,pi===t.sp&&t.k===3&&v.s<0?-1:1]);if(t.pk.length===t.k)check(t);sync()}
  function active(t){return ph==="brl"?!!t.bar:ph==="bat"||ph==="mon"&&t.mon>0}
  function check(t){var s=PR.total(t);if(s!==t.tgt){t.bad=s;ev(t,"bad",s);var q=t.qi;setTimeout(function(){if(!gone&&t.qi===q){t.pk=[];t.bad=0;sync()}},1800);return}
   if(ph==="brl"){t.bn++;t.hp+=S.add;ev(t,"catch",t.bar.id);t.bar=0;t.wait=Date.now()+2200}
@@ -2531,7 +2536,7 @@ function prHost(X){
   else if(ph==="rb"||ph==="bat"){if(now>=dl){next();return}}
   else if(ph==="mon"){T.forEach(function(t){if(t.out||t.dn||!t.mon)return;if(now>=t.at){t.at+=1000/Math.max(.1,S.ma);t.hp=Math.max(0,t.hp-1);ev(t,"bite");if(!t.hp){t.out=1}ch=true}});if(T.every(function(t){return t.out||t.dn})){end();return}}
   // 隊上有人斷線：需要的牌數跟著變少
-  T.forEach(function(t){var k=need(t.i);if(ph!=="end"&&k<t.k&&t.pk.length<k){t.k=k;ch=true}});
+  T.forEach(function(t){var k=need(t.i);if(ph!=="end"&&k<t.k){newQ(t);ch=true}});
   if(ch){sync();return}if(++beat>=8)sync();else sec()}
  function sec(){var e=$("#prt");if(e)e.textContent=dl?Math.max(0,Math.ceil((dl-Date.now())/1000)):""}
  function draw(){if(gone||!$("#prm"))return;var D=msg();sec();prPut($("#prs"),prPhase(D));
@@ -2542,11 +2547,11 @@ function prHost(X){
 
 /* ----- 學生 ----- */
 function prStudent(X){
- var D=null,tk=0,sg=1,offs=[],seen={},won="",bt={};
+ var D=null,tk=0,sg=1,pend=null,offs=[],seen={},won="",bt={};
  function on(){return !!document.getElementById("prf")}
  function draw(){var me=-1;D.P.forEach(function(p,i){if(p[1]===myId)me=i});var ti=me>=0?D.P[me][2]:-1,t=D.T[ti],ph=D.ph;
   if(!on()){app.innerHTML=topbar("🏴‍☠️ "+nz(X.name))+'<div id="pr"><div class="bar"><span id="prw"></span><span id="prs"></span><span class="sec nz" id="prt"></span></div><div class="sea" id="prf"><div class="me" id="prme"></div><div class="far" id="prfar"></div><div class="brl" id="prb"></div><div class="fx" id="prx"></div></div><div class="say" id="pry"></div><div class="cd" id="prc"></div></div>';bindBack();
-   $("#prc").onclick=function(e){var b=e.target.closest("button");if(!b||b.disabled||!D)return;if(b.dataset.s){sg=+b.dataset.s;draw();return}var t=D.T[curT()];if(t)X.rm.emit("prpk",{qi:t.qi,c:+b.dataset.c,s:sg}).catch(function(){})}}
+   $("#prc").onclick=function(e){var b=e.target.closest("button");if(!b||b.disabled||!D)return;if(b.dataset.s){sg=+b.dataset.s;draw();return}var t=D.T[curT()];if(!t)return;var c=+b.dataset.c,me=myMe(),has=t.pk.some(function(x){return x[0]===me&&x[1]===c})||pend&&pend.on&&pend.c===c&&pend.qi===t.qi;pend={qi:t.qi,c:c,on:has?0:1,s:me===t.sp&&t.k===3?sg:1,n:0};send();draw()}}
   prPut($("#prw"),t?'<span class="tg2" style="--c:'+t.col+'">'+t.n+"</span>":"你在旁觀");prPut($("#prs"),prPhase(D));
   if(!t){prPut($("#pry"),"這一場在旁邊看，下一場再加入");return sec()}
   prPut($("#prme"),PR.ship(t.col,t.bn)+prHp(t));
@@ -2557,16 +2562,21 @@ function prStudent(X){
   // 事件動畫
   if(t.ev&&!seen[t.ev.id]){seen[t.ev.id]=1;anim(t.ev,t)}
   D.T.forEach(function(x,i){if(i!==ti&&x.ev&&x.ev.k==="fire"&&x.ev.x===ti&&!seen[x.ev.id]){seen[x.ev.id]=1;shot(false)}});
-  var my=t.pk.filter(function(x){return x[0]===me}),act=!t.out&&!t.dn&&(ph==="brl"&&t.bar||ph==="bat"||ph==="mon"&&t.mon),say,cl="";
+  if(pend){var hs=t.pk.some(function(x){return x[0]===me&&x[1]===pend.c});if(t.qi!==pend.qi||pend.on&&hs||!pend.on&&!hs||pend.n>12||t.bad)pend=null}
+  var pk=t.pk.slice();if(pend){if(pend.on){var lim=Math.ceil(t.k/Math.max(1,D.P.filter(function(p){return p[2]===ti&&p[3]}).length)),mm=pk.filter(function(x){return x[0]===me});if(mm.length>=lim)pk.splice(pk.indexOf(mm[0]),1);if(!pk.some(function(x){return x[1]===pend.c})&&pk.length<t.k)pk.push([me,pend.c,pend.s<0?-1:1])}else pk=pk.filter(function(x){return!(x[0]===me&&x[1]===pend.c)})}
+  var tv=Object.assign({},t,{pk:pk}),isp=me===t.sp&&t.k===3;
+  var my=pk.filter(function(x){return x[0]===me}),act=!t.out&&!t.dn&&(ph==="brl"&&t.bar||ph==="bat"||ph==="mon"&&t.mon),say,cl="";
   if(ph==="end"){say=t.dn?"你們打倒海怪，獲勝了！":t.out?"船沉了…":"遊戲結束";cl=t.dn?"ok":"no";if(t.dn&&won!==D.g){won=D.g;awardBadge("pirate","🏴‍☠️","海盜大作戰・打倒海怪")}}
   else if(ph==="rb")say="休息一下，下一回合馬上開始";
   else if(t.out)say="船沉了，幫隊友加油！";else if(t.dn)say="打倒海怪了！等其他隊";
   else if(!act)say=ph==="brl"?(t.bn>=PR.SET.max?"木桶裝滿了，等這回合結束":"等下一個木桶飄過來…"):"等一下…";
   else if(t.bad){say="＝ "+t.bad+"，不是 "+t.tgt+"，再試一次";cl="no"}
-  else{var left=t.k-t.pk.length;say=my.length&&left?"等隊友選牌…":left?"選一張牌，湊出 "+t.tgt:"送出了…";cl=my.length?"":"boss"}
+  else{var left=t.k-pk.length;say=my.length&&left?"等隊友選牌…":left?"選一張牌，湊出 "+t.tgt:"送出了…";cl=my.length?"":"boss"}
   var s=$("#pry");s.className="say "+cl;prPut(s,say);
-  prPut($("#prc"),act?'<div class="tg">'+(ph==="brl"?"木桶上的數字":ph==="bat"?"開砲密碼":"打海怪")+' <b class="nz">'+t.tgt+'</b></div><div class="eq">'+(t.pk.length?PR.eq(t,D.P):"")+new Array(Math.max(0,t.k-t.pk.length)+1).join('<span class="ppc em">？</span>')+'</div><div class="row2"><div class="sg"><button data-s="1" class="'+(sg>0?"on":"")+'">＋</button><button data-s="-1" class="'+(sg<0?"on":"")+'">－</button></div><div class="cs">'+t.h.map(function(v,i){var u=t.pk.filter(function(x){return x[1]===i})[0],mine=u&&u[0]===me;return '<button data-c="'+i+'" class="'+(mine?"sel":u?"tk":"")+'"'+(u&&!mine||t.bad||!mine&&t.pk.length>=t.k?" disabled":"")+'><b class="nz">'+(u?(u[2]<0?"－":"＋"):"")+v+"</b>"+(u?"<small>"+nz(D.P[u[0]][0])+"</small>":"")+"</button>"}).join("")+"</div></div>":"");
+  prPut($("#prc"),act?'<div class="tg">'+(ph==="brl"?"木桶上的數字":ph==="bat"?"開砲密碼":"打海怪")+' <b class="nz">'+t.tgt+'</b></div><div class="eq">'+(pk.length?PR.eq(tv,D.P):"")+new Array(Math.max(0,t.k-pk.length)+1).join('<span class="ppc em">？</span>')+'</div>'+(isp?'<p class="sp">你可以選＋或－</p>':"")+'<div class="row2">'+(isp?'<div class="sg"><button data-s="1" class="'+(sg>0?"on":"")+'">＋</button><button data-s="-1" class="'+(sg<0?"on":"")+'">－</button></div>':"")+'<div class="cs">'+t.h.map(function(v,i){var u=pk.filter(function(x){return x[1]===i})[0],mine=u&&u[0]===me;return '<button data-c="'+i+'" class="'+(mine?"sel":u?"tk":"")+'"'+(u&&!mine||t.bad?" disabled":"")+'><b class="nz">'+(u&&u[2]<0?"－":"")+v+"</b>"+(u?"<small>"+nz(D.P[u[0]][0])+"</small>":"")+"</button>"}).join("")+"</div></div>":"");
   sec()}
+ function myMe(){var me=-1;if(D)D.P.forEach(function(p,i){if(p[1]===myId)me=i});return me}
+ function send(){if(!pend)return;pend.n++;pend.at=Date.now();X.rm.emit("prpk",pend).catch(function(){})}
  function curT(){var me=-1;D.P.forEach(function(p,i){if(p[1]===myId)me=i});return me>=0?D.P[me][2]:-1}
  function anim(e,t){var f=$("#prf");if(!f)return;
   if(e.k==="catch"){var b=$("#prb"),sh=$("#prme .sh");if(!b||!sh||b.style.display==="none")return;var r1=b.getBoundingClientRect(),r2=sh.getBoundingClientRect(),fr=f.getBoundingClientRect();b._fly=1;b.classList.add("fly");
@@ -2577,7 +2587,7 @@ function prStudent(X){
   else if(e.k==="bite"){var me=$("#prme");me.classList.remove("hurt");void me.offsetWidth;me.classList.add("hurt");pop("－1","no",me)}}
  function shot(out){var x=$("#prx");if(!x)return;var d=document.createElement("div");d.className="ball "+(out?"out":"in");d.innerHTML=PR.svg(PR.BALL,PR.PAL,"");x.appendChild(d);setTimeout(function(){d.remove();var tg=out?$("#prfar"):$("#prme");if(tg){tg.classList.remove("hurt");void tg.offsetWidth;tg.classList.add("hurt")}pop(out?"開砲命中！":"－"+PR.SET.dmg,out?"ok":"no",tg)},700)}
  function pop(tx,c,el){var f=$("#prf");if(!f||!el)return;var r=el.getBoundingClientRect(),fr=f.getBoundingClientRect(),p=document.createElement("div");p.className="pp "+c;p.textContent=tx;p.style.left=(r.left-fr.left+r.width/2)+"px";p.style.top=(r.top-fr.top+20)+"px";f.appendChild(p);setTimeout(function(){p.remove()},1300)}
- function sec(){var e=$("#prt");if(e&&D)e.textContent=D.t||"";var b=$("#prb");if(b&&!b._fly&&b.style.display==="block"&&D&&D.ph==="brl"){var t=D.T[curT()];if(t&&t.bar){var p=(Date.now()-bt[t.bar.id])/(t.bar.d*1000);b.style.left=(100-Math.min(1.1,Math.max(0,p))*112)+"%"}}}
+ function sec(){var e=$("#prt");if(e&&D)e.textContent=D.t||"";if(pend&&Date.now()-pend.at>800){if(pend.n>12){pend=null;draw()}else send()}var b=$("#prb");if(b&&!b._fly&&b.style.display==="block"&&D&&D.ph==="brl"){var t=D.T[curT()];if(t&&t.bar){var p=(Date.now()-bt[t.bar.id])/(t.bar.d*1000);b.style.left=(100-Math.min(1.1,Math.max(0,p))*112)+"%"}}}
  offs.push(X.rm.on("prst",function(m){var d=m.data;if(!d||!d.T)return;if(!D||D.g!==d.g)seen={};D=d;draw();if(!tk)tk=setInterval(sec,100)}));
  offs.push(X.rm.on("prend",function(m){if(!D||!m.data||m.data.g!==D.g)return;var o=on();D=null;clearInterval(tk);tk=0;if(o)X.onEnd()}));
  return{destroy:function(){clearInterval(tk);offs.forEach(function(f){try{f()}catch(e){}})}}}
