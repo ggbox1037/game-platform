@@ -9,7 +9,13 @@
 | --- | --- |
 | `index.html` | 整個平台（老師／學生畫面、題庫、選擇題、翻牌、魯濱遜漂流記、蛇棋、注音） |
 | `config.js` | **你要修改的唯一檔案**：填入 Supabase 網址與公開金鑰 |
-| `vendor/supabase.js` | supabase-js 2.119.2 的本機副本（不依賴任何 CDN） |
+| `supabase.js` | supabase-js 2.119.2 的本機副本（不依賴任何 CDN） |
+| `fx.js`、`fx.png` | 特效與音效（圖取自 8way-pixel-effects，CC0 授權，可自由使用） |
+| `pipe-engine.js`、`pipe-game.js` | 水管工 |
+| `num-blocks.js` | 數字積木建築師 |
+| `calligraphy-game.js`、`calligraphy.html` | 國字小書法家 |
+| `pipe-engine.test.js` | 水管工的測試（電腦執行 `node pipe-engine.test.js`，網站用不到） |
+| `index.ts`、`schema.sql` | 舊版地下尋金者的伺服器程式，目前的網頁沒有使用 |
 | `vercel.json` | Vercel 設定（安全標頭、快取） |
 
 沒有建置步驟、沒有 `package.json`、沒有伺服器程式碼、沒有資料表。
@@ -43,7 +49,7 @@ window.GAME_CONFIG = {
 ### 方法 A：GitHub ＋ Vercel 網頁（建議，手機也能操作）
 
 1. 註冊 GitHub，建立新的 Repository（例如 `game-platform`），選 Public 或 Private 皆可。
-2. 在 Repository 頁面按 **Add file → Upload files**，上傳 `index.html`、`config.js`、`vercel.json`，以及 **整個 `vendor` 資料夾**（內含 `supabase.js`；請保持資料夾結構），按 **Commit changes**。
+2. 在 Repository 頁面按 **Add file → Upload files**，上傳所有檔案（**全部放在最外層，不要放進資料夾**），按 **Commit changes**。
 3. 到 https://vercel.com ，用 GitHub 帳號登入。
 4. 按 **Add New → Project**，選剛建立的 Repository，按 **Import**。
 5. 設定：
@@ -72,6 +78,8 @@ npx vercel --prod   # 發布到正式網址
 
 - **老師**：開網址 → 選「老師」→「房間代碼」，畫面顯示 4 位數房號 → 選「選擇題搶答」或「🐍 蛇棋」。另有「題庫」、「分數統計」。
 - **學生**：開網址 → 選「學生」→ 輸入暱稱 → 玩單人遊戲，或按「多人連線」輸入老師的房號加入。
+- **錯題複習**：答錯的題目過 3 題會再出現；答對後隔 1、3、7、14 天各再答對一次，才算「學會」，中間答錯就重來。間隔天數可改 `index.html` 裡的 `REV.days`。
+- **音效**：國字勇者右上角可以開關，選擇會記在該台平板。
 - 題庫批次匯入格式：`題目,答案,錯誤選項1,錯誤選項2,錯誤選項3`（後三欄可空白）。
 
 ---

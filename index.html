@@ -471,6 +471,7 @@ input,textarea,select{border-radius:0;border:3px solid var(--line)}
 .ckbar,.msg,.sbleg,.pkinfo{color:var(--ink)}
 /* 注音補齊後的版面（2026-12） */
 .pxsel{display:inline-flex;gap:10px;flex-wrap:wrap;vertical-align:middle;margin:4px}.pxsel button{min-height:44px;padding:4px 10px 8px;font-size:17px;background:#fff;color:#1c1247;flex:none;width:auto}.pxsel button[aria-pressed=true]{background:#ffd84a}
+@media(max-width:600px){.top:has(#fx_snd) #back{order:-2}.top #fx_snd{order:-1;margin-left:auto}}
 #rpg .stat{max-width:100%;min-width:0}#rpg .stat>span{white-space:normal;min-width:0}
 .bdgtoast{max-width:calc(100vw - 24px);width:max-content;box-sizing:border-box}
 #app .row:has(>#wbs){align-items:center}#app .row:has(>#wbs) .pxsel{flex:none;flex-wrap:nowrap}
@@ -709,6 +710,8 @@ html body #ld button{margin:0;border:0;border-radius:0;min-height:72px;font-size
 <script src="pipe-game.js"></script>
 <script src="num-blocks.js"></script>
 <script src="calligraphy-game.js"></script>
+<script src="fx.js"></script>
+<script>if(!window.FX)window.FX={load:function(){},play:function(){return 0},snd:function(){},stop:function(){},button:function(){}}</script>
 <script>
 /* ===== 題庫（所有遊戲共用）===== */
 var SEED=[["ㄇㄚ","媽"],["ㄉㄚˋ","大"],["ㄏㄠˇ","好"],["ㄕㄨㄟˇ","水"],["ㄖˋ","日"],["ㄩㄝˋ","月"],["ㄏㄨㄛˇ","火"],["ㄖㄣˊ","人"],["ㄕㄢ","山"],["ㄎㄡˇ","口"]];
@@ -734,23 +737,25 @@ loadBank();
 var $=function(s){return document.querySelector(s)};
 function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
-/* ===== 錯題複習：答錯 → 過 3 題再出 → 答對 → 隔天再出 → 又答對＝學會。
+/* ===== 錯題複習：答錯 → 過 3 題再出 → 答對 → 隔 1、3、7、14 天各再出一次 → 都答對＝學會；中間答錯就重來。
+   要改間隔天數：改下面 REV.days。每題的 s 是已經答對幾次。
    學生自己玩記在自己名下；老師主持的多人遊戲記在「全班」。所有遊戲都從 mk() 拿題目，所以只在這裡換題 ===== */
-var REV={gap:3,every:2,max:60},revCur=null,revN=9;
+var REV={gap:3,every:2,max:120,days:[1,3,7,14]},revCur=null,revN=9;
 function revKey(n){return "rev_v1_"+(n||(role==="teacher"?"全班":(sname||"本機")))}
 function revGet(n){var o;try{o=JSON.parse(ls(revKey(n))||"null")}catch(e){}return o&&Array.isArray(o.l)?o:{l:[],ok:0}}
 function revPut(o){ls(revKey(),JSON.stringify(o))}
 function revFind(o,q,a){for(var i=0;i<o.l.length;i++)if(o.l[i].q===q&&o.l[i].a===a)return i;return -1}
 function revBank(x){for(var i=0;i<bank.length;i++)if(bank[i].q===x.q&&bank[i].a===x.a)return bank[i];return null}
 function revDue(x){return x.s?x.t<=Date.now():x.g<=0}
-function revTomorrow(){var d=new Date();d.setHours(24,0,0,0);return d.getTime()}
+function revDay(n){var d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+n);return d.getTime()} // n 天後的半夜 12 點
 function revWrong(q,a){ // 只管題庫裡的題目
   if(revCur&&revCur.q===q&&revCur.a===a)revCur.done=1;var B=QZ.base(q,a);q=B.q;a=B.a; // 換了考法也算同一題
   if(!revBank({q:q,a:a}))return;var o=revGet(),i=revFind(o,q,a);if(i>=0)o.l.splice(i,1);
-  o.l.push({q:q,a:a,s:0,g:REV.gap,t:0});if(o.l.length>REV.max)o.l.shift();revPut(o)}
-function revRight(q,a){var B=QZ.base(q,a);q=B.q;a=B.a;var o=revGet(),i=revFind(o,q,a);if(i<0||!revDue(o.l[i]))return;var x=o.l[i],done=x.s===1;
-  if(done){o.l.splice(i,1);o.ok=(o.ok||0)+1}else{x.s=1;x.t=revTomorrow()}revPut(o);
-  if(role!=="teacher")revToast(done?"這題學會了！":"上次答錯，這次答對了！")}
+  o.l.push({q:q,a:a,s:0,g:REV.gap,t:0});
+  if(o.l.length>REV.max){var m=0;o.l.forEach(function(x,k){if(x.s>o.l[m].s)m=k});o.l.splice(m,1)}revPut(o)} // 太多題時，先拿掉最熟的
+function revRight(q,a){var B=QZ.base(q,a);q=B.q;a=B.a;var o=revGet(),i=revFind(o,q,a);if(i<0||!revDue(o.l[i]))return;var x=o.l[i],n=REV.days[x.s],done=!n;
+  if(done){o.l.splice(i,1);o.ok=(o.ok||0)+1}else{x.s++;x.t=revDay(n)}revPut(o);
+  if(role!=="teacher")revToast(done?"這題學會了！":"答對了！"+(n===1?"明天":n+" 天後")+"再練一次")}
 function revToast(t){var d=document.createElement("div");d.className="bdgtoast";d.style.pointerEvents="none";d.innerHTML=pxI("star",24)+" "+esc(t);document.body.appendChild(d);setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},2200)}
 function revPick(item){
   if(role==="teacher"&&revCur&&!revCur.done)revRight(revCur.q,revCur.a); // 主持：換下一題時，這題沒有人答錯
@@ -1046,7 +1051,7 @@ function home(){rebuildBank();
 /* ===== 分數統計（老師）===== */
 function revNames(){var a=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf("rev_v1_")===0)a.push(k.slice(7))}}catch(e){}return a.sort()}
 function revCard(){var a=revNames().map(function(n){return[n,revGet(n)]}).filter(function(x){return x[1].l.length||x[1].ok});
-  return '<div class="card" style="margin-top:12px"><b>錯題複習</b><p class="msg" style="font-size:14px;margin:4px 0">答錯的題目會再出現，隔天又答對才算學會。</p>'+(a.length?'<table><tr><td><b>名字</b></td><td><b>還要練</b></td><td><b>已學會</b></td></tr>'+a.map(function(x){return '<tr><td>'+nz(x[0])+'</td><td style="text-align:left;font-weight:400">'+x[1].l.length+' 題</td><td style="text-align:left;font-weight:400">'+(x[1].ok||0)+' 題</td></tr>'}).join("")+'</table>':'<p class="msg">還沒有錯題。</p>')+'</div>'}
+  return '<div class="card" style="margin-top:12px"><b>錯題複習</b><p class="msg" style="font-size:14px;margin:4px 0">答錯的題目會再出現。答對以後，隔 '+REV.days.join("、")+' 天再各答對一次，才算學會。</p>'+(a.length?'<table><tr><td><b>名字</b></td><td><b>還要練</b></td><td><b>已學會</b></td></tr>'+a.map(function(x){return '<tr><td>'+nz(x[0])+'</td><td style="text-align:left;font-weight:400">'+x[1].l.length+' 題</td><td style="text-align:left;font-weight:400">'+(x[1].ok||0)+' 題</td></tr>'}).join("")+'</table>':'<p class="msg">還沒有錯題。</p>')+'</div>'}
 function statsView(){
   var a=[];try{a=JSON.parse(ls("stats_v1")||"[]")}catch(e){}
   var m={};a.forEach(function(r){var o=m[r.n]||(m[r.n]={n:r.n,p:0,qs:0,qt:0,mp:0,fb:0,fp:0});o.p++;
@@ -3124,7 +3129,7 @@ function rpg(){
   '<div id="rp_victory"><div class="rip" id="rp_vrip"></div><h2>通關</h2><p>勇者找到了寶箱，冒險成功！</p><div class="pxrow" id="rp_vrow"></div><p id="rp_vicm"></p><div class="ob"><button id="rp_vagain">再玩一次</button><button class="ghost" id="rp_vhome">回首頁</button></div></div>'+
   '<div id="rp_defeat"><div class="rip" id="rp_drip"></div><h2>敗北</h2><p>勇者倒在了迷宮之中……</p><p id="rp_defm"></p><div class="ob"><button id="rp_dagain">再次挑戰</button><button class="ghost" id="rp_dhome">回首頁</button></div></div>'+
   '</div>';
-  bindBack();
+  bindBack();FX.load();FX.button(app.querySelector(".top"));
   var root=document.getElementById("rpg"),alive=true,raf=0;
   if(!S.cfg.vt)root.className="h";
   function $(i){return document.getElementById("rp_"+i)}
@@ -3151,7 +3156,7 @@ function rpg(){
   }
   function start(){
     pool=bank.slice();queue=[];hp=S.cfg.hhp;dn=0;shield=0;mi=0;ok=0;over=false;busy=false;mh=S.cfg.mhp;
-    $('defeat').style.display='none';$('victory').style.display='none';rpgFig($('hero'),av?'px:'+av:(S.cfg.hero||RPG_HERO),'');curM=null;
+    FX.stop();$('defeat').style.display='none';$('victory').style.display='none';rpgFig($('hero'),av?'px:'+av:(S.cfg.hero||RPG_HERO),'');curM=null;
     buildMap();showMap();
   }
   function showMap(){$('battle').style.display='none';$('mapview').style.display='block';mode='map';held=null;stats()}
@@ -3216,14 +3221,16 @@ function rpg(){
     var p=L[rnd(L.length)];M.chest={x:p[0],y:p[1]};
   }
   function arrive(){
-    if(M.chest&&M.chest.x===H.x&&M.chest.y===H.y){finish(true);return}
+    if(M.chest&&M.chest.x===H.x&&M.chest.y===H.y){ // 先看寶箱打開，再到通關畫面
+      mode='enc';held=null;FX.snd('chest');var ms=FX.play('chest',$('mapcv'),{size:.5,y:.4});if(ms)M.chest=null;
+      later(function(){finish(true)},ms||300);return}
     for(var j=0;j<M.shs.length;j++){var sh=M.shs[j];if(sh.x===H.x&&sh.y===H.y){
-      shield++;M.shs.splice(j,1);toast('取得護盾！目前有 '+shield+' 個，每個可擋下怪物的一次攻擊。');stats();
+      shield++;M.shs.splice(j,1);FX.snd('item');FX.play('item',$('mapcv'),{size:.4,y:.46});toast('取得護盾！目前有 '+shield+' 個，每個可擋下怪物的一次攻擊。');stats();
       break}}
     for(var i=0;i<M.mons.length;i++){var m=M.mons[i];if(!m.done&&m.x===H.x&&m.y===H.y){encounter(m);return}}
   }
   function encounter(m){
-    mode='enc';held=null;var cv=$('mapcv');cv.classList.add('flash');
+    mode='enc';held=null;FX.snd('meet');var cv=$('mapcv');cv.classList.add('flash');
     later(function(){cv.classList.remove('flash');startBattle(m)},700);
   }
   function startBattle(m){
@@ -3303,26 +3310,29 @@ function rpg(){
     $('opts').querySelectorAll('button').forEach(function(x){if(x.getAttribute('data-o')===cur.a)x.classList.add('ok')});
     if(right){
       ok++;mh-=S.cfg.atk;btn.classList.add('ok');
-      anim($('hero'),'atk');later(function(){anim($('mon'),'shake')},250);
+      var crit=mh<=0;FX.snd('ok');
+      anim($('hero'),'atk');later(function(){anim($('mon'),'shake');FX.snd(crit?'crit':'hit')},250);
+      FX.play(crit?'crit':'cut',$('mon'),{size:crit?1.3:1.1,delay:200});
+      if(ok%2===0){later(function(){FX.snd('level')},750);FX.play('level',$('hero'),{size:1.3,y:.4,delay:750})} // 每答對 2 題升一級
       $('msg').textContent='答對了！造成 '+S.cfg.atk+' 點傷害！';
     }else{
-      hp--;btn.classList.add('bad');anim($('hero'),'shake');addWrong(sname||'本機',cur.q,cur.a,o);
+      hp--;btn.classList.add('bad');FX.snd('bad');anim($('hero'),'shake');addWrong(sname||'本機',cur.q,cur.a,o);
       $('msg').textContent='答錯了！正確答案是「'+cur.a+'」，攻擊落空，勇者失去 1 顆愛心。';
     }
     stats();
     if(hp<=0){later(function(){finish(false)},1200);return}
     if(mh<=0){
-      later(function(){$('msg').textContent='打倒'+monName(mi)+'了！';$('mon').classList.add('die')},1200);
+      later(function(){$('msg').textContent='打倒'+monName(mi)+'了！';FX.snd('down');FX.play('stars',$('mon'),{size:1.1});$('mon').classList.add('die')},1200);
       dn++;curM.done=true;
-      later(function(){showMap();if(dn>=need()&&!M.chest){placeChest();stats();toast('寶箱出現在地圖上了！找到它就通關！',5000)}},2200);
+      later(function(){showMap();if(dn>=need()&&!M.chest){placeChest();stats();FX.snd('item');toast('寶箱出現在地圖上了！找到它就通關！',5000)}},2200);
     }else later(monsterTurn,1800);
   }
   function monsterTurn(){
     if(over)return;
     anim($('mon'),'matk');
     later(function(){
-      if(shield>0){shield--;$('msg').textContent='護盾擋下了怪物的反擊！護盾碎了，剩下 '+shield+' 個。'}
-      else{hp-=S.cfg.matk;anim($('hero'),'shake');$('msg').textContent='怪物反擊！勇者失去 '+S.cfg.matk+' 顆愛心。'}
+      if(shield>0){shield--;FX.snd('block');FX.play('shield',$('hero'),{size:.9});$('msg').textContent='護盾擋下了怪物的反擊！護盾碎了，剩下 '+shield+' 個。'}
+      else{hp-=S.cfg.matk;anim($('hero'),'shake');FX.snd('hurt');FX.play('claw',$('hero'),{size:.9});$('msg').textContent='怪物反擊！勇者失去 '+S.cfg.matk+' 顆愛心。'}
       stats();
       if(hp<=0){later(function(){finish(false)},1200);return}
       later(ask,1600);
@@ -3332,16 +3342,17 @@ function rpg(){
     over=true;busy=true;mode='over';held=null;stats();$('opts').innerHTML='';
     if(!win){
       $('drip').innerHTML=pxI(av||'cat',160);$('defm').textContent='擊敗怪物 '+dn+'/'+S.cfg.mc+' 隻，答對 '+ok+' 題，等級 Lv.'+(1+Math.floor(ok/2));
-      $('defeat').style.display='flex';$('dagain').focus();
+      $('defeat').style.display='flex';$('dagain').focus();FX.snd('lose');
       return;
     }
     $('vrip').innerHTML=pxI(av||'cat',160);$('vrow').innerHTML=M.mons.filter(function(m){return m.done}).map(function(m){var u=monImg(m.id);return u?'<img alt="" class="pxi" src="'+esc(pxSrc(u))+'">':''}).join('');$('vicm').textContent='擊敗怪物 '+dn+' 隻，答對 '+ok+' 題，等級 Lv.'+(1+Math.floor(ok/2));
     awardBadge('rpg','⚔️','國字勇者・通關');$('victory').style.display='flex';$('vagain').focus();
+    FX.snd('win');[[.15,.3,0],[.85,.25,350],[.2,.65,800],[.8,.6,1150]].forEach(function(p){FX.play('fire',$('victory'),{size:Math.min(.35,.4*innerWidth/innerHeight),x:p[0],y:p[1],delay:p[2]})});
   }
   $('vagain').onclick=start;$('dagain').onclick=start;
   $('vhome').onclick=function(){go(home)};$('dhome').onclick=function(){go(home)};
   var stg=root.querySelector('.stage');stg.style.backgroundImage=S.cfg.bg?'url('+S.cfg.bg+')':'';stg.style.backgroundSize=S.cfg.bg?'cover':'';stg.style.backgroundPosition='center';
-  cleanup=function(){alive=false;cancelAnimationFrame(raf);document.removeEventListener('keydown',onKD);document.removeEventListener('keyup',onKU)};
+  cleanup=function(){alive=false;FX.stop();cancelAnimationFrame(raf);document.removeEventListener('keydown',onKD);document.removeEventListener('keyup',onKU)};
   raf=requestAnimationFrame(frame);
   start();
 }

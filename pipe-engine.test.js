@@ -1,4 +1,4 @@
-const assert=require("assert"),E=require("../pipe-engine.js");
+const assert=require("assert"),E=require("./pipe-engine.js");
 let n=0;function t(name,f){f();n++;console.log("ok -",name)}
 function lvl(extra){return Object.assign({seed:1,size:8,tickMs:1000,delay:2,source:{x:0,y:3,dir:1},target:{x:7,y:3},obstacles:[{x:3,y:0}],path:[],inv:{straight:12,elbow:16,tee:5,cross:3}},extra||{})}
 function line(s,a,b,y,by){for(let x=a;x<=b;x++){const r=E.place(s,by||"A",x,y,"straight",1);assert(r.ok,"place "+x+" "+r.err)}}
