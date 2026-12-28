@@ -472,6 +472,7 @@ input,textarea,select{border-radius:0;border:3px solid var(--line)}
 /* 注音補齊後的版面（2026-12） */
 .pxsel{display:inline-flex;gap:10px;flex-wrap:wrap;vertical-align:middle;margin:4px}.pxsel button{min-height:44px;padding:4px 10px 8px;font-size:17px;background:#fff;color:#1c1247;flex:none;width:auto}.pxsel button[aria-pressed=true]{background:#ffd84a}
 @media(max-width:600px){.top:has(#fx_snd) #back{order:-2}.top #fx_snd{order:-1;margin-left:auto}}
+.wsd{border-bottom:2px solid var(--line);text-align:left}.wsd summary{cursor:pointer;padding:12px 4px;font-weight:900}.wsd>div{padding-left:12px!important}
 #rpg .stat{max-width:100%;min-width:0}#rpg .stat>span{white-space:normal;min-width:0}
 .bdgtoast{max-width:calc(100vw - 24px);width:max-content;box-sizing:border-box}
 #app .row:has(>#wbs){align-items:center}#app .row:has(>#wbs) .pxsel{flex:none;flex-wrap:nowrap}
@@ -842,7 +843,7 @@ function pxArr(d){return '<svg aria-hidden="true" width="26" height="26" viewBox
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}return null}
 var role=ls("role_v1"),sname=ls("name_v1")||"";
 function addStat(g,n,sc,t){var a=[];try{a=JSON.parse(ls("stats_v1")||"[]")}catch(e){}a.push({n:n,g:g,s:sc,t:t,d:Date.now()});if(a.length>1000)a=a.slice(-1000);ls("stats_v1",JSON.stringify(a))}
-function addWrong(n,q,a,c){revWrong(q,a);var w=[];try{w=JSON.parse(ls("wrong_v1")||"[]")}catch(e){}w.push({n:n,q:q,a:a,c:c,d:Date.now()});if(w.length>200)w=w.slice(-200);ls("wrong_v1",JSON.stringify(w))}
+function addWrong(n,q,a,c){revWrong(q,a);var w=[];try{w=JSON.parse(ls("wrong_v1")||"[]")}catch(e){}w.push({n:n,q:q,a:a,c:c,d:Date.now(),r:role==="teacher"?1:0});if(w.length>200)w=w.slice(-200);ls("wrong_v1",JSON.stringify(w))}
 /* ===== 徽章：通關的遊戲／關卡會留下 emoji 徽章，顯示在學生主畫面上方（依學生姓名存在本機）===== */
 function badgeKey(){return "badges_"+(sname||"guest")}
 function getBadges(){try{return JSON.parse(ls(badgeKey())||"[]")}catch(e){return[]}}
@@ -1061,8 +1062,8 @@ function statsView(){
   app.innerHTML=topbar("📊 分數統計")+'<div class="card">'+(rows.length?'<table><tr><td><b>名字</b></td><td><b>選擇題</b></td><td><b>翻牌</b></td><td><b>釣魚最高分</b></td></tr>'+
     rows.map(function(o){return '<tr><td>'+nz(o.n)+'</td><td style="text-align:left;font-weight:400">'+o.qs+' / '+o.qt+(o.qt?'（'+Math.round(o.qs/o.qt*100)+'%）':'')+'</td><td style="text-align:left;font-weight:400">'+o.mp+'</td><td style="text-align:left;font-weight:400">'+(o.fp?o.fb+'（'+o.fp+' 局）':'—')+'</td></tr>'}).join("")+'</table>':'<p class="msg">還沒有紀錄。開一場連線遊戲就會出現。</p>')+'</div>'+
     '<p class="msg" style="font-size:14px">只統計這台平板上的紀錄（你開的連線遊戲＋本機遊戲）。</p>'+
-    revCard()+'<div class="card" style="margin-top:12px"><b>錯題紀錄（最新在前）</b>'+(wl.length?wl.map(function(w){return '<div style="padding:5px 0;border-bottom:1px solid var(--line)">'+nz(w.n)+'：'+nz(w.q)+' → 選了 '+nz(w.c)+'，正確答案 '+nz(w.a)+'</div>'}).join(""):'<p class="msg">還沒有錯題。</p>')+'</div>'+((rows.length||wl.length||revNames().length)?'<div class="row" style="margin-top:12px"><button class="ghost" id="clr">清除全部紀錄</button></div>':'');
-  bindBack();var c=$("#clr");if(c)c.onclick=function(){if(confirm("要清除全部紀錄嗎？")){ls("stats_v1","[]");ls("wrong_v1","[]");revNames().forEach(function(n){try{localStorage.removeItem("rev_v1_"+n)}catch(e){}});statsView()}};
+    wsCard()+revCard()+'<div class="card" style="margin-top:12px"><b>錯題紀錄（最新在前）</b>'+(wl.length?wl.map(function(w){return '<div style="padding:5px 0;border-bottom:1px solid var(--line)">'+nz(w.n)+'：'+nz(w.q)+' → 選了 '+nz(w.c)+'，正確答案 '+nz(w.a)+'</div>'}).join(""):'<p class="msg">還沒有錯題。</p>')+'</div>'+((rows.length||wl.length||revNames().length||wsAll().length)?'<div class="row" style="margin-top:12px"><button class="ghost" id="clr">清除全部紀錄</button></div>':'');
+  bindBack();var c=$("#clr");if(c)c.onclick=function(){if(confirm("要清除全部紀錄嗎？")){ls("stats_v1","[]");ls("wrong_v1","[]");ls("wrong_in_v1","[]");revNames().forEach(function(n){try{localStorage.removeItem("rev_v1_"+n)}catch(e){}});statsView()}};
 }
 
 /* ===== 題庫管理：分類、標籤、使用開關、檔案存檔 ===== */
@@ -2867,6 +2868,42 @@ function bankJoin(rm,unsub){var n=0,t;function ask(){if(++n>6){clearInterval(t);
     clearInterval(t);if(d.form)QZ.setForms(d.form);ls("lesson_v1",JSON.stringify({d:lesDay(),k:d.les||[]}));rebuildBank()}));
   t=setInterval(ask,2500);setTimeout(ask,300);unsub.push(function(){clearInterval(t)})}
 
+/* ===== 學生平板上的錯題傳給老師：學生加入房間時自動傳，只存在老師這台，不存在網路上 =====
+   學生 wh（我來了）→ 老師 wr（請傳給我，t＝老師這台的代號）→ 學生 ws（一次最多 40 題）→ 老師 wk（收到）→ 學生傳下一批。
+   學生用 wsent_代號 記住傳到哪一題，下次只傳新的。 */
+var WS={max:40,keep:3000};
+function wsTid(){var t=ls("ws_tid");if(!t){t=Math.random().toString(36).slice(2,10);ls("ws_tid",t)}return t}
+function wsAll(){var a;try{a=JSON.parse(ls("wrong_in_v1")||"[]")}catch(e){}return Array.isArray(a)?a:[]}
+function wsHost(rm,unsub,getP){var got={};
+  function ok(m){return m.data&&m.peer&&getP()[m.peer]} // 只收已經加入房間的學生
+  unsub.push(rm.on("wh",function(m){if(ok(m))rm.emit("wr",{p:m.peer,t:wsTid()}).catch(function(){})}));
+  unsub.push(rm.on("ws",function(m){var d=m.data;if(!ok(m)||d.t!==wsTid()||!Array.isArray(d.l))return;
+    var a=wsAll(),has={},last=0;function key(x){return[x.n,x.q,x.a,x.c,x.d].join("\u0001")}a.forEach(function(x){has[key(x)]=1});
+    d.l.slice(0,WS.max).forEach(function(e){if(!Array.isArray(e)||!isFinite(e[4]))return;
+      var x={n:String(e[0]).slice(0,12),q:String(e[1]).slice(0,80),a:String(e[2]).slice(0,40),c:String(e[3]).slice(0,40),d:+e[4]};last=Math.max(last,x.d);if(!has[key(x)]){has[key(x)]=1;a.push(x)}});
+    a.sort(function(x,y){return x.d-y.d});if(a.length>WS.keep)a=a.slice(-WS.keep);
+    try{localStorage.setItem("wrong_in_v1",JSON.stringify(a))}catch(e){return} // 存不下就不回覆，學生那邊會保留
+    got[m.peer]=1;wsHost.n=Object.keys(got).length;wsHost.show();rm.emit("wk",{p:m.peer,t:d.t,d:last}).catch(function(){})}));
+  wsHost.n=0}
+wsHost.show=function(){var e=document.getElementById("wsgot");if(e)e.textContent=wsHost.n?"已收到 "+wsHost.n+" 位學生的錯題，請到「分數統計」查看":""};
+function wsJoin(rm,unsub,name){var n=0,t=null,tid="",end=0;
+  function mark(){return +ls("wsent_"+tid)||0}
+  function send(){var w=[];try{w=JSON.parse(ls("wrong_v1")||"[]")}catch(e){}
+    w=w.filter(function(x){return !x.r&&x.d>mark()}).sort(function(x,y){return x.d-y.d}).slice(0,WS.max);
+    if(!w.length){clearInterval(t);return}end=w[w.length-1].d;
+    rm.emit("ws",{t:tid,l:w.map(function(x){return[x.n==="本機"?name:x.n,x.q,x.a,x.c,x.d]})}).catch(function(){})}
+  function tick(){if(++n>10){clearInterval(t);return}if(tid)send();else rm.emit("wh",{}).catch(function(){})} // 沒有回應就再試
+  unsub.push(rm.on("wr",function(m){var d=m.data;if(!d||d.p!==myId||!d.t||tid)return;tid=String(d.t);send()}));
+  unsub.push(rm.on("wk",function(m){var d=m.data;if(!d||d.p!==myId||d.t!==tid||d.d!==end||d.d<=mark())return;ls("wsent_"+tid,String(d.d));n=0;setTimeout(send,600)}));
+  var t0=setTimeout(function(){tick();t=setInterval(tick,5000)},2200+Math.random()*4000); // 錯開時間，避免全班同時傳
+  unsub.push(function(){clearTimeout(t0);clearInterval(t)})}
+/* 分數統計裡的卡片：每位學生一列，點開看錯了哪些題（同一題合併算次數） */
+function wsCard(){var by={};wsAll().forEach(function(x){(by[x.n]=by[x.n]||[]).push(x)});var N=Object.keys(by).sort();
+  return '<div class="card" style="margin-top:12px"><b>學生平板上的錯題</b><p class="msg" style="font-size:14px;margin:4px 0">學生自己玩單人遊戲答錯的題目。學生加入你開的房間時，會自動傳到這台平板。</p>'+(N.length?N.map(function(n){
+    var g={},L=by[n];L.forEach(function(x){var k=x.q+"\u0001"+x.a,o=g[k]||(g[k]={q:x.q,a:x.a,k:0,c:"",d:0});o.k++;o.c=x.c;o.d=x.d});
+    var R=Object.keys(g).map(function(k){return g[k]}).sort(function(x,y){return y.k-x.k||y.d-x.d}),z=new Date(L[L.length-1].d);
+    return '<details class="wsd"><summary>'+nz(n)+'：'+R.length+' 題 <span class="nz">（'+(z.getMonth()+1)+'/'+z.getDate()+'）</span></summary>'+R.slice(0,50).map(function(o){return '<div style="padding:5px 0;border-bottom:1px solid var(--line)">'+nz(o.q)+' → 選了 '+nz(o.c)+'，正確答案 '+nz(o.a)+'　錯 '+o.k+' 次</div>'}).join("")+'</details>'}).join(""):'<p class="msg">還沒有收到。</p>')+'</div>'}
+
 /* ===== 老師：今天練這課＋考法 ===== */
 function lessonEd(){var msg="";
   function draw(){var K=lesGet(),m={},o=[];bankAll.forEach(function(b){if(!b.on)return;b.t.map(function(x){return"t:"+x}).concat(["c:"+b.c]).forEach(function(k){if(!m[k]){m[k]=0;o.push(k)}m[k]++})});
@@ -3901,15 +3938,15 @@ function host(){
       unsub.push(rm.onPeers(function(ch){
         players={};live={};(ch.peers||[]).forEach(function(p){var pr=p.presence||{};if(pr.role==="p"&&pr.name){players[p.peer]=pr.name;live[p.peer]=1}});
         if(mode==="lobby")lobby()}));
-      bankHost(rm,unsub);unsub.push(rm.on("ans",function(m){if(!cur||!m.data||m.data.n!==n||answers[m.peer]!==undefined)return;
+      bankHost(rm,unsub);wsHost(rm,unsub,function(){return players});unsub.push(rm.on("ans",function(m){if(!cur||!m.data||m.data.n!==n||answers[m.peer]!==undefined)return;
         answers[m.peer]={c:m.data.c,name:players[m.peer]||m.data.name||"?",t:Date.now()};
         var cnt=Object.keys(answers).length;var e=$("#cnt");if(e)e.textContent=cnt+" / "+Object.keys(players).length+" 已作答"}));
       lobby();
     }).catch(function(e){noRoom(e)});
     function lobby(){
       var names=Object.keys(players).map(function(k){return players[k]});
-      app.innerHTML=topbar("👩‍🏫 主持")+'<p class="msg">請學生輸入房號</p><div class="big">'+code+'</div><div class="card"><b>已加入（'+names.length+'）</b><br>'+names.map(function(x){return '<span class="pill">'+esc(x)+'</span>'}).join("")+'</div><div class="card" style="margin-top:10px"><b>選擇題搶答設定</b><div class="row" style="margin-top:8px"><label style="flex:1">題數（最多 '+bank.length+'）<input id="cq" type="number" min="1" max="50" value="'+cfg.n+'"></label><label style="flex:1">每題分數<input id="cp" type="number" min="1" max="100" value="'+cfg.pt+'"></label></div><label style="display:flex;align-items:center;gap:8px;margin:10px 0"><input id="cb" type="checkbox" style="width:auto"'+(cfg.bonus?" checked":"")+'>前三名最快答對加分</label><div class="row"><label style="flex:1">第 1 名 +<input id="cb1" type="number" min="0" max="100" value="'+cfg.b[0]+'"></label><label style="flex:1">第 2 名 +<input id="cb2" type="number" min="0" max="100" value="'+cfg.b[1]+'"></label><label style="flex:1">第 3 名 +<input id="cb3" type="number" min="0" max="100" value="'+cfg.b[2]+'"></label></div></div><div class="row" style="margin-top:10px"><button id="start" '+(names.length&&bank.length>=4?"":"disabled")+'>選擇題搶答</button><button id="pstart" '+(names.length&&bank.length>=4?"":"disabled")+'>💣 戳戳樂</button><button id="skstart" '+(names.length>=2&&names.length<=14&&bank.length>=4?"":"disabled")+'>⛏️ 地下尋金者（2～14 人）</button><button id="hlstart" '+(names.length>=2&&names.length<=14&&bank.length>=4?"":"disabled")+'>🎲 葫蘆問（2～14 人）</button><button id="bgstart" '+(names.length>=2&&names.length<=14&&bank.length>=4?"":"disabled")+'>👑 莊家來了（2～14 人）</button><button id="tpstart" '+(names.length>=2&&names.length<=14&&bank.length>=4?"":"disabled")+'>💎 神廟尋寶（2～14 人）</button><button id="kcstart" '+(names.length>=2&&names.length<=15&&bank.length>=4?"":"disabled")+'>🧩 拼拼王國（2～15 人）</button><button id="prstart" '+(names.length>=2?"":"disabled")+'>🏴‍☠️ 海盜大作戰（2～9 人）</button></div>'+(bank.length<4?'<p class="msg">題庫至少要 4 題</p>':"");
-      bindBack();
+      app.innerHTML=topbar("👩‍🏫 主持")+'<p class="msg">請學生輸入房號</p><div class="big">'+code+'</div><div class="card"><b>已加入（'+names.length+'）</b><br>'+names.map(function(x){return '<span class="pill">'+esc(x)+'</span>'}).join("")+'<div id="wsgot" class="msg" style="font-size:14px;margin:6px 0 0"></div></div><div class="card" style="margin-top:10px"><b>選擇題搶答設定</b><div class="row" style="margin-top:8px"><label style="flex:1">題數（最多 '+bank.length+'）<input id="cq" type="number" min="1" max="50" value="'+cfg.n+'"></label><label style="flex:1">每題分數<input id="cp" type="number" min="1" max="100" value="'+cfg.pt+'"></label></div><label style="display:flex;align-items:center;gap:8px;margin:10px 0"><input id="cb" type="checkbox" style="width:auto"'+(cfg.bonus?" checked":"")+'>前三名最快答對加分</label><div class="row"><label style="flex:1">第 1 名 +<input id="cb1" type="number" min="0" max="100" value="'+cfg.b[0]+'"></label><label style="flex:1">第 2 名 +<input id="cb2" type="number" min="0" max="100" value="'+cfg.b[1]+'"></label><label style="flex:1">第 3 名 +<input id="cb3" type="number" min="0" max="100" value="'+cfg.b[2]+'"></label></div></div><div class="row" style="margin-top:10px"><button id="start" '+(names.length&&bank.length>=4?"":"disabled")+'>選擇題搶答</button><button id="pstart" '+(names.length&&bank.length>=4?"":"disabled")+'>💣 戳戳樂</button><button id="skstart" '+(names.length>=2&&names.length<=14&&bank.length>=4?"":"disabled")+'>⛏️ 地下尋金者（2～14 人）</button><button id="hlstart" '+(names.length>=2&&names.length<=14&&bank.length>=4?"":"disabled")+'>🎲 葫蘆問（2～14 人）</button><button id="bgstart" '+(names.length>=2&&names.length<=14&&bank.length>=4?"":"disabled")+'>👑 莊家來了（2～14 人）</button><button id="tpstart" '+(names.length>=2&&names.length<=14&&bank.length>=4?"":"disabled")+'>💎 神廟尋寶（2～14 人）</button><button id="kcstart" '+(names.length>=2&&names.length<=15&&bank.length>=4?"":"disabled")+'>🧩 拼拼王國（2～15 人）</button><button id="prstart" '+(names.length>=2?"":"disabled")+'>🏴‍☠️ 海盜大作戰（2～9 人）</button></div>'+(bank.length<4?'<p class="msg">題庫至少要 4 題</p>':"");
+      bindBack();wsHost.show();
       function rd(){var v=function(id,d,mn,mx){var x=parseInt($(id).value);return isFinite(x)?Math.max(mn,Math.min(mx,x)):d};cfg.n=v("#cq",10,1,50);cfg.pt=v("#cp",1,1,100);cfg.bonus=$("#cb").checked?1:0;cfg.b=[v("#cb1",3,0,100),v("#cb2",2,0,100),v("#cb3",1,0,100)]}
       ["#cq","#cp","#cb","#cb1","#cb2","#cb3"].forEach(function(id){$(id).onchange=rd});
       $("#start").onclick=function(){mode="quiz";scores={};corr={};n=0;qTot=Math.min(cfg.n,bank.length);ask(revList(qTot).map(function(x){return mk0(x)}))};$("#pstart").onclick=startPoke;$("#prstart").onclick=function(){prHost({rm:rm,getP:function(){return players},getLive:function(){return live},unsub:unsub,setMode:function(m){mode=m},back:function(){mode="lobby";lobby()}})};$("#kcstart").onclick=function(){kcHost({rm:rm,getP:function(){return players},getLive:function(){return live},unsub:unsub,setMode:function(m){mode=m},back:function(){mode="lobby";lobby()}})};$("#tpstart").onclick=function(){tpHost({rm:rm,getP:function(){return players},getLive:function(){return live},unsub:unsub,setMode:function(m){mode=m},back:function(){mode="lobby";lobby()}})};$("#bgstart").onclick=function(){bgHost({rm:rm,getP:function(){return players},getLive:function(){return live},unsub:unsub,setMode:function(m){mode=m},back:function(){mode="lobby";lobby()}})};$("#hlstart").onclick=function(){mode="hulu";var hp=[];app.innerHTML=topbar("🎲 葫蘆問")+'<div id="hlbox"></div>';bindBack();
@@ -4032,7 +4069,7 @@ function join(){
       var rm=null,unsub=[],myName=name,score=0;
       cleanup=function(){unsub.forEach(function(f){try{f()}catch(e){}});if(rm)try{rm.leave()}catch(e){}};
       app.innerHTML=topbar("🙋 "+nz(name))+'<p class="msg">連線中…</p>';bindBack();
-      R.join("g"+code).then(function(r){rm=r;rm.presence({role:"p",name:myName});bankJoin(rm,unsub);wait("已加入！等老師開始…");skStudent(rm,myName,unsub,myId,function(){wait("老師結束了這個遊戲，等老師開始下一個…")});
+      R.join("g"+code).then(function(r){rm=r;rm.presence({role:"p",name:myName});bankJoin(rm,unsub);wsJoin(rm,unsub,myName);wait("已加入！等老師開始…");skStudent(rm,myName,unsub,myId,function(){wait("老師結束了這個遊戲，等老師開始下一個…")});
         unsub.push(rm.on("q",function(m){var d=m.data;if(!d||!d.opts)return;
           app.innerHTML=topbar("第 "+(d.n+1)+" / "+d.total+" 題・"+esc(myName))+'<div class="q">'+esc(d.q)+'</div><div class="opts">'+d.opts.map(function(o){return '<button data-o="'+esc(o)+'">'+esc(o)+'</button>'}).join("")+'</div>';bindBack();
           app.querySelectorAll("[data-o]").forEach(function(b){b.onclick=function(){app.querySelectorAll("[data-o]").forEach(function(x){x.disabled=true});b.classList.add("sel");rm.emit("ans",{n:d.n,c:b.dataset.o,name:myName}).catch(function(){});}});}));
