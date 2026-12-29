@@ -1280,11 +1280,15 @@ function px(c,x,y,w,h,col){c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y
 function spr(c,a,x,y,p,pal,flip){a.forEach((r,j)=>{for(let i=0;i<r.length;i++){const q=r[i];if(q!=='.'&&pal[q])px(c,x+(flip?r.length-1-i:i)*p,y+j*p,p+.5,p+.5,pal[q])}})}
 function pline(c,x0,y0,x1,y1,p,col){const n=Math.max(1,Math.ceil(Math.hypot(x1-x0,y1-y0)/p));for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,y=y0+(y1-y0)*i/n;px(c,Math.round(x/p)*p-p/2,Math.round(y/p)*p-p/2,p,p,col)}}
 function buildBg(){bg=document.createElement('canvas');const d=devicePixelRatio||1;bg.width=W*d;bg.height=H*d;const c=bg.getContext('2d');c.setTransform(d,0,0,d,0,0);const P=Math.max(3,Math.round(4*u));
- // 白天：天空、太陽、雲、遠方的小島
+ // 白天：天空、太陽、雲
  px(c,0,0,W,waterY,'#8fdcff');px(c,0,waterY*.5,W,waterY*.5,'#b5e9ff');px(c,0,waterY*.8,W,waterY*.2,'#dcf6ff');
- const mx0=W*.84,my0=waterY*.42,mr=Math.max(5,Math.round(7*u));for(let j=-mr;j<=mr;j++)for(let i=-mr;i<=mr;i++){const q=i*i+j*j;if(q<=mr*mr)px(c,mx0+i*P*.7,my0+j*P*.7,P*.7+.5,P*.7+.5,q<=mr*mr*.55?'#ffe98f':'#ffd84a')}
- [[.08,.3,1],[.3,.62,.7],[.62,.3,1.1],[.95,.72,.8]].forEach(([x,y,k])=>{const q=P*k,X=W*x,Y=waterY*y;px(c,X-q*8,Y,q*16,q*3,'#fff');px(c,X-q*5,Y-q*2,q*9,q*2,'#fff');px(c,X-q*2,Y-q*4,q*4,q*2,'#fff');px(c,X-q*8,Y+q*2,q*16,q,'#d3efff')});
- for(let k=0;k<3;k++){const hh=waterY*(.12+k*.06),x0=W*[.05,.55,.3][k];for(let s=0;s<6;s++)px(c,x0+s*W*.03,waterY-hh*(s+1)/6,W*.36-s*W*.06,hh/6+1,['#7cc98f','#69bd80','#8fd49e'][k])}
+ const mx0=W*.84,my0=waterY*.4,mr=Math.max(5,Math.round(7*u));for(let j=-mr;j<=mr;j++)for(let i=-mr;i<=mr;i++){const q=i*i+j*j;if(q<=mr*mr)px(c,mx0+i*P*.7,my0+j*P*.7,P*.7+.5,P*.7+.5,q<=mr*mr*.55?'#ffe98f':'#ffd84a')}
+ [[.08,.36,1],[.3,.3,.7],[.62,.3,1.1],[.97,.42,.8]].forEach(([x,y,k])=>{const q=P*k,X=W*x,Y=waterY*y;px(c,X-q*8,Y,q*16,q*3,'#fff');px(c,X-q*5,Y-q*2,q*9,q*2,'#fff');px(c,X-q*2,Y-q*4,q*4,q*2,'#fff');px(c,X-q*8,Y+q*2,q*16,q,'#d3efff')});
+ // 森林：後排淺、前排深，前排有樹幹和草地
+ const ball=(X,Y,r,p,col)=>{for(let j=-r;j<=r;j++){const w=Math.round(Math.sqrt(r*r-j*j+r*.6));px(c,X-w*p,Y+j*p,w*2*p,p+.5,col)}};
+ [[.40,'#a5dcae','#b7e6bd',6,0],[.30,'#74c088','#8ccf9b',6,.5]].forEach(([h,col,hi,r,o])=>{const n=Math.ceil(W/(P*r*1.7))+1;for(let i=0;i<n;i++){const X=(i+o)*P*r*1.7,Y=waterY*(1-h)+(i*7%4)*P;ball(X,Y,r,P,col);ball(X-P*1.5,Y-P*2,r-3,P,hi)}px(c,0,waterY*(1-h)+P*3,W,waterY*h,col)});
+ {const r=5,gap=P*r*2.6,n=Math.ceil(W/gap)+1;for(let i=0;i<n;i++){const X=(i+.35)*gap+(i*5%3)*P,Y=waterY*.8-(i*7%3)*P;px(c,X-P,Y,P*2,waterY-Y,'#8a5a34');ball(X,Y-P,r,P,'#2f8a50');ball(X,Y-P*1.5,r-1,P,'#46a862');ball(X-P*1.5,Y-P*3,r-3,P,'#6cc47c')}}
+ px(c,0,waterY-P*3,W,P*3,'#5cb86a');for(let x=0;x<W;x+=P*5)px(c,x+(x*3%7),waterY-P*4,P,P,'#5cb86a');
  const B=[['#6fd6f7',.04],['#4cc3ee',.18],['#38acdf',.42],['#2b93cc',.7],['#237db8',1]];let y=waterY;B.forEach(([col,k])=>{const y2=waterY+(H-waterY)*k;px(c,0,y,W,y2-y+1,col);y=y2});
  for(let r=0;r<4;r++){const yy=waterY+(H-waterY)*[.1,.3,.55,.8][r];for(let x=(r*53)%(P*24);x<W;x+=P*24)px(c,x,yy,P*6,P,'rgba(255,255,255,.12)')}
  const sb=H-26*u;px(c,0,sb,W,H-sb,'#ffd84a');px(c,0,sb,W,P,'#130c33');for(let x=0;x<W;x+=P*6)px(c,x+(x/P%3)*P,sb+P*3,P*2,P,'#ffa23f');
