@@ -873,7 +873,7 @@ function bindSwitch(){$("#sw").onclick=function(){role=null;ls("role_v1","");go(
 
 /* ===== 學生：選角色 → 冒險地圖（走到遊戲圖示就進入；原本的清單仍可用）===== */
 var zx_homeMode="map";
-var zx_MAP_G={A:["⚔️","國字勇者",function(){go(rpg)}],B:["🏹","射飛鏢 10 局",function(){go(zx_darts)}],C:["🃏","翻牌配對",function(){go(memory)}],D:["🏝️","魯濱遜漂流記",function(){go(robinson)}],E:["🎨","白板",function(){go(whiteboard)}],F:["🎣","釣魚",function(){go(fishGame)}],G:["🔧","水管工",function(){zx_launch("水管工",function(){return pipeGame},"pipe-game.js")}],H:["🧱","數字積木建築師",function(){zx_launch("數字積木建築師",function(){return numBlocks},"num-blocks.js")}],I:["🖌️","國字小書法家",function(){zx_launch("國字小書法家",function(){return calligraphyGame},"calligraphy-game.js")}],J:["⭐","星星跳棋",function(){go(checkers)}],K:["📦","倉庫方塊",function(){go(warehouse)}],N:["🪜","梯子大冒險",function(){go(ladderGame)}],M:["🏰","數字塔防",function(){go(towerGame)}],O:["🦖","失落之島",function(){go(lostGame)}],L:["🙋","多人連線",function(){go(join)}]};
+var zx_MAP_G={A:["⚔️","國字勇者",function(){go(rpg)}],B:["🏹","射飛鏢 10 局",function(){go(zx_darts)}],C:["🃏","翻牌配對",function(){go(memory)}],D:["🏝️","魯濱遜漂流記",function(){go(robinson)}],E:["🎨","白板",function(){go(whiteboard)}],F:["🎣","老漁夫釣魚",function(){go(fishGame)}],G:["🔧","水管工",function(){zx_launch("水管工",function(){return pipeGame},"pipe-game.js")}],H:["🧱","數字積木建築師",function(){zx_launch("數字積木建築師",function(){return numBlocks},"num-blocks.js")}],I:["🖌️","國字小書法家",function(){zx_launch("國字小書法家",function(){return calligraphyGame},"calligraphy-game.js")}],J:["⭐","星星跳棋",function(){go(checkers)}],K:["📦","倉庫方塊",function(){go(warehouse)}],N:["🪜","梯子大冒險",function(){go(ladderGame)}],M:["🏰","數字塔防",function(){go(towerGame)}],O:["🦖","失落之島",function(){go(lostGame)}],L:["🙋","多人連線",function(){go(join)}]};
 function zx_avatarGet(){var a=String(ls("avatar_v1_"+sname)||"").replace(/^px-/,"");return PXAV.indexOf(a)>=0?a:""} // 舊的 emoji 角色會請學生重新選一次
 function zx_avatarPick(){
   var cur=zx_avatarGet();
@@ -884,7 +884,7 @@ function zx_avatarPick(){
   var f=app.querySelector('.pxav button[aria-pressed="true"]')||app.querySelector(".pxav button");if(f)f.focus({preventScroll:true});
 }
 /* 街機大廳：點機台就進入遊戲 */
-var PXCAB=[["A","國字勇者","#ff4f70"],["B","射飛鏢","#38bdf2"],["C","翻牌配對","#ffd84a"],["D","魯濱遜","#35d08a"],["F","釣魚","#ffa23f"],["K","倉庫方塊","#ff9fc4"],["G","水管工","#38bdf2"],["I","小書法家","#ff4f70"],["J","星星跳棋","#35d08a"],["H","數字積木","#ffa23f"],["O","失落之島","#ffa23f"],["M","數字塔防","#9b6bff"],["N","梯子大冒險","#35d08a"],["E","白板","#ffd84a"],["L","多人連線","#ff9fc4"]];
+var PXCAB=[["A","國字勇者","#ff4f70"],["B","射飛鏢","#38bdf2"],["C","翻牌配對","#ffd84a"],["D","魯濱遜","#35d08a"],["F","漁夫釣魚","#ffa23f"],["K","倉庫方塊","#ff9fc4"],["G","水管工","#38bdf2"],["I","小書法家","#ff4f70"],["J","星星跳棋","#35d08a"],["H","數字積木","#ffa23f"],["O","失落之島","#ffa23f"],["M","數字塔防","#9b6bff"],["N","梯子大冒險","#35d08a"],["E","白板","#ffd84a"],["L","多人連線","#ff9fc4"]];
 function zx_mapHome(){
   var av=zx_avatarGet();
   app.innerHTML='<div class="top"><h1 style="margin:0">'+pxI(av,40)+nz(sname)+'</h1><div class="sp"></div><button class="ghost" id="mp_av">換角色</button><button class="ghost" id="mp_ls">清單</button>'+switchBtn()+'</div>'+badgeStrip()+
@@ -1021,7 +1021,7 @@ function home(){rebuildBank();
     '<button class="game" id="tls"><b>📖 今天練這課</b><span>選今天要練的課和考法，明天自動變回全部題目</span></button>'+
     '<button class="game" id="tsy"><b>🔊 試聽題庫</b><span>聽電腦唸題目，唸錯的可以改，或是自己錄音</span></button>'+
     '<button class="game" id="tr"><b>⚔️ 國字勇者設定</b><span>遊戲數值、圖片（題目用平台題庫）</span></button>'+
-    '<button class="game" id="tf"><b>🎣 釣魚設定</b><span>加法範圍、是否加入乘法</span></button>'+
+    '<button class="game" id="tf"><b>🎣 漁夫釣魚設定</b><span>加法範圍、是否加入乘法</span></button>'+
     '<button class="game" id="td0"><b>🏰 數字塔防設定</b><span>敵人速度、補牌快慢</span></button>'+
     '<button class="game" id="ts"><b>📊 分數統計</b><span>每位學生的成績紀錄</span></button></div>';
     bindSwitch();$("#th").onclick=function(){go(host)};$("#tb").onclick=function(){go(bankEd)};$("#tsy").onclick=function(){go(sayEd)};$("#tls").onclick=function(){go(lessonEd)};$("#ts").onclick=function(){go(statsView)};$("#tr").onclick=function(){go(rpgSet)};$("#tf").onclick=function(){go(fishEd)};$("#td0").onclick=function(){go(tdSet)};pxIcons();
@@ -1034,7 +1034,7 @@ function home(){rebuildBank();
   ''+
   '<button class="game" id="g2"><b>🃏 翻牌配對</b><span>國字配注音、注音配國字</span></button>'+
   '<button class="game" id="g4"><b>🏝️ 魯濱遜漂流記</b><span>單人卡牌生存，活過 14 回合</span></button>'+
-  '<button class="game" id="g7"><b>🎣 釣魚</b><span>下鉤釣出答案正確的魚</span></button>'+
+  '<button class="game" id="g7"><b>🎣 老漁夫釣魚</b><span>下鉤釣出答案正確的魚</span></button>'+
   '<button class="game" id="g10"><b>🖌️ 國字小書法家</b><span>控筆、筆順、結構、寫得好看，共四關</span></button>'+
   '<button class="game" id="g9"><b>🧱 數字積木建築師</b><span>用十位、個位積木認識數字，共五關</span></button>'+
   '<button class="game" id="g11"><b>⭐ 星星跳棋</b><span>每次下旗前先答題，答對才能走，先到對面獲勝</span></button>'+
@@ -1161,11 +1161,12 @@ function bankEd(){
 }
 
 
-/* ===== 單人：釣魚（數學問答）===== */
+/* ===== 單人：老漁夫釣魚（數學問答）=====
+   首頁：貓咪、夜晚；失落之島的釣竿（isl）：主角、白天的森林，釣滿才有道具 */
 function fishCfg(){var c={add:10,mul:false,time:90};try{var s=JSON.parse(ls("fish_v1")||"{}");var n=parseInt(s.add,10);if(n>=1)c.add=Math.min(100,n);c.mul=!!s.mul;var tm=parseInt(s.time,10);if(tm>=10)c.time=Math.min(600,tm)}catch(e){}return c}
 function fishEd(){
   var c=fishCfg();
-  app.innerHTML=topbar("🎣 釣魚設定")+'<div class="card"><b>題目範圍</b>'+
+  app.innerHTML=topbar("🎣 漁夫釣魚設定")+'<div class="card"><b>題目範圍</b>'+
   '<p class="sub" style="font-size:15px;margin:4px 0 8px">船上的題目會出現在這個範圍內，魚身上的數字是答案。</p>'+
   '<label>加法：兩個數字都從 0 到 <input type="number" id="fe_add" min="1" max="100" style="width:90px;display:inline-block;text-align:center"> （例：填 10 會出現 0+0 ～ 10+10）</label>'+
   '<div style="height:14px"></div>'+
@@ -1202,7 +1203,7 @@ function fishGame(isl){
 `;document.head.appendChild(st)}
   app.innerHTML='<div id="fg"><canvas id="fg_c"></canvas><div id="fg_hud"><span id="fg_sc">分數 0</span><span id="fg_tm">'+cfg.time+'</span></div><button id="fg_back">'+(isl?'← 回小島':'← 主畫面')+'</button>'+
   '<div id="fg_ctl"><button class="b" id="fg_up">▲<small>往上</small></button><button class="b" id="fg_dn">▼<small>往下</small></button></div>'+
-  '<div id="fg_ov"><div id="fg_card"><h1 id="fg_ttl">'+pxI("fish",34)+' 釣魚</h1><p id="fg_msg">按住「往下」放長釣線，釣線會像擺錘一樣擺動。<br>讓魚餌碰到<b>答案正確</b>的魚就能釣起來！<br>'+(isl?'':'每釣到一條答對的魚加 5 分；')+'答錯扣 2 秒，釣線會自動收起。'+(isl?'<br><b>需要釣到 '+isl.need+' 隻魚，才能拿到道具。</b>':'')+'</p><button id="fg_go">開始釣魚</button><button class="ghost" id="fg_home"'+(isl?'':' style="display:none"')+'>'+(isl?'回小島':'回主畫面')+'</button></div></div></div>';
+  '<div id="fg_ov"><div id="fg_card"><h1 id="fg_ttl">'+pxI("fish",34)+(isl?' 釣魚':' 老漁夫釣魚趣')+'</h1><p id="fg_msg">按住「往下」放長釣線，釣線會像擺錘一樣擺動。<br>讓魚餌碰到<b>答案正確</b>的魚就能釣起來！<br>'+(isl?'':'每釣到一條答對的魚加 5 分；')+'答錯扣 2 秒，釣線會自動收起。'+(isl?'<br><b>需要釣到 '+isl.need+' 隻魚，才能拿到道具。</b>':'')+'</p><button id="fg_go">開始釣魚</button><button class="ghost" id="fg_home"'+(isl?'':' style="display:none"')+'>'+(isl?'回小島':'回主畫面')+'</button></div></div></div>';
   var E=function(i){return document.getElementById("fg_"+i)};
 
 const cv=E('c'),ctx=cv.getContext('2d');
@@ -1228,7 +1229,7 @@ for(let i=0;i<3;i++){s[i*th3+(Math.random()*th3|0)].ans=ans}}
 function init(){genQ();fish=[];for(let i=0;i<9;i++)fish.push(mk(R(0,W)));assign()}
 function popup(x,y,txt,col){pops.push({x,y,txt,col,t:0})}
 function finish(){running=false;if(isl){E('ttl').textContent='時間到！';E('msg').innerHTML='釣到 <b>'+got+' 隻</b>，還差 <b>'+(isl.need-got)+' 隻</b>。<br>釣到的魚會留著，再試一次！';E('go').textContent='再試一次';E('home').style.display='';E('ov').style.display='flex';return}
-best=Math.max(best,score);addStat('fish',sname||'本機',score,1);if(score>=100)awardBadge('fish100','🎣','釣魚・100 分');E('ttl').textContent='時間到！';
+best=Math.max(best,score);addStat('fish',sname||'本機',score,1);if(score>=100)awardBadge('fish100','🎣','漁夫釣魚・100 分');E('ttl').textContent='時間到！';
 E('msg').innerHTML='本次得分：<b>'+score+'</b><br>最高紀錄：'+best;E('go').textContent='再玩一次';E('home').style.display='';E('ov').style.display='flex'}
 function start(){score=0;time=cfg.time;mode='idle';caught=null;L=Lmin+25;pops=[];init();running=true;E('ov').style.display='none'}
 E('go').onclick=start;
@@ -1271,7 +1272,8 @@ pops.forEach(p=>p.t+=dt);pops=pops.filter(p=>p.t<1.2);
 if(E('sc').dataset.v!==String(score)){E('sc').dataset.v=score;E('sc').textContent=isl?'釣到 '+got+'/'+isl.need:'分數 '+score}if(E('tm').dataset.v!==String(Math.ceil(time))){E('tm').dataset.v=Math.ceil(time);E('tm').textContent='時間 '+Math.ceil(time)}
 }
 
-/* ===== 美術：像素街機風（失落之島的主角在碼頭釣魚）===== */
+/* ===== 美術：像素街機風（在碼頭釣魚：首頁是貓咪，島上是主角）===== */
+const CAT=".....k.....k.|.....kok.kok.|..k..koooook.|.kok.kokokok.|.kok.kowwwok.|.kok..kkkkk..|..kokkkowok..|...kkooowok..|....kkkkkkk..".split('|'),CC={k:'#130c33',o:'#ffa23f',w:'#fff'};
 const HERO="....aaaaaaa.....|...abbbbbbba....|..abccccccbba...|..abbbbbbbbba...|..abbbbbbbbbda..|..abbbbbbbbbda..|..abbbbdddddda..|..abbbbdddadda..|..abbbbdddadda..|..abbbbdddddea..|...addddddddda..|..aaffffffffa...|.agggfffffffa...|.aggghhiihha....|..aaahhiihha....|....ahhddhha....|....aiiddiia....|....aiiiiiia....|.....ajjjka.....|.....ajjjka.....|.....ajjjka.....|.....allllma....|.....allllma....|......aaaaa.....".split('|'),HC={"a":"#1b2430","b":"#5b3a29","c":"#7a4f36","d":"#f3c08f","e":"#d99a68","f":"#e4573d","g":"#a93723","h":"#2f8fc4","i":"#226d98","j":"#e2c480","k":"#b8975a","l":"#7f4f2c","m":"#5a3622"};
 // 魚：朝右，c 身體、l 肚子
 const FS=["......kkkkkk....","kk..kkccccccckk.","kckkccccccccccck","kcccccccccwkccck","kcccccccccccccck","kckklllllllllcck","kk..kkllllllkkk.","......kkkkkk...."];
@@ -1280,6 +1282,7 @@ function px(c,x,y,w,h,col){c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y
 function spr(c,a,x,y,p,pal,flip){a.forEach((r,j)=>{for(let i=0;i<r.length;i++){const q=r[i];if(q!=='.'&&pal[q])px(c,x+(flip?r.length-1-i:i)*p,y+j*p,p+.5,p+.5,pal[q])}})}
 function pline(c,x0,y0,x1,y1,p,col){const n=Math.max(1,Math.ceil(Math.hypot(x1-x0,y1-y0)/p));for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,y=y0+(y1-y0)*i/n;px(c,Math.round(x/p)*p-p/2,Math.round(y/p)*p-p/2,p,p,col)}}
 function buildBg(){bg=document.createElement('canvas');const d=devicePixelRatio||1;bg.width=W*d;bg.height=H*d;const c=bg.getContext('2d');c.setTransform(d,0,0,d,0,0);const P=Math.max(3,Math.round(4*u));
+ if(isl){
  // 白天：天空、太陽、雲
  px(c,0,0,W,waterY,'#8fdcff');px(c,0,waterY*.5,W,waterY*.5,'#b5e9ff');px(c,0,waterY*.8,W,waterY*.2,'#dcf6ff');
  const mx0=W*.84,my0=waterY*.4,mr=Math.max(5,Math.round(7*u));for(let j=-mr;j<=mr;j++)for(let i=-mr;i<=mr;i++){const q=i*i+j*j;if(q<=mr*mr)px(c,mx0+i*P*.7,my0+j*P*.7,P*.7+.5,P*.7+.5,q<=mr*mr*.55?'#ffe98f':'#ffd84a')}
@@ -1289,7 +1292,13 @@ function buildBg(){bg=document.createElement('canvas');const d=devicePixelRatio|
  [[.40,'#a5dcae','#b7e6bd',6,0],[.30,'#74c088','#8ccf9b',6,.5]].forEach(([h,col,hi,r,o])=>{const n=Math.ceil(W/(P*r*1.7))+1;for(let i=0;i<n;i++){const X=(i+o)*P*r*1.7,Y=waterY*(1-h)+(i*7%4)*P;ball(X,Y,r,P,col);ball(X-P*1.5,Y-P*2,r-3,P,hi)}px(c,0,waterY*(1-h)+P*3,W,waterY*h,col)});
  {const r=5,gap=P*r*2.6,n=Math.ceil(W/gap)+1;for(let i=0;i<n;i++){const X=(i+.35)*gap+(i*5%3)*P,Y=waterY*.8-(i*7%3)*P;px(c,X-P,Y,P*2,waterY-Y,'#8a5a34');ball(X,Y-P,r,P,'#2f8a50');ball(X,Y-P*1.5,r-1,P,'#46a862');ball(X-P*1.5,Y-P*3,r-3,P,'#6cc47c')}}
  px(c,0,waterY-P*3,W,P*3,'#5cb86a');for(let x=0;x<W;x+=P*5)px(c,x+(x*3%7),waterY-P*4,P,P,'#5cb86a');
- const B=[['#6fd6f7',.04],['#4cc3ee',.18],['#38acdf',.42],['#2b93cc',.7],['#237db8',1]];let y=waterY;B.forEach(([col,k])=>{const y2=waterY+(H-waterY)*k;px(c,0,y,W,y2-y+1,col);y=y2});
+ }else{ // 夜晚：星星、月亮、小島
+ px(c,0,0,W,waterY,'#1c1247');px(c,0,waterY*.55,W,waterY,'#261b5c');
+ for(let i=0;i<46;i++){const x=(i*197+i*i*31)%W,y=(i*i*37+i*61)%Math.max(1,Math.round(waterY*.8));px(c,x,y,i%5?P*.7:P*1.2,i%5?P*.7:P*1.2,i%4?'#cfc6f2':'#ffd84a')}
+ const mx0=W*.84,my0=waterY*.3,mr=Math.max(5,Math.round(7*u));for(let j=-mr;j<=mr;j++)for(let i=-mr;i<=mr;i++){if(i*i+j*j<=mr*mr&&!((i+3)*(i+3)+(j-1)*(j-1)<=mr*mr*.55))px(c,mx0+i*P*.7,my0+j*P*.7,P*.7+.5,P*.7+.5,'#ffe98f')}
+ for(let k=0;k<3;k++){const hh=waterY*(.12+k*.06),x0=W*[.05,.55,.3][k];for(let s=0;s<6;s++)px(c,x0+s*W*.03,waterY-hh*(s+1)/6,W*.36-s*W*.06,hh/6+1,'#3f2d91')}
+ }
+ const B=isl?[['#6fd6f7',.04],['#4cc3ee',.18],['#38acdf',.42],['#2b93cc',.7],['#237db8',1]]:[['#38bdf2',.04],['#2196cf',.18],['#1a6fb0',.42],['#164f8f',.7],['#12346b',1]];let y=waterY;B.forEach(([col,k])=>{const y2=waterY+(H-waterY)*k;px(c,0,y,W,y2-y+1,col);y=y2});
  for(let r=0;r<4;r++){const yy=waterY+(H-waterY)*[.1,.3,.55,.8][r];for(let x=(r*53)%(P*24);x<W;x+=P*24)px(c,x,yy,P*6,P,'rgba(255,255,255,.12)')}
  const sb=H-26*u;px(c,0,sb,W,H-sb,'#ffd84a');px(c,0,sb,W,P,'#130c33');for(let x=0;x<W;x+=P*6)px(c,x+(x/P%3)*P,sb+P*3,P*2,P,'#ffa23f');
  for(let i=0;i<7;i++){const x=(i+.5)*W/7+(i%2?14:-14)*u,h=P*(3+i%3);px(c,x-P*3,sb-h,P*6,h+P,'#130c33');px(c,x-P*2,sb-h+P,P*4,h,['#ff9fc4','#9aa3c7','#ff4f70'][i%3])}
@@ -1315,12 +1324,13 @@ px(ctx,-10,dk-P,pe+10,P*5,'#130c33');for(let x=0;x<pe-P;x+=P*8)px(ctx,x+P,dk,P*7
 const sx=bx-125*u,sy=dk-90*u,sw=122*u,sh=56*u;px(ctx,sx+16*u,sy+sh,P*2,dk-sy-sh,'#130c33');px(ctx,sx+sw-20*u,sy+sh,P*2,dk-sy-sh,'#130c33');
 px(ctx,sx-P,sy-P,sw+P*2,sh+P*2,'#130c33');px(ctx,sx,sy,sw,sh,'#ffd84a');px(ctx,sx+P,sy+P,sw-P*2,sh-P*2,'#fff');
 ctx.font='900 '+30*u+'px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#1c1247';ctx.fillText(qtext.replace(/ /g,'\u2009').replace('-','−'),sx+sw/2,sy+sh/2+2,sw-P*3);ctx.textBaseline='alphabetic';
-// 主角（身體跟著呼吸動，腳不動）
-const cp=Math.max(3,Math.round(4.5*u)),bob=Math.sin(t*1.6)>0?0:cp*.5,hy0=dk-HERO.length*cp,LEG=6,hl=sx+sw+P;spr(ctx,HERO.slice(-LEG),hl,dk-LEG*cp,cp,HC,false);spr(ctx,HERO.slice(0,-LEG),hl,hy0+bob,cp,HC,false);
-const pawx=hl+cp*10,pawy=dk-cp*8+bob;
+// 釣魚的人：島上是主角（身體跟著呼吸動，腳不動），首頁是貓咪
+const cp=Math.max(3,Math.round((isl?4.5:7)*u)),bob=Math.sin(t*1.6)>0?0:cp*.5;let pawx,pawy;
+if(isl){const hl=sx+sw+P,LEG=6;spr(ctx,HERO.slice(-LEG),hl,dk-LEG*cp,cp,HC,false);spr(ctx,HERO.slice(0,-LEG),hl,dk-HERO.length*cp+bob,cp,HC,false);pawx=hl+cp*10;pawy=dk-cp*8+bob}
+else{const cw=13*cp,mx=bx+15*u;spr(ctx,CAT,mx-cw/2,dk-9*cp+bob,cp,CC,false);pawx=mx+cw/2-cp*2;pawy=dk-cp*3.5+bob}
 // 釣竿、釣線、浮標、魚鉤
 pline(ctx,pawx,pawy,tip.x,tip.y,Math.max(3,cp*.8),'#130c33');pline(ctx,pawx,pawy,tip.x,tip.y,Math.max(2,cp*.45),'#8a4b22');
-ctx.strokeStyle='#130c33';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(tip.x,tip.y);ctx.lineTo(hx,hy);ctx.stroke();
+ctx.strokeStyle=isl?'#130c33':'#fff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(tip.x,tip.y);ctx.lineTo(hx,hy);ctx.stroke();
 if(hy>waterY+10){const s=(waterY-tip.y)/(hy-tip.y),bx2=tip.x+(hx-tip.x)*s,by=waterY-P+(Math.sin(t*3)>0?0:P);px(ctx,bx2-P*2-2,by-P*2-2,P*4+4,P*4+4,'#130c33');px(ctx,bx2-P*2,by-P*2,P*4,P*2,'#ff4f70');px(ctx,bx2-P*2,by,P*4,P*2,'#fff')}
 px(ctx,hx-P*1.5,hy-P,P*3,P*3,'#130c33');px(ctx,hx-P,hy-P*.5,P*2,P*2,'#ffd84a');
 if(caught){drawFish(caught);for(let i=0;i<4;i++){const an=t*3+i*1.57;px(ctx,hx+Math.cos(an)*(caught.a+16)-P,hy+Math.sin(an)*(caught.a*.6+12)-P,P*2,P*2,'#ffd84a')}}
