@@ -873,7 +873,7 @@ function bindSwitch(){$("#sw").onclick=function(){role=null;ls("role_v1","");go(
 
 /* ===== 學生：選角色 → 冒險地圖（走到遊戲圖示就進入；原本的清單仍可用）===== */
 var zx_homeMode="map";
-var zx_MAP_G={A:["⚔️","國字勇者",function(){go(rpg)}],B:["🏹","射飛鏢 10 局",function(){go(zx_darts)}],C:["🃏","翻牌配對",function(){go(memory)}],D:["🏝️","魯濱遜漂流記",function(){go(robinson)}],E:["🎨","白板",function(){go(whiteboard)}],F:["🎣","釣魚",function(){go(fishGame)}],G:["🔧","水管工",function(){zx_launch("水管工",function(){return pipeGame},"pipe-game.js")}],H:["🧱","數字積木建築師",function(){zx_launch("數字積木建築師",function(){return numBlocks},"num-blocks.js")}],I:["🖌️","國字小書法家",function(){zx_launch("國字小書法家",function(){return calligraphyGame},"calligraphy-game.js")}],J:["⭐","星星跳棋",function(){go(checkers)}],K:["📦","倉庫方塊",function(){go(warehouse)}],N:["🪜","梯子大冒險",function(){go(ladderGame)}],M:["🏰","數字塔防",function(){go(towerGame)}],O:["🦖","失落之島",function(){go(lostGame)}],L:["🙋","多人連線",function(){go(join)}]};
+var zx_MAP_G={A:["⚔️","國字勇者",function(){go(rpg)}],B:["🏹","射飛鏢 10 局",function(){go(zx_darts)}],C:["🃏","翻牌配對",function(){go(memory)}],D:["🏝️","魯濱遜漂流記",function(){go(robinson)}],G:["🔧","水管工",function(){zx_launch("水管工",function(){return pipeGame},"pipe-game.js")}],H:["🧱","數字積木建築師",function(){zx_launch("數字積木建築師",function(){return numBlocks},"num-blocks.js")}],I:["🖌️","國字小書法家",function(){zx_launch("國字小書法家",function(){return calligraphyGame},"calligraphy-game.js")}],J:["⭐","星星跳棋",function(){go(checkers)}],K:["📦","倉庫方塊",function(){go(warehouse)}],N:["🪜","梯子大冒險",function(){go(ladderGame)}],M:["🏰","數字塔防",function(){go(towerGame)}],O:["🦖","失落之島",function(){go(lostGame)}],L:["🙋","多人連線",function(){go(join)}]};
 function zx_avatarGet(){var a=String(ls("avatar_v1_"+sname)||"").replace(/^px-/,"");return PXAV.indexOf(a)>=0?a:""} // 舊的 emoji 角色會請學生重新選一次
 function zx_avatarPick(){
   var cur=zx_avatarGet();
@@ -884,7 +884,7 @@ function zx_avatarPick(){
   var f=app.querySelector('.pxav button[aria-pressed="true"]')||app.querySelector(".pxav button");if(f)f.focus({preventScroll:true});
 }
 /* 街機大廳：點機台就進入遊戲 */
-var PXCAB=[["A","國字勇者","#ff4f70"],["B","射飛鏢","#38bdf2"],["C","翻牌配對","#ffd84a"],["D","魯濱遜","#35d08a"],["F","釣魚","#ffa23f"],["K","倉庫方塊","#ff9fc4"],["G","水管工","#38bdf2"],["I","小書法家","#ff4f70"],["J","星星跳棋","#35d08a"],["H","數字積木","#ffa23f"],["O","失落之島","#ffa23f"],["M","數字塔防","#9b6bff"],["N","梯子大冒險","#35d08a"],["E","白板","#ffd84a"],["L","多人連線","#ff9fc4"]];
+var PXCAB=[["A","國字勇者","#ff4f70"],["B","射飛鏢","#38bdf2"],["C","翻牌配對","#ffd84a"],["D","魯濱遜","#35d08a"],["K","倉庫方塊","#ff9fc4"],["G","水管工","#38bdf2"],["I","小書法家","#ff4f70"],["J","星星跳棋","#35d08a"],["H","數字積木","#ffa23f"],["O","失落之島","#ffa23f"],["M","數字塔防","#9b6bff"],["N","梯子大冒險","#35d08a"],["L","多人連線","#ff9fc4"]];
 function zx_mapHome(){
   var av=zx_avatarGet();
   app.innerHTML='<div class="top"><h1 style="margin:0">'+pxI(av,40)+nz(sname)+'</h1><div class="sp"></div><button class="ghost" id="mp_av">換角色</button><button class="ghost" id="mp_ls">清單</button>'+switchBtn()+'</div>'+badgeStrip()+
@@ -1021,7 +1021,7 @@ function home(){rebuildBank();
     '<button class="game" id="tls"><b>📖 今天練這課</b><span>選今天要練的課和考法，明天自動變回全部題目</span></button>'+
     '<button class="game" id="tsy"><b>🔊 試聽題庫</b><span>聽電腦唸題目，唸錯的可以改，或是自己錄音</span></button>'+
     '<button class="game" id="tr"><b>⚔️ 國字勇者設定</b><span>遊戲數值、圖片（題目用平台題庫）</span></button>'+
-    '<button class="game" id="tf"><b>🎣 釣魚設定</b><span>加法範圍、是否加入乘法</span></button>'+
+    '<button class="game" id="tf"><b>🎣 釣魚設定</b><span>失落之島釣魚的加法範圍、是否加入乘法</span></button>'+
     '<button class="game" id="td0"><b>🏰 數字塔防設定</b><span>敵人速度、補牌快慢</span></button>'+
     '<button class="game" id="ts"><b>📊 分數統計</b><span>每位學生的成績紀錄</span></button></div>';
     bindSwitch();$("#th").onclick=function(){go(host)};$("#tb").onclick=function(){go(bankEd)};$("#tsy").onclick=function(){go(sayEd)};$("#tls").onclick=function(){go(lessonEd)};$("#ts").onclick=function(){go(statsView)};$("#tr").onclick=function(){go(rpgSet)};$("#tf").onclick=function(){go(fishEd)};$("#td0").onclick=function(){go(tdSet)};pxIcons();
@@ -1034,7 +1034,6 @@ function home(){rebuildBank();
   ''+
   '<button class="game" id="g2"><b>🃏 翻牌配對</b><span>國字配注音、注音配國字</span></button>'+
   '<button class="game" id="g4"><b>🏝️ 魯濱遜漂流記</b><span>單人卡牌生存，活過 14 回合</span></button>'+
-  '<button class="game" id="g7"><b>🎣 釣魚</b><span>下鉤釣出答案正確的魚</span></button>'+
   '<button class="game" id="g10"><b>🖌️ 國字小書法家</b><span>控筆、筆順、結構、寫得好看，共四關</span></button>'+
   '<button class="game" id="g9"><b>🧱 數字積木建築師</b><span>用十位、個位積木認識數字，共五關</span></button>'+
   '<button class="game" id="g11"><b>⭐ 星星跳棋</b><span>每次下旗前先答題，答對才能走，先到對面獲勝</span></button>'+
@@ -1044,10 +1043,9 @@ function home(){rebuildBank();
   '<button class="game" id="g17"><b>🦖 失落之島</b><span>在恐龍島上探險，玩小遊戲、找線索，找回記憶</span></button>'+
   '<button class="game" id="g14"><b>🏰 數字塔防</b><span>派數字角色守住城堡，撐過 10 波</span></button>'+
   '<button class="game" id="g8"><b>🔧 水管工</b><span>答對題目才能鋪水管，讓水流到終點</span></button>'+
-  '<button class="game" id="g6"><b>🎨 白板</b><span>用手指或滑鼠自由畫畫</span></button>'+
   '</div><h2>多人遊戲</h2><div class="grid"><button class="game" id="gj"><b>🙋 多人連線</b><span>輸入老師的房號加入（選擇題搶答、戳戳樂、地下尋金者、葫蘆問、莊家來了、神廟尋寶、拼拼王國、海盜大作戰）</span></button></div>';
   bindSwitch();
-  $("#g0").onclick=function(){go(rpg)};$("#g17").onclick=function(){go(lostGame)};$("#g14").onclick=function(){go(towerGame)};$("#g15").onclick=function(){go(ladderGame)};$("#g2").onclick=function(){go(memory)};$("#g4").onclick=function(){go(robinson)};$("#g6").onclick=function(){go(whiteboard)};$("#g8").onclick=function(){zx_launch("水管工",function(){return pipeGame},"pipe-game.js")};$("#g9").onclick=function(){zx_launch("數字積木建築師",function(){return numBlocks},"num-blocks.js")};$("#g10").onclick=function(){zx_launch("國字小書法家",function(){return calligraphyGame},"calligraphy-game.js")};$("#g7").onclick=function(){go(fishGame)};$("#g11").onclick=function(){go(checkers)};$("#g12").onclick=function(){go(warehouse)};$("#g13").onclick=function(){go(zx_darts)};$("#gj").onclick=function(){go(join)};$("#tomap").onclick=function(){zx_homeMode="map";go(home)};
+  $("#g0").onclick=function(){go(rpg)};$("#g17").onclick=function(){go(lostGame)};$("#g14").onclick=function(){go(towerGame)};$("#g15").onclick=function(){go(ladderGame)};$("#g2").onclick=function(){go(memory)};$("#g4").onclick=function(){go(robinson)};$("#g8").onclick=function(){zx_launch("水管工",function(){return pipeGame},"pipe-game.js")};$("#g9").onclick=function(){zx_launch("數字積木建築師",function(){return numBlocks},"num-blocks.js")};$("#g10").onclick=function(){zx_launch("國字小書法家",function(){return calligraphyGame},"calligraphy-game.js")};$("#g11").onclick=function(){go(checkers)};$("#g12").onclick=function(){go(warehouse)};$("#g13").onclick=function(){go(zx_darts)};$("#gj").onclick=function(){go(join)};$("#tomap").onclick=function(){zx_homeMode="map";go(home)};
   pxIcons();
 }
 
@@ -1161,7 +1159,7 @@ function bankEd(){
 }
 
 
-/* ===== 單人：釣魚（數學問答）===== */
+/* ===== 失落之島的釣魚（數學問答；首頁沒有，老師可從「釣魚設定」試玩）===== */
 function fishCfg(){var c={add:10,mul:false,time:90};try{var s=JSON.parse(ls("fish_v1")||"{}");var n=parseInt(s.add,10);if(n>=1)c.add=Math.min(100,n);c.mul=!!s.mul;var tm=parseInt(s.time,10);if(tm>=10)c.time=Math.min(600,tm)}catch(e){}return c}
 function fishEd(){
   var c=fishCfg();
@@ -2945,7 +2943,7 @@ function lessonEd(){var msg="";
     app.querySelectorAll("[data-f]").forEach(function(b){b.onclick=function(){var f=Object.assign({},F),k=b.dataset.f;f[k]=f[k]?0:1;msg="";if(!f.z&&!f.h&&!f.w)msg="至少要開一種考法。";else{QZ.setForms(f);ls("bank_edit",String(Date.now()))}draw()}})}
   draw()}
 
-/* ===== 單人：白板 ===== */
+/* ===== 失落之島的小畫家（畫板；首頁沒有）===== */
 /* isl：從失落之島進來時才有 {win(圖) 畫好了, quit 離開} */
 function whiteboard(isl){
   var stamp="",cols=["#2b2b2b","#e53935","#f08a24","#fdd835","#43a047","#1e88e5","#8e24aa","#ffffff"],col=cols[0],sz=6,hist=[];
