@@ -870,7 +870,7 @@ function bindSwitch(){$("#sw").onclick=function(){role=null;ls("role_v1","");go(
 
 /* ===== 學生：選角色 → 冒險地圖（走到遊戲圖示就進入；原本的清單仍可用）===== */
 var zx_homeMode="map";
-var zx_MAP_G={A:["⚔️","國字勇者",function(){go(rpg)}],B:["🏹","射飛鏢 20 局",function(){go(zx_darts)}],C:["🃏","翻牌配對",function(){go(memory)}],D:["🏝️","魯濱遜漂流記",function(){go(robinson)}],E:["🎨","白板",function(){go(whiteboard)}],F:["🎣","老漁夫釣魚",function(){go(fishGame)}],G:["🔧","水管工",function(){zx_launch("水管工",function(){return pipeGame},"pipe-game.js")}],H:["🧱","數字積木建築師",function(){zx_launch("數字積木建築師",function(){return numBlocks},"num-blocks.js")}],I:["🖌️","國字小書法家",function(){zx_launch("國字小書法家",function(){return calligraphyGame},"calligraphy-game.js")}],J:["⭐","星星跳棋",function(){go(checkers)}],K:["📦","倉庫方塊",function(){go(warehouse)}],N:["🪜","梯子大冒險",function(){go(ladderGame)}],M:["🏰","數字塔防",function(){go(towerGame)}],O:["🦖","失落之島",function(){go(lostGame)}],P:["🐱","畫家找貓",function(){go(catGame)}],L:["🙋","多人連線",function(){go(join)}]};
+var zx_MAP_G={A:["⚔️","國字勇者",function(){go(rpg)}],B:["🏹","射飛鏢 10 局",function(){go(zx_darts)}],C:["🃏","翻牌配對",function(){go(memory)}],D:["🏝️","魯濱遜漂流記",function(){go(robinson)}],E:["🎨","白板",function(){go(whiteboard)}],F:["🎣","老漁夫釣魚",function(){go(fishGame)}],G:["🔧","水管工",function(){zx_launch("水管工",function(){return pipeGame},"pipe-game.js")}],H:["🧱","數字積木建築師",function(){zx_launch("數字積木建築師",function(){return numBlocks},"num-blocks.js")}],I:["🖌️","國字小書法家",function(){zx_launch("國字小書法家",function(){return calligraphyGame},"calligraphy-game.js")}],J:["⭐","星星跳棋",function(){go(checkers)}],K:["📦","倉庫方塊",function(){go(warehouse)}],N:["🪜","梯子大冒險",function(){go(ladderGame)}],M:["🏰","數字塔防",function(){go(towerGame)}],O:["🦖","失落之島",function(){go(lostGame)}],P:["🐱","畫家找貓",function(){go(catGame)}],L:["🙋","多人連線",function(){go(join)}]};
 function zx_avatarGet(){var a=String(ls("avatar_v1_"+sname)||"").replace(/^px-/,"");return PXAV.indexOf(a)>=0?a:""} // 舊的 emoji 角色會請學生重新選一次
 function zx_avatarPick(){
   var cur=zx_avatarGet();
@@ -891,19 +891,19 @@ function zx_mapHome(){
   app.querySelectorAll(".pxcab").forEach(function(b){b.onclick=function(){zx_MAP_G[PXCAB[+b.getAttribute("data-i")][0]][2]()}});
 }
 
-/* ===== 射飛鏢（20 局，單人）：右邊數值棒定高低、下面數值棒定左右，按鈕停住數值；每局目標數字不同 ===== */
+/* ===== 射飛鏢（10 局，單人）：右邊數值棒定高低、下面數值棒定左右，按鈕停住數值；每局目標數字不同 ===== */
 function zx_darts(){
   var CW=800,CH=640,CX=340,CY=250,R=200,RANGE=R*1.12,VAL=[1,2,5,10,20,30];
   var COL=["#34495e","#ecf0f1","#2f8f5b","#f1e4c3","#d9432f","#ffd23f"];
   var DIFF=[["簡單",2.6],["普通",1.9],["困難",1.35]];
-  var TARGETS=[10,10,12,12,13,15,17,19,20,20,20,23,25,27,29,30,35,40,45,50],round=0;
+  var TARGETS=[10,12,15,19,20,25,30,35,40,50],round=0;
   var diff=1,tot=0,prev=0,snap=0,left=3,phase,vv,hh,vlock,hlock,stuck,fly,popup,msg,raf=null,timers=[],t0=0,vph=0,hph=0,cv,g;
   var later=function(f,ms){var t=setTimeout(f,ms);timers.push(t)};
   cleanup=function(){cancelAnimationFrame(raf);timers.forEach(clearTimeout);timers=[];document.removeEventListener("keydown",kd)};
   function kd(e){var t=e.target&&e.target.tagName;if((e.key===" "||e.key==="Enter")&&t!=="BUTTON"&&t!=="INPUT"&&t!=="SELECT"){e.preventDefault();press()}}
   function setup(){
     cleanup();
-    app.innerHTML=topbar("🏹 射飛鏢・20 局")+'<div class="card"><p class="msg" style="margin-top:0">一共 <b>20 局</b>，每一局的目標數字都不一樣（10、10、12……最後一局 50）。每回合射 3 支飛鏢，把射中的分數加起來，<b>剛好湊到目標數字，就完成這一局！</b>超過目標就「爆掉」，這回合的分數不算。<br>靶上<b>越靠中間分數越高</b>，最外圈只有 1 分。</p><p class="msg">只有一個按鈕：第一下停住右邊的「高低」棒，第二下停住下面的「左右」棒，飛鏢就射出去。</p><div class="row" style="justify-content:center">'+DIFF.map(function(d,i){return '<button class="'+(i===diff?'':'ghost')+'" data-d="'+i+'">'+d[0]+'</button>'}).join("")+'</div><div class="row" style="justify-content:center"><button id="d_go">開始</button></div></div>';
+    app.innerHTML=topbar("🏹 射飛鏢・10 局")+'<div class="card"><p class="msg" style="margin-top:0">一共 <b>10 局</b>，每一局的目標數字都不一樣（10、12、15……最後一局 50）。每回合射 3 支飛鏢，把射中的分數加起來，<b>剛好湊到目標數字，就完成這一局！</b>超過目標就「爆掉」，這回合的分數不算。<br>靶上<b>越靠中間分數越高</b>，最外圈只有 1 分。</p><p class="msg">只有一個按鈕：第一下停住右邊的「高低」棒，第二下停住下面的「左右」棒，飛鏢就射出去。</p><div class="row" style="justify-content:center">'+DIFF.map(function(d,i){return '<button class="'+(i===diff?'':'ghost')+'" data-d="'+i+'">'+d[0]+'</button>'}).join("")+'</div><div class="row" style="justify-content:center"><button id="d_go">開始</button></div></div>';
     bindBack();
     app.querySelectorAll("[data-d]").forEach(function(b){b.onclick=function(){diff=+b.getAttribute("data-d");app.querySelectorAll("[data-d]").forEach(function(x){x.className=+x.getAttribute("data-d")===diff?"":"ghost"})}});
     $("#d_go").onclick=play;$("#d_go").focus({preventScroll:true});
@@ -950,8 +950,8 @@ function zx_darts(){
     if(round>=TARGETS.length-1)later(matchEnd,1900);
     else later(function(){round++;tot=0;prev=0;snap=0;startTurn()},2300)}
   function matchEnd(){phase="over";ui();
-    setMsg("🏆 20 局全部完成！");
-    awardBadge("darts","🏹","射飛鏢・完成 20 局");
+    setMsg("🏆 10 局全部完成！");
+    awardBadge("darts","🏹","射飛鏢・完成 10 局");
     $("#d_ctl").innerHTML='<button id="d_again">再玩一次</button><button class="ghost" id="d_set">換難度</button>';$("#d_again").onclick=function(){cleanup();play()};$("#d_set").onclick=setup;$("#d_again").focus({preventScroll:true})}
   function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
   function ell(x,y,rx,ry,rot,fill,stroke){g.beginPath();g.ellipse(x,y,rx,ry,rot||0,0,7);g.fillStyle=fill;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=2;g.stroke()}}
@@ -1036,7 +1036,7 @@ function home(){rebuildBank();
   '<button class="game" id="g9"><b>🧱 數字積木建築師</b><span>用十位、個位積木認識數字，共五關</span></button>'+
   '<button class="game" id="g11"><b>⭐ 星星跳棋</b><span>每次下旗前先答題，答對才能走，先到對面獲勝</span></button>'+
   '<button class="game" id="g12"><b>📦 倉庫方塊</b><span>出牌前先答題，用數字卡湊出剛好的格數，共 100 關</span></button>'+
-  '<button class="game" id="g13"><b>🏹 射飛鏢</b><span>兩條數值棒定高低與左右，共 20 局、每局目標數字不同</span></button>'+
+  '<button class="game" id="g13"><b>🏹 射飛鏢</b><span>兩條數值棒定高低與左右，共 10 局、每局目標數字不同</span></button>'+
   '<button class="game" id="g15"><b>🪜 梯子大冒險</b><span>加長或縮短梯子，走過空隙和限高</span></button>'+
   '<button class="game" id="g17"><b>🦖 失落之島</b><span>在恐龍島上探險，玩小遊戲、找線索，找回記憶</span></button>'+
   '<button class="game" id="g16"><b>🐱 畫家找貓</b><span>跟著痕跡走，畫進筆記本，排出貓咪的路線</span></button>'+
