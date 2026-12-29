@@ -319,7 +319,7 @@ table{width:100%;border-collapse:collapse}td{padding:6px 4px;border-bottom:1px s
 .whgoal{display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:10px;background:#2f9e5b;color:#fff;border-radius:14px;padding:6px 14px;border:3px solid #1f7a44;box-shadow:0 4px 0 #1f7a44;font-weight:800}.whgoal b{font-size:28px;color:#ffe066;line-height:1}
 .whgw{position:relative;width:calc(100% - 64px);margin:0 auto}#wh_tc{display:block;width:100%;aspect-ratio:2/3;border:4px solid #b7864d;border-radius:10px;box-shadow:0 5px 0 #8f6330;background:#e8c994}
 .whrl{position:absolute;transform:translateY(-50%);width:28px;text-align:center;font-size:13px;font-weight:800;color:#c2487f}.whrl.whl{right:100%;margin-right:4px}.whrl.whr{left:100%;margin-left:4px}
-.whct{font-weight:800;margin:0 4px 8px;color:#3a2a1a}.whbar{display:flex;gap:12px;justify-content:center;margin-top:16px}
+.whct{font-weight:800;margin:0 4px 8px;color:#3a2a1a}.whbar{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px}
 .whcard{font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#fffbea;border:3px solid #e3b866;border-radius:16px;box-shadow:0 5px 0 #d39b45;color:#3a2a1a;cursor:pointer;touch-action:manipulation;width:210px;min-height:290px;padding:16px 8px;gap:10px;margin:0 auto}
 .whcard.R{background:#fdeceb;border-color:#d9534f;box-shadow:0 5px 0 #b13a36}.whcard.G{background:#e7f7f4;border-color:#2a9d8f;box-shadow:0 5px 0 #1e7a6f}
 .whcard b{font-size:60px;line-height:1}.whcard small{font-size:16px;font-weight:800}.whbig{font-size:84px;line-height:1}
@@ -1037,7 +1037,7 @@ function home(){rebuildBank();
   '<button class="game" id="g10"><b>🖌️ 國字小書法家</b><span>控筆、筆順、結構、寫得好看，共四關</span></button>'+
   '<button class="game" id="g9"><b>🧱 數字積木建築師</b><span>用十位、個位積木認識數字，共五關</span></button>'+
   '<button class="game" id="g11"><b>⭐ 星星跳棋</b><span>每次下旗前先答題，答對才能走，先到對面獲勝</span></button>'+
-  '<button class="game" id="g12"><b>📦 倉庫方塊</b><span>出牌前先答題，用數字卡湊出剛好的格數，共 20 關</span></button>'+
+  '<button class="game" id="g12"><b>📦 倉庫方塊</b><span>出牌前先答題，用數字卡湊出剛好的格數，三種難度各 20 關</span></button>'+
   '<button class="game" id="g13"><b>🏹 射飛鏢</b><span>兩條數值棒定高低與左右，共 10 局、每局目標數字不同</span></button>'+
   '<button class="game" id="g15"><b>🪜 梯子大冒險</b><span>加長或縮短梯子，走過空隙和限高</span></button>'+
   '<button class="game" id="g17"><b>🦖 失落之島</b><span>在恐龍島上探險，玩小遊戲、找線索，找回記憶</span></button>'+
@@ -3536,16 +3536,32 @@ function checkers(){
 }
 
 /* ===== 倉庫方塊（單人；每次出牌前先答題；匯入自獨立作品）===== */
-function warehouse(){
+/* 三種難度各 20 關；gate＝目標格數、sub＝紅色卡扣多少、n＝卡牌數字 */
+var WHD=[
+{k:"e",name:"簡單",range:"1～10",badge:"🥉",lv:[{gate:2,sub:1,n:[1,1,1,1,1,1]},{gate:3,sub:1,n:[1,2,1,2,1,1]},{gate:3,sub:1,n:[1,2,1,1,1,2]},{gate:4,sub:1,n:[3,2,3,1,3,2]},{gate:4,sub:1,n:[2,2,3,3,1,3]},{gate:5,sub:1,n:[4,1,2,3,1,4]},{gate:5,sub:1,n:[1,1,2,4,2,3]},{gate:6,sub:2,n:[3,2,5,1,3,2,3,4]},{gate:6,sub:2,n:[5,4,3,4,5,1,2,5]},{gate:7,sub:2,n:[1,5,2,1,6,5,2,6]},{gate:7,sub:2,n:[1,4,2,2,6,3,2,1]},{gate:8,sub:2,n:[6,1,1,6,4,6,3,1]},{gate:8,sub:2,n:[2,5,1,5,4,4,7,2]},{gate:8,sub:2,n:[3,5,4,2,2,3,6,7]},{gate:9,sub:2,n:[2,7,7,2,5,6,3,7]},{gate:9,sub:2,n:[5,1,5,2,1,7,3,6]},{gate:9,sub:2,n:[5,1,7,2,4,3,4,4]},{gate:10,sub:2,n:[4,1,2,1,7,2,2,4]},{gate:10,sub:2,n:[7,5,3,4,1,7,4,3]},{gate:10,sub:2,n:[2,2,6,3,1,6,5,1]}]},
+{k:"m",name:"普通",range:"15～30",badge:"🥈",lv:[{gate:15,sub:5,n:[6,1,14,4,5,2,1,1,1,4,2,10]},{gate:15,sub:5,n:[3,3,3,4,2,3,1,9,4,5,3]},{gate:16,sub:5,n:[3,3,3,2,4,5,2,8,8,2,1]},{gate:17,sub:5,n:[2,2,7,5,2,10,3,1,7,2,2]},{gate:18,sub:6,n:[9,2,1,13,3,2,1,3,2,10,1]},{gate:19,sub:6,n:[2,8,2,1,4,2,2,1,12,2,6]},{gate:20,sub:6,n:[11,11,5,1,4,3,1,3,2,2,3]},{gate:20,sub:6,n:[9,6,6,7,2,10,1,10,2,2,2]},{gate:21,sub:7,n:[1,1,1,4,4,14,2,10,1,2,5]},{gate:22,sub:7,n:[7,1,7,4,3,8,4,10,4,8,3]},{gate:23,sub:7,n:[2,2,2,3,2,9,10,6,5,8,5]},{gate:24,sub:8,n:[2,8,14,2,1,3,5,3,2,1,3]},{gate:25,sub:8,n:[15,4,5,5,3,5,5,2,4,6,1]},{gate:25,sub:8,n:[11,6,8,5,4,1,11,10,1,8,1]},{gate:26,sub:8,n:[7,3,2,1,7,1,1,5,1,7,1]},{gate:27,sub:9,n:[2,2,2,11,1,9,4,5,8,12,3]},{gate:28,sub:9,n:[6,13,2,3,7,1,5,2,3,14,3]},{gate:29,sub:9,n:[2,4,6,3,6,10,17,6,4,1,3]},{gate:30,sub:10,n:[2,2,7,9,2,4,17,7,1,2,5]},{gate:30,sub:10,n:[13,13,5,7,10,2,14,7,9,14,15]}]},
+{k:"h",name:"困難",range:"30～100",badge:"🥇",lv:[{gate:30,sub:10,n:[2,2,7,9,2,4,17,7,1,2,5]},{gate:34,sub:11,n:[1,9,5,1,12,2,11,3,11,14,3]},{gate:37,sub:12,n:[1,1,1,17,19,17,1,9,8,9]},{gate:41,sub:13,n:[1,16,1,15,1,14,6,9,1,9]},{gate:45,sub:15,n:[6,9,7,16,1,16,13,6,16,3]},{gate:48,sub:16,n:[4,11,4,7,11,7,8,1,21,25]},{gate:52,sub:17,n:[18,13,1,18,17,16,1,4,34,4]},{gate:56,sub:18,n:[17,2,15,2,32,5,2,17,3]},{gate:59,sub:19,n:[7,7,44,6,1,7,1,51,39]},{gate:63,sub:21,n:[3,27,16,7,3,16,10,3,10]},{gate:67,sub:22,n:[18,27,18,21,44,45,22,1,4]},{gate:71,sub:23,n:[2,26,14,2,16,16,69,69,53]},{gate:74,sub:24,n:[1,15,20,56,17,35,1,1]},{gate:78,sub:26,n:[22,1,31,1,26,23,33,54]},{gate:82,sub:27,n:[26,70,11,15,17,56,12,23]},{gate:85,sub:28,n:[40,38,14,21,3,68,13,28]},{gate:89,sub:29,n:[42,55,22,27,85,83,16,40]},{gate:93,sub:31,n:[48,17,24,86,79,21,64]},{gate:96,sub:32,n:[45,67,12,9,9,78,77]},{gate:100,sub:33,n:[8,18,43,92,63,85,73]}]}];
+function whKey(dk){return"wh_"+WHD[dk].k+"_"+(sname||"guest")}
+function whClear(dk){var d=WHD[dk];awardBadge("warehouse_"+d.k,d.badge,"倉庫方塊・"+d.name+" 20 關全部通關");ls(whKey(dk),"0")} // 全部通關後，下次從第 1 關開始
+/* 以前 100 關的進度換成三種難度：做過多大的目標，就算過了那麼大的關卡 */
+function whMove(){var k="wh_lv_"+(sname||"guest"),v=+ls(k)||0;if(!v)return;var g=v+5-Math.max(0,Math.ceil((v-10)/20));ls(k,"0");
+  WHD.forEach(function(d,dk){var n=0;while(n<d.lv.length&&d.lv[n].gate<=g)n++;if(n===d.lv.length)whClear(dk);else if(n>(+ls(whKey(dk))||0))ls(whKey(dk),String(n))})}
+function warehouse(){ // 選難度
+  if(bank.length<4){app.innerHTML=topbar("📦 倉庫方塊")+'<p class="msg">「使用中」的題庫至少要 4 題才能玩。</p>';bindBack();return}
+  whMove();var B=getBadges();
+  app.innerHTML=topbar("📦 倉庫方塊")+'<p class="msg">選一種難度，每種都有 20 關。</p><div class="grid">'+WHD.map(function(d,dk){var n=+ls(whKey(dk))||0,ok=B.some(function(b){return b.id==="warehouse_"+d.k});
+    return '<button class="game" data-k="'+dk+'"><b>'+d.name+(ok?" "+d.badge:"")+'</b><span>目標 '+d.range+' 格<br>'+(n?"玩到第 "+(n+1)+" 關":ok?"已全部通關，可以再玩一次":"從第 1 關開始")+'</span></button>'}).join("")+'</div>';
+  bindBack();app.querySelectorAll("[data-k]").forEach(function(b){b.onclick=function(){go(whPlay,+b.getAttribute("data-k"))}})}
+function whPlay(dk){
   if(bank.length<4){app.innerHTML=topbar("📦 倉庫方塊")+'<p class="msg">「使用中」的題庫至少要 4 題才能玩。</p>';bindBack();return}
   const TW=10,TH=15,E=id=>document.getElementById(id),TY='OTILSZJTOLIS';
-  const LV=[{gate:6,sub:2,n:[1,4,2,1,1,4,1,1,2,1,4,4]},{gate:7,sub:2,n:[8,1,1,1,5,1,5,2,2,2,1,1]},{gate:8,sub:2,n:[5,1,5,2,3,1,3,1,3,1,3,3]},{gate:9,sub:3,n:[4,2,3,4,1,1,3,6,7,2,1,1]},{gate:10,sub:3,n:[6,5,3,1,6,1,2,1,1,12,1,2]},{gate:11,sub:3,n:[1,2,3,12,1,3,1,8,2,2,3,5]},{gate:12,sub:4,n:[1,5,4,4,15,2,3,3,1,2,6,2]},{gate:13,sub:4,n:[3,1,1,7,3,2,7,1,2,10,2,8]},{gate:14,sub:4,n:[7,1,5,3,3,6,1,1,3,3,10,6]},{gate:15,sub:5,n:[6,1,14,4,5,2,1,1,1,4,2,10]},{gate:15,sub:5,n:[3,3,3,4,2,3,1,9,4,5,3]},{gate:16,sub:5,n:[3,3,3,2,4,5,2,8,8,2,1]},{gate:17,sub:5,n:[2,2,7,5,2,10,3,1,7,2,2]},{gate:18,sub:6,n:[9,2,1,13,3,2,1,3,2,10,1]},{gate:19,sub:6,n:[2,8,2,1,4,2,2,1,12,2,6]},{gate:20,sub:6,n:[11,11,5,1,4,3,1,3,2,2,3]},{gate:21,sub:7,n:[1,1,1,4,4,14,2,10,1,2,5]},{gate:22,sub:7,n:[7,1,7,4,3,8,4,10,4,8,3]},{gate:23,sub:7,n:[2,2,2,3,2,9,10,6,5,8,5]},{gate:24,sub:8,n:[2,8,14,2,1,3,5,3,2,1,3]}];
+  const LV=WHD[dk].lv;
   let ftimer=null,qtimer=null,qOpen=false,okN=0,queue=[];
-  const pkey='wh_lv_'+(sname||'guest');
-  app.innerHTML=topbar("📦 倉庫方塊")+`<div class="wh" id="wh_main"><div id="wh_info"></div><div id="wh_msg"></div>
+  const pkey=whKey(dk);
+  app.innerHTML=topbar("📦 倉庫方塊・"+WHD[dk].name)+`<div class="wh" id="wh_main"><div id="wh_info"></div><div id="wh_msg"></div>
 <div class="whstage"><section class="whpan"><div class="whgoal">目標 <b id="wh_gn">8</b> 格</div><div class="whgw" id="wh_gw"><canvas id="wh_tc"></canvas></div></section>
 <section class="whpan"><div class="whct" id="wh_cnt">卡牌</div><div class="whcar"><button class="wharr" id="wh_pv" aria-label="上一張">◀</button><div id="wh_cardwrap"></div><button class="wharr" id="wh_nx" aria-label="下一張">▶</button></div><div class="whbar"><button class="whb whgo" id="wh_play">出牌</button></div></section></div>
-<div class="whbar"><button class="whb" id="wh_re">重新開始</button><button class="whb" id="wh_next" style="display:none">下一關 ▶</button></div>
+<div class="whbar"><button class="whb" id="wh_re">重新開始</button><button class="whb" id="wh_next" style="display:none">下一關 ▶</button><button class="whb" id="wh_lv">換難度</button></div>
 <details class="whrules"><summary>遊戲規則</summary>每次出牌前，要先答對一題題庫的題目，答錯這張牌就不會打出去。選一張卡牌，卡牌上的數字會加到小倉庫的總和，總和是幾，就有幾格綠色小格子被填滿。總和剛好等於目標，就過關。紅色卡牌可以扣掉它的數字；綠色卡牌可以把上一張出的卡牌取回。總和太多又沒辦法補救時，這關會重新開始。</details></div><div id="wh_q" class="whq"></div>`;
   bindBack();
   cleanup=function(){clearTimeout(ftimer);clearTimeout(qtimer);removeEventListener('keydown',kd);removeEventListener('resize',draw)};
@@ -3585,7 +3601,7 @@ function play(i){if(G.won||G.fail)return;const c=G.cards[i],g=LV[G.lv].gate;if(!
  else if(c.sp=='R'){const d=Math.min(c.n,G.S);G.S-=d;G.hist.push({c,d:-d})}
  else{G.S+=c.n;G.hist.push({c,d:c.n})}
  c.used=true;const S=G.S;hand();
- if(S==g){G.won=true;if(G.lv+1>(+ls(pkey)||0))ls(pkey,String(G.lv+1));if(G.lv==9)awardBadge('warehouse10','📦','倉庫方塊・通過第 10 關');if(G.lv==LV.length-1){allClear();E('wh_next').textContent='從第 1 關再玩 ▶'}say(G.lv==LV.length-1?`🏆 剛好 ${g}！全部通關！`:`🎉 剛好 ${g}！過關！`,1);E('wh_next').style.display='inline-block';return}
+ if(S==g){G.won=true;if(G.lv+1>(+ls(pkey)||0))ls(pkey,String(G.lv+1));if(G.lv==LV.length-1){whClear(dk);E('wh_next').textContent='從第 1 關再玩 ▶'}say(G.lv==LV.length-1?`🏆 剛好 ${g}！全部通關！`:`🎉 剛好 ${g}！過關！`,1);E('wh_next').style.display='inline-block';return}
  if(S>g){const has=t=>G.cards.some(x=>x.sp==t&&!x.used);
   if(has('R')||(has('G')&&G.hist.length))return say('⚠ 太多了！可以用紅色卡扣掉，或用綠色卡取回');
   G.fail=true;say('💥 太多了，沒辦法補救，再試一次！');ftimer=setTimeout(()=>load(G.lv),1800);return}
@@ -3602,16 +3618,14 @@ function draw(){if(!G)return;const L=LV[G.lv],cv=E('wh_tc'),c=cv.getContext('2d'
  c.font='bold 3.4px sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineWidth=.25;c.strokeStyle='rgba(20,60,30,.7)';c.strokeText(S,TW/2,TH/2);c.fillStyle='#fff';c.fillText(S,TW/2,TH/2);
  E('wh_gn').textContent=L.gate;E('wh_info').innerHTML=`<span>關卡<b>${G.lv+1} / ${LV.length}</b></span><span>總和<b>${S}</b></span><span>答對<b>${okN}</b></span>`}
 
-E('wh_re').onclick=()=>{if(!qOpen)load(G.lv)};E('wh_next').onclick=()=>{if(!qOpen)load((G.lv+1)%LV.length)};
+E('wh_lv').onclick=()=>{if(!qOpen)go(warehouse)};E('wh_re').onclick=()=>{if(!qOpen)load(G.lv)};E('wh_next').onclick=()=>{if(!qOpen)load((G.lv+1)%LV.length)};
 function kd(e){if(qOpen||!G)return;var tg=e.target&&e.target.tagName;
  if(e.key=='r'||e.key=='R')load(G.lv);else if(e.key=='ArrowLeft')nav(-1);else if(e.key=='ArrowRight')nav(1);
  else if((e.key=='Enter'||e.key==' ')&&tg!='BUTTON'&&tg!='SELECT'&&tg!='INPUT'){e.preventDefault();request(G.cur)}}
 addEventListener('keydown',kd);addEventListener('resize',draw);
 for(let r=0;r<TH;r++){const s=document.createElement('span');s.className='whrl '+(r%2?'whr':'whl');s.textContent=r+1;s.style.top=`calc(4px + (100% - 8px) * ${(r+.5)/TH})`;E('wh_gw').appendChild(s)}
 
-  function allClear(){awardBadge('warehouse20','📦','倉庫方塊・20 關全部通關');ls(pkey,'0')} // 全部通關後，下次從第 1 關開始
-  if((+ls(pkey)||0)>=LV.length)allClear(); // 以前 100 關時就玩超過 20 關的學生
-  load(+ls(pkey)||0);
+  load(Math.min(LV.length-1,+ls(pkey)||0));
 }
 
 /* ===== 魯濱遜漂流記（單人卡牌生存，匯入自獨立作品）===== */
