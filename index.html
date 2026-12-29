@@ -3618,7 +3618,7 @@ for(let r=0;r<TH;r++){const s=document.createElement('span');s.className='whrl '
 
 /* ===== 魯濱遜漂流記（單人卡牌生存，匯入自獨立作品）===== */
 function robinson(){
-  app.innerHTML=topbar("🏝️ 魯濱遜漂流記")+`<div id="rb"><div class="rbsub">撐過 14 天，活到最後就是勝利！</div>
+  app.innerHTML=topbar("🏝️ 魯濱遜漂流記")+`<div id="rb"><div class="rbsub">撐過 14 天，活到最後就是勝利！每選一次行動，就要答一題。</div>
 
 <section id="rb_game"><div class="beach">
 <div class="deco" data-lv="0">${pxI("ship",338,"l3")}${pxI("pier",338,"l1")}${pxI("island",338)}${pxI("pcat",338,"l2")}${pxI("pcatb",338,"l4")}</div><div class="sea"></div>
@@ -3728,9 +3728,29 @@ function choose(i,btn){
  fullLog.push(`【第 ${round+1} 回合】\n`+o.log.join('\n'));
  o.log.filter(l=>l.includes('避難所')&&!l.startsWith('建造')).forEach(l=>shLog.push(`第 ${round+1} 回合:${l.replace('🏕️ ','')}`));
  
- if(o.dead){const el=$('actBox');return setTimeout(()=>{if(el.isConnected)finish(false)},600)} // 已離開就不跳結局
- const nb=$('btnNext');nb.classList.remove('hide');
- nb.textContent=round===CONFIG.rounds-1?'查看結果':'下一回合';
+ askQ(()=>{
+  if(o.dead)return finish(false);
+  const nb=$('btnNext');nb.classList.remove('hide');
+  nb.textContent=round===CONFIG.rounds-1?'查看結果':'下一回合';nb.focus({preventScroll:true});
+ });
+}
+/* 每選一次行動就出一題：先讓學生看到行動結果，再跳出題目，答完才繼續。答錯不扣資源，只記錯題（之後會再出現） */
+let qPool=[];
+function askQ(next){
+ const el=$('actBox'),later=(f,ms)=>setTimeout(()=>{if(el.isConnected)f()},ms); // 已離開就不再跳視窗
+ if(bank.length<4)return later(next,600); // 題庫不夠就不出題，遊戲照常
+ later(()=>{
+  if(!qPool.length)qPool=shuf(bank);
+  const q=mk(qPool.pop());
+  SB.modal('<b>答一題，再繼續冒險</b><div class="q">'+esc(q.q)+'</div><div class="opts">'+q.opts.map(o=>'<button type="button" data-o="'+esc(o)+'">'+esc(o)+'</button>').join('')+'</div><div id="rb_qr" aria-live="polite" style="min-height:64px;margin-top:16px"></div>','q');
+  const bs=[...document.querySelectorAll('#sm [data-o]')],done=()=>{SB.modal();next()};let lock=false;
+  bs.forEach(b=>{b.onclick=()=>{if(lock)return;lock=true;
+   const c=b.dataset.o,ok=c===q.a;b.classList.add(ok?'ok':'bad');bs.forEach(x=>{if(x.dataset.o===q.a)x.classList.add('ok');x.disabled=true});
+   if(ok){$('qr').innerHTML='<b>答對了！</b>';later(done,900);return}
+   addWrong(sname||'本機',q.q,q.a,c);
+   $('qr').innerHTML='<div>正確答案：'+nz(q.a)+'</div><div class="row" style="justify-content:center;margin-top:10px"><button type="button" id="rb_qgo">繼續</button></div>';
+   const g=$('qgo');g.onclick=done;g.focus({preventScroll:true})}});
+ },900);
 }
 $('btnNext').onclick=()=>{
  if(round===CONFIG.rounds-1){if(st.lv<3)return finish(true);$('btnNext').classList.add('hide');return rbSail(()=>finish(true))}
