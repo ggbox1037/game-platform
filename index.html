@@ -555,7 +555,6 @@ html body #td #ghost{position:fixed;z-index:950;pointer-events:none;width:66px;h
 #td .box h1{font-size:30px;line-height:1.4;margin:0 0 8px;font-weight:900;color:#1c1247;text-align:center}
 #td .box ul{margin:0 0 12px;padding:0;list-style:none}#td .box li{margin:8px 0;font-size:18px;font-weight:700}#td .box li b{display:inline-block;background:#ffe98f;padding:0 8px}#td .box p{margin:0 0 14px;font-size:18px;font-weight:700}
 html body #td .box .main{width:100%;background:#ffd84a;font-size:24px;min-height:58px;margin-top:6px}html body #td .box .alt{width:100%;margin-top:18px}
-#td #skip .box{text-align:center}#td #skip canvas{width:104px;height:104px;image-rendering:pixelated;display:block;margin:0 auto 10px}#td #skip strong{display:block;font-size:24px;color:#c81e45}
 @keyframes tdpop{0%{transform:scale(.2)}60%{transform:scale(1.25)}}#td .plus.new{animation:tdpop .45s steps(5)}
 @media(max-width:600px){#td #hand{gap:13px;height:68px}#td #row{gap:13px}#td #row{gap:12px}#td #plus{gap:10px}html body #td .plus{width:34px;font-size:16px}html body #td #row button:not(.plus){padding:4px 5px 10px;font-size:15px}#app:has(#td) .top{flex-wrap:nowrap;gap:6px}#app:has(#td) .top b{font-size:16px;white-space:nowrap}#app:has(#td) .top b .pxi{width:26px;height:26px;margin-right:6px}#td .box li,#td .box p{font-size:16px;margin:6px 0}#td .box h1{font-size:25px}#td #hud{gap:13px;padding:10px 12px}#td #wave{font-size:17px}#td #hptext{font-size:16px}html body #td .tc{font-size:30px}#td .box{padding:14px}}
 @media(max-width:380px){#td #tray{padding:12px 10px}#td #row{gap:10px}#td #plus{gap:8px}html body #td .plus{width:30px;font-size:14px}html body #td #row button:not(.plus){font-size:14px;padding:4px 3px 10px}#td #hud{gap:9px;padding:10px 8px}#td #wave{font-size:15px}html body #td #pause{font-size:15px;padding:4px 6px 10px}#td #hptext{font-size:14px}}
@@ -1042,7 +1041,7 @@ function home(){rebuildBank();
   '<button class="game" id="g13"><b>🏹 射飛鏢</b><span>兩條數值棒定高低與左右，共 10 局、每局目標數字不同</span></button>'+
   '<button class="game" id="g15"><b>🪜 梯子大冒險</b><span>加長或縮短梯子，走過空隙和限高</span></button>'+
   '<button class="game" id="g17"><b>🦖 失落之島</b><span>在恐龍島上探險，玩小遊戲、找線索，找回記憶</span></button>'+
-  '<button class="game" id="g14"><b>🏰 數字塔防</b><span>派數字角色守住城堡，撐過 10 波</span></button>'+
+  '<button class="game" id="g14"><b>🏰 數字塔防</b><span>派數字角色守住城堡，打倒敵人的塔</span></button>'+
   '<button class="game" id="g8"><b>🔧 水管工</b><span>答對題目才能鋪水管，讓水流到終點</span></button>'+
   '<button class="game" id="g6"><b>🎨 白板</b><span>用手指或滑鼠自由畫畫</span></button>'+
   '</div><h2>多人遊戲</h2><div class="grid"><button class="game" id="gj"><b>🙋 多人連線</b><span>輸入老師的房號加入（選擇題搶答、戳戳樂、地下尋金者、葫蘆問、莊家來了、神廟尋寶、拼拼王國、海盜大作戰）</span></button></div>';
@@ -1798,21 +1797,15 @@ app.innerHTML=topbar("🏰 數字塔防")+`<div id="td"><header id="hud">
     <li><b>拖到另一張牌</b>：合體，最大 20</li>
     <li><b>點兩下</b>：拆成兩張</li>
     <li><b>綠色加法牌</b>：拖到戰場，每條路的角色都加。剛好一起歸零會多送一張</li>
-    <li><b>打破敵人大門</b>：這一波直接過關</li>
+    <li><b>走到敵人的塔</b>：塔會扣血，扣到 0 就贏</li>
   </ul>
-  <p>守住城堡，撐過 10 波就贏。</p>
+  <p>守住城堡，撐過 10 波也會贏。</p>
   <button class="main" id="go">開始</button>
 </div></div>
 <div class="ov" id="menu" hidden><div class="box">
   <h1>暫停</h1>
   <button class="main" id="resume">繼續玩</button>
   <button class="alt" id="again">重新開始</button>
-</div></div>
-<div class="ov" id="skip" role="dialog" aria-labelledby="sktitle" hidden><div class="box">
-  <canvas id="skart" width="12" height="12" aria-hidden="true"></canvas>
-  <h1 id="sktitle">打破大門！</h1>
-  <strong id="skwave"></strong><p id="sknext"></p>
-  <button class="main" id="skgo">繼續</button>
 </div></div>
 <div class="ov" id="end" hidden><div class="box">
   <h1 id="etitle"></h1><ul id="estat"></ul>
@@ -1823,7 +1816,7 @@ app.innerHTML=topbar("🏰 數字塔防")+`<div id="td"><header id="hud">
 const root=document.getElementById('td'),ac=new AbortController(),on=(t,e,f)=>t.addEventListener(e,f,{signal:ac.signal});
 
 // 遊戲規則（不碰畫面，方便搬到別的平台）
-const RULE={cap:20,hand:5,castle:50,gate:20,plusMax:3,gift:4,gap:.13,lead:1.5};
+const RULE={cap:20,hand:5,castle:50,gate:50,plusMax:3,gift:4,gap:.13,lead:1.5};
 const OPEN=[1,0,2];                                    // 開路順序：中、左、右
 const WAVES=[[3,5,4],[5,7,6,4],[8,6,9,7],[7,9,11,8,6],[8,10,24,7],[12,9,10,13,8],[9,14,8,11,16,7],[12,15,9,18,10,13],[16,11,20,9,14,12],[13,18,10,30,15,12]];
 const GAPS=[6.5,6,6,5.5,5,5,4.5,4.5,4,4.5];                  // 每波的出怪間隔（秒）
@@ -1834,14 +1827,14 @@ const pace=n=>n<10?1/13:n<16?1/17:1/22;                // 大的走得慢
 const refillAt=(P,w)=>P.refill+(P.refill2-P.refill)*(w-1)/(WAVES.length-1); // 波數越高，補牌越快
 function newGame(){
   const G={id:1,wave:1,queue:[],spawn:2,rest:0,hp:RULE.castle,gate:RULE.gate,hand:[],drawn:0,plus:[],
-    lanes:[0,1,2].map(()=>({a:[],e:[],t:0})),refill:0,cool:0,swap:1,slow:0,over:'',ev:[],st:{gate:0,zero:0,merge:0,split:0,sent:0,plus:0}};
+    lanes:[0,1,2].map(()=>({a:[],e:[],t:0})),refill:0,cool:0,swap:1,slow:0,over:'',ev:[],st:{zero:0,merge:0,split:0,sent:0,plus:0}};
   for(let i=0;i<4;i++)G.hand.push({id:G.id++,n:drawNum(G)});
   loadWave(G);return G;
 }
 function drawNum(G){return G.hand.length>=3&&!G.hand.some(c=>c.n>=5)?rnd(5,9):rnd(1,9)} // 保底
 function loadWave(G){
   const open=OPEN.slice(0,lanesOpen(G.wave));let last=-1;
-  G.gate=RULE.gate;G.queue=WAVES[G.wave-1].map(n=>{let l;do l=open[rnd(0,open.length-1)];while(open.length>1&&l===last&&Math.random()<.6);last=l;
+  G.queue=WAVES[G.wave-1].map(n=>{let l;do l=open[rnd(0,open.length-1)];while(open.length>1&&l===last&&Math.random()<.6);last=l;
     return{n:n>20?n:Math.max(1,Math.min(20,n+rnd(-1,1))),l}});
   G.spawn=2;G.swap=1;G.ev.push({k:'wave'});
 }
@@ -1902,9 +1895,7 @@ function step(G,dt){
     if(L.a[0]&&L.a[0].y<=0){const a=L.a.shift();G.gate=Math.max(0,G.gate-a.n);G.ev.push({k:'gate',l,y:0,v:a.n})}
   });
   if(!G.hp)G.over='lose';
-  else if(!G.gate){                                    // 打破大門＝這一波的敵人全逃走，直接過關
-    G.queue=[];G.lanes.forEach(L=>{L.e=[];L.t=0});G.st.gate=(G.st.gate||0)+1;G.ev.push({k:'break',w:G.wave});
-    if(G.wave===WAVES.length)G.over='win';else{G.gate=RULE.gate;G.rest=0;G.wave++;loadWave(G)}}
+  else if(!G.gate)G.over='win';                        // 敵人的塔不會補血，扣完就贏
 }
 const $=i=>root.querySelector('#'+i),cv=$('cv'),cx=cv.getContext('2d');
 const LC=['#35d08a','#ffd84a','#ff9fc4'];
@@ -1933,7 +1924,7 @@ function paintBg(){
   x.fillStyle=ok?LC[l]:'#4b389f';for(let y=0;y<H;y+=24){x.fillRect(l*w+m-4,y,4,14);x.fillRect((l+1)*w-m,y,4,14)}
   if(!ok){x.fillStyle='#6f62b5';for(const k of[.36,.44])for(let i=0;i<4;i++){x.fillRect(l*w+m+6+i*(w-2*m-12)/4,H*k+(i%2)*8,(w-2*m-12)/4-4,22)}
    x.fillStyle='#fff';x.font='900 15px sans-serif';x.textAlign='center';zyCanvas(x,'第 '+(OPEN.indexOf(l)===1?4:7)+' 波',l*w+w/2,H*.58,20);zyCanvas(x,'開放',l*w+w/2,H*.58+34,20)}}
- // 敵人大門
+ // 敵人的塔
  x.fillStyle='#130c33';x.fillRect(0,0,W,38);x.fillStyle='#c81e45';for(let i=0;i<W;i+=28)x.fillRect(i,28,16,14);x.fillRect(0,0,W,31);
  // 城堡
  const cy=H-40;x.fillStyle='#9aa3c7';x.fillRect(0,cy,W,40);x.fillStyle='#cfc6f2';for(let i=0;i<W;i+=32)x.fillRect(i,cy-14,18,16);x.fillRect(0,cy,W,5);
@@ -1954,7 +1945,8 @@ function draw(){
  if(!bg)paintBg();cx.save();if(shake>0&&!calm)cx.translate(Math.sin(time*70)*4,0);
  cx.drawImage(bg,0,0,W,H);
  if(hot>=0)for(let l=0;l<3;l++){const all=drag&&drag.plus;if(all?!G.lanes[l].a.length:l!==hot)continue;cx.fillStyle=isOpen(G,l)?'rgba(255,255,255,.18)':'rgba(255,60,60,.22)';cx.fillRect(l*LW()+8,0,LW()-16,H)}
- cx.fillStyle='#ffe1dc';cx.font='900 18px sans-serif';cx.textAlign='center';zyCanvas(cx,'敵人大門 '+G.gate,W/2,22,18);
+ const tw=Math.min(300,W*.72),tx0=(W-tw)/2;cx.fillStyle='#130c33';cx.fillRect(tx0-4,0,tw+8,34);cx.fillStyle='#4b389f';cx.fillRect(tx0,4,tw,26);cx.fillStyle='#c81e45';cx.fillRect(tx0,4,tw*G.gate/RULE.gate,26); // 敵人的塔：血條
+ cx.fillStyle='#fff';cx.font='900 18px sans-serif';cx.textAlign='center';zyCanvas(cx,'敵人的塔 '+G.gate,W/2,24,18);
  G.lanes.forEach((L,l)=>{const hit=L.t>0;for(let i=L.e.length;i--;)unit(L.e[i],l,'foe',hit&&!i);for(let i=L.a.length;i--;)unit(L.a[i],l,'ally',hit&&!i)});
  for(const f of fx){const k=f.t/f.d,x=(f.l+.5)*LW(),y=Y(f.y);cx.globalAlpha=1-k;
   if(f.k==='bits'){cx.fillStyle=f.c;for(let i=0;i<f.n;i++){const a=i/f.n*6.28+f.l,r=(calm?.5:k)*f.r;cx.fillRect(x+Math.cos(a)*r-4,y+Math.sin(a)*r-4,8,8)}}
@@ -1964,20 +1956,14 @@ function draw(){
 function say(t){const m=$('msg');m.textContent=t;m.classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>m.classList.remove('on'),1300)}
 const text=(l,y,x,c,s=20)=>fx.push({k:'text',l,y,x,c,s,t:0,d:1.2}),bits=(l,y,c,n=8,r=40)=>fx.push({k:'bits',l,y,c,n,r,t:0,d:.5});
 const sayWave=()=>say(G.wave===10?'最後一波！':G.wave===4||G.wave===7?'第 '+G.wave+' 波：新的路開了！':'第 '+G.wave+' 波');
-function skipped(w){                                   // 跳過一波：遊戲先停，按繼續才開始下一波
- running=false;drag=null;hot=-1;G.slow=0;sel=null;$('ghost').style.display='none';
- $('skwave').textContent='跳過第 '+w+' 波';
- $('sknext').textContent=w+1===10?'接下來是最後一波！':'接下來是第 '+(w+1)+' 波'+(w===3||w===6?'，新的路開了！':'');
- $('skip').hidden=false;$('skgo').focus()}
-function events(){let broke=false;for(const e of G.ev){
-  if(e.k==='break'){broke=true;if(!G.over)skipped(e.w)}
-  if(e.k==='wave'){bg=null;if(!broke)sayWave()}
+function events(){for(const e of G.ev){
+  if(e.k==='wave'){bg=null;sayWave()}
   if(e.k==='hit')bits(e.l,e.y,'#fff',4,18);
   if(e.k==='pop')bits(e.l,e.y,'#c9b8e6');
   if(e.k==='zero'){bits(e.l,e.y,LC[e.l],14,70);text(e.l,e.y,e.got?'剛好歸零！＋'+e.got:'剛好歸零！','#ffd24a',22)}
   if(e.k==='plus')text(e.l,e.y,'＋'+e.v,LC[e.l],28);
   if(e.k==='hurt'){shake=.35;text(e.l,.95,'－'+e.v,'#ff8a8a',28)}
-  if(e.k==='gate')text(e.l,.08,'打大門 '+e.v,'#7dff9b',18)}
+  if(e.k==='gate'){shake=.2;text(e.l,.1,'－'+e.v,'#7dff9b',28);bits(e.l,.02,'#ff4f70',10,50)}}
  G.ev=[]}
 const put=(i,t)=>{if(put[i]!==t){put[i]=t;$(i).textContent=t}};
 const cls=n=>n>15?'big':n>9?'mid':'';
@@ -2028,14 +2014,12 @@ on(window,'keydown',e=>{if(!running)return;const i='123'.indexOf(e.key);if(i>=0&
 $('split').onclick=()=>{if(sel!=null)cut(sel)};
 $('redraw').onclick=()=>{if(running&&redraw(G))sel=null};
 function pause(){if(G.over)return;running=false;drag=null;hot=-1;G.slow=0;$('ghost').style.display='none';$('menu').hidden=false;$('resume').focus()}
-function fresh(){G=newGame();G.P=P;seen=0;fx=[];sel=null;sig='';bg=null;shake=0;for(const i of['start','menu','skip','end'])$(i).hidden=true;running=true}
+function fresh(){G=newGame();G.P=P;seen=0;fx=[];sel=null;sig='';bg=null;shake=0;for(const i of['start','menu','end'])$(i).hidden=true;running=true}
 $('pause').onclick=()=>{if(running)pause()};$('resume').onclick=()=>{$('menu').hidden=true;running=true};
-me.decode().then(()=>{const x=$('skart').getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(me,0,0,12,12)}).catch(()=>{});
-$('skgo').onclick=()=>{$('skip').hidden=true;running=true;sayWave()};
 $('go').onclick=$('again').onclick=$('replay').onclick=fresh;
 on(document,'visibilitychange',()=>{if(document.hidden&&running)pause()});
-function finish(){running=false;if(G.over==='win')awardBadge('tower','🏰','數字塔防・守住 10 波');addStat('tower',sname||'本機',G.wave,WAVES.length);drag=null;$('ghost').style.display='none';const win=G.over==='win';$('etitle').textContent=win?(G.gate?'守住了！':'打破最後大門，獲勝！'):'城堡倒了';
- $('estat').innerHTML=[`打到第 ${G.wave} 波`,`城堡剩 ${G.hp}`,`打破大門 ${G.st.gate||0} 次`,`剛好歸零 ${G.st.zero} 次`,`合體 ${G.st.merge} 次，拆開 ${G.st.split} 次`,`用了 ${G.st.plus} 張加法牌`].map(x=>`<li>${x}</li>`).join('');$('end').hidden=false;$('replay').focus()}
+function finish(){running=false;if(G.over==='win')awardBadge('tower','🏰','數字塔防・獲勝');addStat('tower',sname||'本機',G.wave,WAVES.length);drag=null;$('ghost').style.display='none';const win=G.over==='win';$('etitle').textContent=win?(G.gate?'守住了！':'打倒敵人的塔，獲勝！'):'城堡倒了';
+ $('estat').innerHTML=[`打到第 ${G.wave} 波`,`城堡剩 ${G.hp}`,`敵人的塔剩 ${G.gate}`,`剛好歸零 ${G.st.zero} 次`,`合體 ${G.st.merge} 次，拆開 ${G.st.split} 次`,`用了 ${G.st.plus} 張加法牌`].map(x=>`<li>${x}</li>`).join('');$('end').hidden=false;$('replay').focus()}
 let last=0,raf=0;
 function frame(t){if(ac.signal.aborted)return;const dt=Math.min(.05,(t-last)/1000||0);last=t;time+=dt;
  if(running){if(drag&&drag.moved){drag.t+=dt;G.slow=drag.t<4?1:0}  // 拖牌時敵人變慢，最多 4 秒
