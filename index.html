@@ -1037,7 +1037,7 @@ function home(){rebuildBank();
   '<button class="game" id="g10"><b>🖌️ 國字小書法家</b><span>控筆、筆順、結構、寫得好看，共四關</span></button>'+
   '<button class="game" id="g9"><b>🧱 數字積木建築師</b><span>用十位、個位積木認識數字，共五關</span></button>'+
   '<button class="game" id="g11"><b>⭐ 星星跳棋</b><span>每次下旗前先答題，答對才能走，先到對面獲勝</span></button>'+
-  '<button class="game" id="g12"><b>📦 倉庫方塊</b><span>出牌前先答題，用數字卡湊出剛好的格數，共 100 關</span></button>'+
+  '<button class="game" id="g12"><b>📦 倉庫方塊</b><span>出牌前先答題，用數字卡湊出剛好的格數，共 20 關</span></button>'+
   '<button class="game" id="g13"><b>🏹 射飛鏢</b><span>兩條數值棒定高低與左右，共 10 局、每局目標數字不同</span></button>'+
   '<button class="game" id="g15"><b>🪜 梯子大冒險</b><span>加長或縮短梯子，走過空隙和限高</span></button>'+
   '<button class="game" id="g17"><b>🦖 失落之島</b><span>在恐龍島上探險，玩小遊戲、找線索，找回記憶</span></button>'+
@@ -3539,7 +3539,7 @@ function checkers(){
 function warehouse(){
   if(bank.length<4){app.innerHTML=topbar("📦 倉庫方塊")+'<p class="msg">「使用中」的題庫至少要 4 題才能玩。</p>';bindBack();return}
   const TW=10,TH=15,E=id=>document.getElementById(id),TY='OTILSZJTOLIS';
-  const LV=[{gate:6,sub:2,n:[1,4,2,1,1,4,1,1,2,1,4,4]},{gate:7,sub:2,n:[8,1,1,1,5,1,5,2,2,2,1,1]},{gate:8,sub:2,n:[5,1,5,2,3,1,3,1,3,1,3,3]},{gate:9,sub:3,n:[4,2,3,4,1,1,3,6,7,2,1,1]},{gate:10,sub:3,n:[6,5,3,1,6,1,2,1,1,12,1,2]},{gate:11,sub:3,n:[1,2,3,12,1,3,1,8,2,2,3,5]},{gate:12,sub:4,n:[1,5,4,4,15,2,3,3,1,2,6,2]},{gate:13,sub:4,n:[3,1,1,7,3,2,7,1,2,10,2,8]},{gate:14,sub:4,n:[7,1,5,3,3,6,1,1,3,3,10,6]},{gate:15,sub:5,n:[6,1,14,4,5,2,1,1,1,4,2,10]},{gate:15,sub:5,n:[3,3,3,4,2,3,1,9,4,5,3]},{gate:16,sub:5,n:[3,3,3,2,4,5,2,8,8,2,1]},{gate:17,sub:5,n:[2,2,7,5,2,10,3,1,7,2,2]},{gate:18,sub:6,n:[9,2,1,13,3,2,1,3,2,10,1]},{gate:19,sub:6,n:[2,8,2,1,4,2,2,1,12,2,6]},{gate:20,sub:6,n:[11,11,5,1,4,3,1,3,2,2,3]},{gate:21,sub:7,n:[1,1,1,4,4,14,2,10,1,2,5]},{gate:22,sub:7,n:[7,1,7,4,3,8,4,10,4,8,3]},{gate:23,sub:7,n:[2,2,2,3,2,9,10,6,5,8,5]},{gate:24,sub:8,n:[2,8,14,2,1,3,5,3,2,1,3]},{gate:25,sub:8,n:[15,4,5,5,3,5,5,2,4,6,1]},{gate:26,sub:8,n:[7,3,2,1,7,1,1,5,1,7,1]},{gate:27,sub:9,n:[2,2,2,11,1,9,4,5,8,12,3]},{gate:28,sub:9,n:[6,13,2,3,7,1,5,2,3,14,3]},{gate:29,sub:9,n:[2,4,6,3,6,10,17,6,4,1,3]},{gate:30,sub:10,n:[2,2,7,9,2,4,17,7,1,2,5]},{gate:31,sub:10,n:[6,7,3,10,3,21,5,5,8,2,5]},{gate:32,sub:10,n:[21,4,4,1,4,5,1,2,19,19,1]},{gate:33,sub:11,n:[6,2,2,9,2,4,1,2,5,10,17]},{gate:34,sub:11,n:[1,9,5,1,12,2,11,3,11,14,3]},{gate:34,sub:11,n:[6,4,9,9,11,15,4,4,4,2]},{gate:35,sub:11,n:[4,13,17,4,1,4,9,5,13,9]},{gate:36,sub:12,n:[10,2,13,13,3,8,8,11,2,2]},{gate:37,sub:12,n:[1,1,1,17,19,17,1,9,8,9]},{gate:38,sub:12,n:[5,3,5,8,13,7,10,10,10,2]},{gate:39,sub:13,n:[5,14,1,7,19,6,7,6,7,13]},{gate:40,sub:13,n:[20,4,2,20,12,8,2,4,12,4]},{gate:41,sub:13,n:[1,16,1,15,1,14,6,9,1,9]},{gate:42,sub:14,n:[16,13,10,23,13,6,3,10,13,6]},{gate:43,sub:14,n:[9,6,9,18,3,3,16,9,10,3]},{gate:44,sub:14,n:[17,5,11,7,5,4,6,12,5,6]},{gate:45,sub:15,n:[6,9,7,16,1,16,13,6,16,3]},{gate:46,sub:15,n:[12,12,6,26,6,2,20,8,14,26]},{gate:47,sub:15,n:[17,4,10,11,4,14,7,11,1,14]},{gate:48,sub:16,n:[4,11,4,7,11,7,8,1,21,25]},{gate:49,sub:16,n:[16,3,13,8,17,9,8,13,4,4]},{gate:50,sub:16,n:[2,13,11,2,34,12,9,12,12,2]},{gate:51,sub:17,n:[25,9,10,1,17,19,9,7,9,6]},{gate:52,sub:17,n:[18,13,1,18,17,16,1,4,34,4]},{gate:53,sub:17,n:[11,1,1,18,11,23,4,23,6,13]},{gate:53,sub:17,n:[8,1,9,9,9,16,26,10,9]},{gate:54,sub:18,n:[11,14,11,22,14,14,7,15,7]},{gate:55,sub:18,n:[8,12,8,7,8,20,4,12,23]},{gate:56,sub:18,n:[17,2,15,2,32,5,2,17,3]},{gate:57,sub:19,n:[3,18,33,28,18,3,36,3,18]},{gate:58,sub:19,n:[19,4,12,5,11,16,7,7,23]},{gate:59,sub:19,n:[7,7,44,6,1,7,1,51,39]},{gate:60,sub:20,n:[19,19,12,5,5,29,31,19,12]},{gate:61,sub:20,n:[23,14,36,48,11,2,11,2,11]},{gate:62,sub:20,n:[14,10,9,29,5,4,5,28,29]},{gate:63,sub:21,n:[3,27,16,7,3,16,10,3,10]},{gate:64,sub:21,n:[5,34,5,22,30,12,1,12,12]},{gate:65,sub:21,n:[9,18,18,11,20,10,1,8,16]},{gate:66,sub:22,n:[16,8,27,24,1,18,8,15,34]},{gate:67,sub:22,n:[18,27,18,21,44,45,22,1,4]},{gate:68,sub:22,n:[14,5,14,13,32,22,1,31,3]},{gate:69,sub:23,n:[25,4,16,30,15,29,24,11,14]},{gate:70,sub:23,n:[42,14,23,26,2,28,39,2,5]},{gate:71,sub:23,n:[2,26,14,2,16,16,69,69,53]},{gate:72,sub:24,n:[21,18,3,37,12,39,12,30,57]},{gate:72,sub:24,n:[16,31,24,16,1,37,24,1]},{gate:73,sub:24,n:[15,11,29,36,36,10,8,29]},{gate:74,sub:24,n:[1,15,20,56,17,35,1,1]},{gate:75,sub:25,n:[46,75,5,46,20,41,5,24]},{gate:76,sub:25,n:[16,53,23,31,3,3,34,4]},{gate:77,sub:25,n:[36,48,51,63,29,26,3,48]},{gate:78,sub:26,n:[22,1,31,1,26,23,33,54]},{gate:79,sub:26,n:[45,53,59,11,15,19,35,15]},{gate:80,sub:26,n:[14,27,8,39,39,38,46,7]},{gate:81,sub:27,n:[5,64,32,10,44,34,7,69]},{gate:82,sub:27,n:[26,70,11,15,17,56,12,23]},{gate:83,sub:27,n:[45,11,38,8,16,78,10,9]},{gate:84,sub:28,n:[78,37,10,65,27,20,55,74]},{gate:85,sub:28,n:[40,38,14,21,3,68,13,28]},{gate:86,sub:28,n:[54,11,84,9,6,40,25,35]},{gate:87,sub:29,n:[19,69,58,84,57,87,68,50]},{gate:88,sub:29,n:[91,28,71,88,83,37,62,61]},{gate:89,sub:29,n:[42,55,22,27,85,83,16,40]},{gate:90,sub:30,n:[52,31,63,59,32,42,28,75]},{gate:91,sub:30,n:[6,15,13,82,19,77,51,52]},{gate:91,sub:30,n:[55,26,22,18,58,69,37]},{gate:92,sub:30,n:[94,7,70,42,69,92,7]},{gate:93,sub:31,n:[48,17,24,86,79,21,64]},{gate:94,sub:31,n:[13,89,93,36,32,74,1]},{gate:95,sub:31,n:[33,76,35,45,1,10,51]},{gate:96,sub:32,n:[45,67,12,9,9,78,77]},{gate:97,sub:32,n:[99,27,21,3,39,76,25]},{gate:98,sub:32,n:[58,8,86,43,16,94,32]},{gate:99,sub:33,n:[37,62,85,64,23,63,86]},{gate:100,sub:33,n:[8,18,43,92,63,85,73]}];
+  const LV=[{gate:6,sub:2,n:[1,4,2,1,1,4,1,1,2,1,4,4]},{gate:7,sub:2,n:[8,1,1,1,5,1,5,2,2,2,1,1]},{gate:8,sub:2,n:[5,1,5,2,3,1,3,1,3,1,3,3]},{gate:9,sub:3,n:[4,2,3,4,1,1,3,6,7,2,1,1]},{gate:10,sub:3,n:[6,5,3,1,6,1,2,1,1,12,1,2]},{gate:11,sub:3,n:[1,2,3,12,1,3,1,8,2,2,3,5]},{gate:12,sub:4,n:[1,5,4,4,15,2,3,3,1,2,6,2]},{gate:13,sub:4,n:[3,1,1,7,3,2,7,1,2,10,2,8]},{gate:14,sub:4,n:[7,1,5,3,3,6,1,1,3,3,10,6]},{gate:15,sub:5,n:[6,1,14,4,5,2,1,1,1,4,2,10]},{gate:15,sub:5,n:[3,3,3,4,2,3,1,9,4,5,3]},{gate:16,sub:5,n:[3,3,3,2,4,5,2,8,8,2,1]},{gate:17,sub:5,n:[2,2,7,5,2,10,3,1,7,2,2]},{gate:18,sub:6,n:[9,2,1,13,3,2,1,3,2,10,1]},{gate:19,sub:6,n:[2,8,2,1,4,2,2,1,12,2,6]},{gate:20,sub:6,n:[11,11,5,1,4,3,1,3,2,2,3]},{gate:21,sub:7,n:[1,1,1,4,4,14,2,10,1,2,5]},{gate:22,sub:7,n:[7,1,7,4,3,8,4,10,4,8,3]},{gate:23,sub:7,n:[2,2,2,3,2,9,10,6,5,8,5]},{gate:24,sub:8,n:[2,8,14,2,1,3,5,3,2,1,3]}];
   let ftimer=null,qtimer=null,qOpen=false,okN=0,queue=[];
   const pkey='wh_lv_'+(sname||'guest');
   app.innerHTML=topbar("📦 倉庫方塊")+`<div class="wh" id="wh_main"><div id="wh_info"></div><div id="wh_msg"></div>
@@ -3567,7 +3567,7 @@ function warehouse(){
   }
   let G;
 function load(i){const L=LV[i];G={lv:i,cur:0,S:0,hist:[],won:false,fail:false,cards:L.n.map((n,k)=>({t:TY[k],n,sp:0,used:false})).concat([{t:'R',n:L.sub,sp:'R',used:false},{t:'G',n:0,sp:'G',used:false}])};
- E('wh_next').style.display='none';hand();say(`目標：把小倉庫湊到 ${L.gate} 格`)}
+ E('wh_next').style.display='none';E('wh_next').textContent='下一關 ▶';hand();say(`目標：把小倉庫湊到 ${L.gate} 格`)}
 const av=()=>G.cards.map((c,i)=>c.used?-1:i).filter(i=>i>=0);
 function face(c){if(c.sp=='G')return'<div class="whbig">↩</div><b style="font-size:30px">取回</b><small>上一張卡牌</small>';
  const n=c.n,sz=n<=20?26:n<=50?13:8,per=n<=20?5:10,cs=Array.from({length:n},(_,i)=>`<i style="width:${sz}px;height:${sz}px;background:${c.sp=='R'?'#d9534f':['#27b4e8','#ffc21a','#a66bf0','#4cc24f'][Math.floor(i/per)%4]}"></i>`).join('');
@@ -3585,7 +3585,7 @@ function play(i){if(G.won||G.fail)return;const c=G.cards[i],g=LV[G.lv].gate;if(!
  else if(c.sp=='R'){const d=Math.min(c.n,G.S);G.S-=d;G.hist.push({c,d:-d})}
  else{G.S+=c.n;G.hist.push({c,d:c.n})}
  c.used=true;const S=G.S;hand();
- if(S==g){G.won=true;if(G.lv+1>(+ls(pkey)||0))ls(pkey,String(G.lv+1));if(G.lv==9)awardBadge('warehouse10','📦','倉庫方塊・通過第 10 關');if(G.lv==LV.length-1)awardBadge('warehouse100','📦','倉庫方塊・100 關全部通關');say(G.lv==LV.length-1?`🏆 剛好 ${g}！全部通關！`:`🎉 剛好 ${g}！過關！`,1);if(G.lv<LV.length-1)E('wh_next').style.display='inline-block';return}
+ if(S==g){G.won=true;if(G.lv+1>(+ls(pkey)||0))ls(pkey,String(G.lv+1));if(G.lv==9)awardBadge('warehouse10','📦','倉庫方塊・通過第 10 關');if(G.lv==LV.length-1){allClear();E('wh_next').textContent='從第 1 關再玩 ▶'}say(G.lv==LV.length-1?`🏆 剛好 ${g}！全部通關！`:`🎉 剛好 ${g}！過關！`,1);E('wh_next').style.display='inline-block';return}
  if(S>g){const has=t=>G.cards.some(x=>x.sp==t&&!x.used);
   if(has('R')||(has('G')&&G.hist.length))return say('⚠ 太多了！可以用紅色卡扣掉，或用綠色卡取回');
   G.fail=true;say('💥 太多了，沒辦法補救，再試一次！');ftimer=setTimeout(()=>load(G.lv),1800);return}
@@ -3602,14 +3602,16 @@ function draw(){if(!G)return;const L=LV[G.lv],cv=E('wh_tc'),c=cv.getContext('2d'
  c.font='bold 3.4px sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineWidth=.25;c.strokeStyle='rgba(20,60,30,.7)';c.strokeText(S,TW/2,TH/2);c.fillStyle='#fff';c.fillText(S,TW/2,TH/2);
  E('wh_gn').textContent=L.gate;E('wh_info').innerHTML=`<span>關卡<b>${G.lv+1} / ${LV.length}</b></span><span>總和<b>${S}</b></span><span>答對<b>${okN}</b></span>`}
 
-E('wh_re').onclick=()=>{if(!qOpen)load(G.lv)};E('wh_next').onclick=()=>{if(!qOpen)load(G.lv+1)};
+E('wh_re').onclick=()=>{if(!qOpen)load(G.lv)};E('wh_next').onclick=()=>{if(!qOpen)load((G.lv+1)%LV.length)};
 function kd(e){if(qOpen||!G)return;var tg=e.target&&e.target.tagName;
  if(e.key=='r'||e.key=='R')load(G.lv);else if(e.key=='ArrowLeft')nav(-1);else if(e.key=='ArrowRight')nav(1);
  else if((e.key=='Enter'||e.key==' ')&&tg!='BUTTON'&&tg!='SELECT'&&tg!='INPUT'){e.preventDefault();request(G.cur)}}
 addEventListener('keydown',kd);addEventListener('resize',draw);
 for(let r=0;r<TH;r++){const s=document.createElement('span');s.className='whrl '+(r%2?'whr':'whl');s.textContent=r+1;s.style.top=`calc(4px + (100% - 8px) * ${(r+.5)/TH})`;E('wh_gw').appendChild(s)}
 
-  load(Math.min(LV.length-1,+ls(pkey)||0));
+  function allClear(){awardBadge('warehouse20','📦','倉庫方塊・20 關全部通關');ls(pkey,'0')} // 全部通關後，下次從第 1 關開始
+  if((+ls(pkey)||0)>=LV.length)allClear(); // 以前 100 關時就玩超過 20 關的學生
+  load(+ls(pkey)||0);
 }
 
 /* ===== 魯濱遜漂流記（單人卡牌生存，匯入自獨立作品）===== */
