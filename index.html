@@ -1280,11 +1280,12 @@ function px(c,x,y,w,h,col){c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y
 function spr(c,a,x,y,p,pal,flip){a.forEach((r,j)=>{for(let i=0;i<r.length;i++){const q=r[i];if(q!=='.'&&pal[q])px(c,x+(flip?r.length-1-i:i)*p,y+j*p,p+.5,p+.5,pal[q])}})}
 function pline(c,x0,y0,x1,y1,p,col){const n=Math.max(1,Math.ceil(Math.hypot(x1-x0,y1-y0)/p));for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,y=y0+(y1-y0)*i/n;px(c,Math.round(x/p)*p-p/2,Math.round(y/p)*p-p/2,p,p,col)}}
 function buildBg(){bg=document.createElement('canvas');const d=devicePixelRatio||1;bg.width=W*d;bg.height=H*d;const c=bg.getContext('2d');c.setTransform(d,0,0,d,0,0);const P=Math.max(3,Math.round(4*u));
- px(c,0,0,W,waterY,'#1c1247');px(c,0,waterY*.55,W,waterY,'#261b5c');
- for(let i=0;i<46;i++){const x=(i*197+i*i*31)%W,y=(i*i*37+i*61)%Math.max(1,Math.round(waterY*.8));px(c,x,y,i%5?P*.7:P*1.2,i%5?P*.7:P*1.2,i%4?'#cfc6f2':'#ffd84a')}
- const mx0=W*.84,my0=waterY*.3,mr=Math.max(5,Math.round(7*u));for(let j=-mr;j<=mr;j++)for(let i=-mr;i<=mr;i++){if(i*i+j*j<=mr*mr&&!((i+3)*(i+3)+(j-1)*(j-1)<=mr*mr*.55))px(c,mx0+i*P*.7,my0+j*P*.7,P*.7+.5,P*.7+.5,'#ffe98f')}
- for(let k=0;k<3;k++){const hh=waterY*(.12+k*.06),x0=W*[.05,.55,.3][k];for(let s=0;s<6;s++)px(c,x0+s*W*.03,waterY-hh*(s+1)/6,W*.36-s*W*.06,hh/6+1,'#3f2d91')}
- const B=[['#38bdf2',.04],['#2196cf',.18],['#1a6fb0',.42],['#164f8f',.7],['#12346b',1]];let y=waterY;B.forEach(([col,k])=>{const y2=waterY+(H-waterY)*k;px(c,0,y,W,y2-y+1,col);y=y2});
+ // 白天：天空、太陽、雲、遠方的小島
+ px(c,0,0,W,waterY,'#8fdcff');px(c,0,waterY*.5,W,waterY*.5,'#b5e9ff');px(c,0,waterY*.8,W,waterY*.2,'#dcf6ff');
+ const mx0=W*.84,my0=waterY*.42,mr=Math.max(5,Math.round(7*u));for(let j=-mr;j<=mr;j++)for(let i=-mr;i<=mr;i++){const q=i*i+j*j;if(q<=mr*mr)px(c,mx0+i*P*.7,my0+j*P*.7,P*.7+.5,P*.7+.5,q<=mr*mr*.55?'#ffe98f':'#ffd84a')}
+ [[.08,.3,1],[.3,.62,.7],[.62,.3,1.1],[.95,.72,.8]].forEach(([x,y,k])=>{const q=P*k,X=W*x,Y=waterY*y;px(c,X-q*8,Y,q*16,q*3,'#fff');px(c,X-q*5,Y-q*2,q*9,q*2,'#fff');px(c,X-q*2,Y-q*4,q*4,q*2,'#fff');px(c,X-q*8,Y+q*2,q*16,q,'#d3efff')});
+ for(let k=0;k<3;k++){const hh=waterY*(.12+k*.06),x0=W*[.05,.55,.3][k];for(let s=0;s<6;s++)px(c,x0+s*W*.03,waterY-hh*(s+1)/6,W*.36-s*W*.06,hh/6+1,['#7cc98f','#69bd80','#8fd49e'][k])}
+ const B=[['#6fd6f7',.04],['#4cc3ee',.18],['#38acdf',.42],['#2b93cc',.7],['#237db8',1]];let y=waterY;B.forEach(([col,k])=>{const y2=waterY+(H-waterY)*k;px(c,0,y,W,y2-y+1,col);y=y2});
  for(let r=0;r<4;r++){const yy=waterY+(H-waterY)*[.1,.3,.55,.8][r];for(let x=(r*53)%(P*24);x<W;x+=P*24)px(c,x,yy,P*6,P,'rgba(255,255,255,.12)')}
  const sb=H-26*u;px(c,0,sb,W,H-sb,'#ffd84a');px(c,0,sb,W,P,'#130c33');for(let x=0;x<W;x+=P*6)px(c,x+(x/P%3)*P,sb+P*3,P*2,P,'#ffa23f');
  for(let i=0;i<7;i++){const x=(i+.5)*W/7+(i%2?14:-14)*u,h=P*(3+i%3);px(c,x-P*3,sb-h,P*6,h+P,'#130c33');px(c,x-P*2,sb-h+P,P*4,h,['#ff9fc4','#9aa3c7','#ff4f70'][i%3])}
@@ -1315,7 +1316,7 @@ const cp=Math.max(3,Math.round(4.5*u)),bob=Math.sin(t*1.6)>0?0:cp*.5,hy0=dk-HERO
 const pawx=hl+cp*10,pawy=dk-cp*8+bob;
 // 釣竿、釣線、浮標、魚鉤
 pline(ctx,pawx,pawy,tip.x,tip.y,Math.max(3,cp*.8),'#130c33');pline(ctx,pawx,pawy,tip.x,tip.y,Math.max(2,cp*.45),'#8a4b22');
-ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(tip.x,tip.y);ctx.lineTo(hx,hy);ctx.stroke();
+ctx.strokeStyle='#130c33';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(tip.x,tip.y);ctx.lineTo(hx,hy);ctx.stroke();
 if(hy>waterY+10){const s=(waterY-tip.y)/(hy-tip.y),bx2=tip.x+(hx-tip.x)*s,by=waterY-P+(Math.sin(t*3)>0?0:P);px(ctx,bx2-P*2-2,by-P*2-2,P*4+4,P*4+4,'#130c33');px(ctx,bx2-P*2,by-P*2,P*4,P*2,'#ff4f70');px(ctx,bx2-P*2,by,P*4,P*2,'#fff')}
 px(ctx,hx-P*1.5,hy-P,P*3,P*3,'#130c33');px(ctx,hx-P,hy-P*.5,P*2,P*2,'#ffd84a');
 if(caught){drawFish(caught);for(let i=0;i<4;i++){const an=t*3+i*1.57;px(ctx,hx+Math.cos(an)*(caught.a+16)-P,hy+Math.sin(an)*(caught.a*.6+12)-P,P*2,P*2,'#ffd84a')}}
