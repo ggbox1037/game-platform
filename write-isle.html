@@ -55,7 +55,7 @@ button:focus-visible{outline:3px solid #ffd38a;outline-offset:2px}
 <div id="net" class="pill"><span id="nets"></span></div>
 <div id="card"><svg id="glyph" viewBox="0 0 1024 1024" role="img" aria-label="筆順提示"></svg><span id="cz" hidden></span></div>
 <div id="buff" role="status" aria-label="作用中的能力"></div>
-<div id="slots" aria-label="卷軸快捷列"></div>
+<div id="slots" aria-label="手上的卷軸"></div>
 <div id="btns"><button id="bagb" type="button" aria-label="打開卷軸背包"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" fill="#f3dfb4"/><rect x="2" y="2" width="20" height="5" rx="2.5" fill="#e0a45c"/><rect x="2" y="17" width="20" height="5" rx="2.5" fill="#e0a45c"/></svg>背包</button><button id="hint" type="button" aria-pressed="false">提示</button><button id="snd" type="button" aria-pressed="false">靜音</button></div>
 <div id="tip" class="pill" role="status">正在長出樹和山……</div>
 <svg id="dpad" viewBox="0 0 174 174" role="img" aria-label="方向鍵：上下前進後退，左右轉向">
@@ -246,7 +246,7 @@ function mind(m,l,t,d){
  if(m.push>.05){const v=m.push*d*4,x=m.x+Math.sin(away)*v,z=m.z+Math.cos(away)*v;if(roomy(m,x,z)){m.x=x;m.z=z}m.push-=v}
  else if(t>(m.stun||0)){
   const safe=Math.hypot(Q.x,Q.z)<24||t<rest;
-  if(!m.see&&!safe&&l<SEE){m.see=t;tone(520,.16,'square',820,.05);tip(`${m.boss?'魔王來了！':''}${who(m)}發現你了！寫${nameOf(m.ch)}`);label(m)}
+  if(!m.see&&!safe&&l<SEE){m.see=t;tone(520,.16,'square',820,.05);if(!armed||m.boss)tip(`${m.boss?'魔王來了！':''}${who(m)}發現你了！${armed?'':'寫'+nameOf(m.ch)}`);label(m)}
   else if(m.see&&(safe||l>LOSE||!m.boss&&Math.hypot(m.x-m.hx,m.z-m.hz)>70)){m.see=0;m.cold=0;m.hp=m.max;label(m)}
   if(m.see&&t-m.see>600){if(l>near)m.go=step(m,away+Math.PI,(m.boss?BOSSRULE.speed:HUNT*(m.big?.8:1))*slow*d)}
   else if(!m.see&&Math.hypot(m.hx-m.x,m.hz-m.z)>.6)m.go=step(m,Math.atan2(m.hx-m.x,m.hz-m.z),2.4*d);
@@ -283,9 +283,10 @@ const WORD=['','有點潦草','寫得不錯','寫得真漂亮'];
 let pops=[];
 // 卷軸：先點選，再把字寫出來才發動。威力＝三顆星滿分的 1.5 倍
 const power=ch=>Math.round(46*1.5*(.8+DATA[ch].n*.06));let usedAt=-9999;
-let armed=null;function arm(ch){armed=armed===ch||!Q.s[ch]?null:ch;clear();slotKey='';slots();tip(armed?`寫「${ch}」再送出：${POWER[abil(ch)][0]}`:'卷軸收起來了',6000)}
+let armed=null;function arm(ch){armed=armed===ch||!Q.s[ch]?null:ch;clear();slotKey='';slots();tip(armed?`寫「${ch}」再送出：${POWER[abil(ch)][0]}`:'卷軸收回背包了',6000)}
 function useScroll(ch,q){const m=target(),K=abil(ch);if(!m){clear();if(!POWER[K][3])return tip('附近沒有怪物，卷軸先留著');Q.s[ch]--;armed=null;slotKey='';flash(ch);wave(spellOf(ch).hue);invoke(K,[]);tip(`${POWER[K][0]}！${POWER[K][1]}`);slots();card();return save()}Q.s[ch]--;armed=null;slotKey='';cast(ch,m,q,true);slots();save()}
-let slotKey='';function slots(){const a=Object.keys(Q.s).filter(c=>Q.s[c]>0&&DATA[c]).sort((x,y)=>(y===armed)-(x===armed)||DATA[y].n-DATA[x].n).slice(0,3),k=a.map(c=>c+Q.s[c]).join();if(k===slotKey)return;slotKey=k;$('slots').innerHTML=a.map(c=>`<button type="button" class="sc${armed===c?' arm':''}" data-c="${c}" aria-label="拿出卷軸${c}，剩 ${Q.s[c]} 張，能力${POWER[abil(c)][0]}">${c}<small>${POWER[abil(c)][0]}</small><sup>${Q.s[c]}</sup></button>`).join('')}
+// 卷軸要打開背包才能選；畫面左邊只放手上正拿著的那一張，點一下就收回背包
+let slotKey='';function slots(){const a=armed?[armed]:[],k=a.map(c=>c+Q.s[c]).join()||'-';if(k===slotKey)return;slotKey=k;$('slots').innerHTML=a.map(c=>`<button type="button" class="sc${armed===c?' arm':''}" data-c="${c}" aria-label="收起卷軸${c}，剩 ${Q.s[c]} 張，能力${POWER[abil(c)][0]}">${c}<small>${POWER[abil(c)][0]}</small><sup>${Q.s[c]}</sup></button>`).join('')}
 $('slots').onclick=e=>{const c=e.target.closest('[data-c]')?.dataset.c;if(c)arm(c)};
 function cast(ch,m,q,sc){
  const S0=Math.min(V.clientWidth*.7,300),k=spellOf(ch),g=sc?{p:power(ch),order:true,stars:3}:grade(ch,q),src=sc&&!mine.length?DATA[ch].med.flatMap(p=>even(p,14)).map(([x,y])=>[(x/1024-.5)*S0+V.clientWidth/2,(y/1024-.5)*S0+V.clientHeight*.5]):mine.flatMap(p=>even(p,16));mine=[];paint();if(sc)flash(ch);if(g.stars>1)Q.n[ch]=(Q.n[ch]||0)+1;
@@ -296,8 +297,8 @@ function cast(ch,m,q,sc){
   if(inView(m)){const b=at(m);pops.push({x:b.x,y:b.y-30,t:dmg,s:g.stars,l:1.3});if(main&&sc)pops.at(-1).big=1}
   if(NET)NET.send('h',{i:m.id,d:dmg,k:m.hp<=0?1:0});if(m.hp<=0){Q.win++;if(NET)NET.add(m.boss?5:1);Q.lives=Math.min(3,Q.lives+1);fall(m);rest=performance.now()+3000;[523,659,784].forEach((q,i)=>setTimeout(()=>tone(q,.3,'triangle'),i*130));if(!sc)tip(`${WORD[g.stars]}！打倒${who(m)}了`,2200);setTimeout(()=>{if(m.boss){const w=[...new Set(m.got||[])].filter(c=>c!==m.ch);w.forEach(c=>Q.s[c]=(Q.s[c]||0)+1);m.got=null;Q.boss[m.scene]=(Q.boss[m.scene]||0)+1;if(w.length)setTimeout(()=>tip(`魔王還掉了 ${w.length} 張卷軸：${w.join('、')}`,5000),2300)}gain(m.ch);hud();save()},750);hud();save()}
   else if(!sc)tip(`${k.spell}！${WORD[g.stars]}`+(g.order?'，筆順也對':g.stars>1?'，筆順對會更強':'，但還是打中了'),2200)};
- setTimeout(()=>{if(!sc)return strike(m,true);wave(k.hue);const all=[...new Set([m,...around()])].filter(x=>!x.pal).sort((a,b)=>Math.hypot(a.x-Q.x,a.z-Q.z)-Math.hypot(b.x-Q.x,b.z-Q.z));
-  all.forEach(x=>setTimeout(()=>strike(x,x===m),Math.hypot(x.x-Q.x,x.z-Q.z)*16));const K=abil(ch);setTimeout(()=>{const n=all.filter(x=>x.pal).length;invoke(K,all);tip(`${POWER[K][0]}！打中 ${all.length} 隻`+(n?`、倒 ${n} 隻`:''),3500);if(K==='twice')setTimeout(()=>{g.p=Math.round(g.p*.5);wave(k.hue);all.forEach(x=>strike(x,x===m))},900)},AREA*16+80)},calm?120:600);card()}
+ setTimeout(()=>{strike(m,true);if(!sc)return; // 卷軸只打瞄準的那一隻，能力也只對牠有效
+  const K=abil(ch);setTimeout(()=>{invoke(K,[m]);tip(`${POWER[K][0]}！${m.pal?'打倒'+who(m)+'了':POWER[K][1]}`,3500);if(K==='twice'&&!m.pal)setTimeout(()=>{g.p=Math.round(g.p*.5);strike(m,true)},900)},300)},calm?120:600);card()}
 // 往外擴散的光圈
 const AREA=34,inView=m=>{const v=new T.Vector3(m.x,m.g.position.y+2,m.z).project(cam);return v.z<1&&Math.abs(v.x)<1.25};let ring3=null;
 function wave(h){if(ring3){scene.remove(ring3);ring3.children.forEach(o=>o.material.dispose())}ring3=new T.Group();const col=new T.Color().setHSL(((h[0]+h[1]*.6)%360)/360,1,.62);for(const[ht,op]of[[7,.35],[3,.6],[1,.95]]){const o=new T.Mesh(wave.g??=new T.CylinderGeometry(1,1,1,56,1,true),new T.MeshBasicMaterial({color:col,transparent:true,opacity:op,side:T.DoubleSide,depthWrite:false,fog:false}));o.userData={ht,op};ring3.add(o)}ring3.position.set(Q.x,H(Q.x,Q.z),Q.z);ring3.t=0;scene.add(ring3);tone(90,.9,'sawtooth',340,.09)}
@@ -356,7 +357,7 @@ function nextGot(){const x=gotQ.shift();gotOn=!!x;const g=$('got');g.classList.r
 const demo=(svg,ch,k)=>{const w=DATA[ch];if(svg.dataset.c!==ch){svg.dataset.c=ch;svg.innerHTML=w.strokes.map(d=>`<path d="${d}"/>`).join('')+'<path class="d" fill="none" stroke="#e2461a" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>'}
  const i=Math.floor(k),p=[...svg.children];p.slice(0,-1).forEach((e,j)=>e.style.fill=j<i?'#3a2013':'#d9bf90');p.at(-1).setAttribute('d',i<w.n?line(even(w.med[i]).slice(0,1+Math.round(Math.min(1,(k-i)*1.35)*19))):'')};
 let bigC='';
-function showBag(){const all=Object.keys(DATA).filter(c=>DATA[c].l),have=all.filter(c=>c in Q.s).length;$('bagn').textContent=`收集了 ${have}／${all.length} 種生字卷軸，點卷軸可以看筆順，也能拿出來寫：打到周圍所有怪物，再發動那個字的能力。用完的字再打倒帶那個字的怪物就能補。${NET?'這一場':''}魔王打倒了 ${Object.values(Q.boss).reduce((a,b)=>a+b,0)} 次。`;
+function showBag(){const all=Object.keys(DATA).filter(c=>DATA[c].l),have=all.filter(c=>c in Q.s).length;$('bagn').textContent=`收集了 ${have}／${all.length} 種生字卷軸，點卷軸可以看筆順，也能拿出來寫：打中眼前的怪物，再發動那個字的能力。用完的字再打倒帶那個字的怪物就能補。${NET?'這一場':''}魔王打倒了 ${Object.values(Q.boss).reduce((a,b)=>a+b,0)} 次。`;
  $('les').innerHTML=LESSONS.map(l=>`<button type="button" data-l="${l}" aria-pressed="${Q.les.includes(l)}">第 ${l} 課</button>`).join('');
  $('mode').innerHTML=[['auto','寫熟後只給注音'],['c','國字＋注音'],['z','只有注音']].map(([k,t])=>`<button type="button" data-m="${k}" aria-pressed="${Q.mode===k}">${t}</button>`).join('');
  $('tiles').innerHTML=LESSONS.map(l=>{const w=all.filter(c=>DATA[c].l===l);return`<h3>第 ${l} 課　${w.filter(c=>c in Q.s).length}／${w.length}</h3><div class="g">${w.map(c=>c in Q.s?`<button type="button" class="sc${Q.s[c]?'':' out'}" data-c="${c}">${c}${zy(DATA[c].z)}<small>${POWER[abil(c)][0]}</small><sup>${Q.s[c]||'用完'}</sup></button>`:`<button type="button" class="sc no2" disabled aria-label="還沒收集：${DATA[c].z}">${zy(DATA[c].z)}</button>`).join('')}</div>`}).join('')}
