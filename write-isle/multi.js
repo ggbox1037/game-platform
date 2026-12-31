@@ -7,16 +7,23 @@ var WI = { size: 4, mins: [5, 10, 15], col: ["#ff4f70", "#38bdf2", "#ffd84a", "#
   st.textContent = "#wi{--k:#130c33;--bx:0 -5px 0 var(--k),0 5px 0 var(--k),-5px 0 0 var(--k),5px 0 0 var(--k);margin:0 6px;color:#1c1247}" +
     "#wi .pan{background:#efeaff;padding:14px;margin:0 0 20px;box-shadow:var(--bx)}#wi .pan h3{margin:0 0 12px;color:#1c1247}#wi .ch{display:flex;flex-wrap:wrap;gap:14px}#wi .ch button{background:#fff;min-width:84px;padding:10px 14px 14px}#wi .ch button.on{background:#ffd84a}" +
     "#wi .pan .msg{color:#1c1247;margin:6px 0 0}#wi .tm{font-size:44px;font-weight:900;text-align:center;font-variant-numeric:tabular-nums}#wi .t{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 14px;margin:0 0 16px;background:#fff;box-shadow:var(--bx);font-size:20px;font-weight:900}" +
-    "#wi .t.me{background:#fff3c4}#wi .t>b{font-size:30px}#wi .t>small{grid-column:1/-1;font-size:17px;font-weight:700}#wi .t>i{grid-column:1/-1;height:14px;background:#d9d0f5}#wi .t>i u{display:block;height:100%;transition:width .4s}" +
+    "#wi .t .p{display:inline-flex;align-items:center;gap:6px;margin:4px 16px 0 0}#wi .t.me{background:#fff3c4}#wi .t>b{font-size:30px}#wi .t>small{grid-column:1/-1;font-size:17px;font-weight:700}#wi .t>i{grid-column:1/-1;height:14px;background:#d9d0f5}#wi .t>i u{display:block;height:100%;transition:width .4s}" +
     "#wif{position:fixed;left:0;right:0;bottom:0;width:100%;border:0;background:#152a4a;z-index:5}";
   document.head.appendChild(st);
 })();
+// 學生在平台選的角色；沒選過的人，依代號固定給一個
+function wiFace(v) {
+  if (PXAV.indexOf(v) < 0) v = PXAV[0];
+  var n = {}, m = "", s = PXA.spr[v]; for (var i = 0; i < s.length; i++) if (!/[.|kw]/.test(s[i])) { n[s[i]] = (n[s[i]] || 0) + 1; if (!m || n[s[i]] > n[m]) m = s[i]; }
+  return { url: pxURL(v), col: PXA.pal[/^(rabbit|panda|penguin)$/.test(v) || !m ? "w" : m] || "#ffd9b5" };
+}
+function wiMyFace() { var v = zx_avatarGet(), h = 0; if (v) return v; for (var i = 0; i < myId.length; i++) h = (h * 31 + myId.charCodeAt(i)) % 9973; return PXAV[h % PXAV.length]; }
 function wiClock(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2); }
 // 各隊比分；me＝我是第幾隊（老師是 -1）
 function wiBoard(T, sc, me) {
   var mx = Math.max.apply(null, sc.concat(1));
   return T.map(function (t, i) { return i; }).sort(function (a, b) { return sc[b] - sc[a] || a - b; }).map(function (i) {
-    return '<div class="t' + (i === me ? " me" : "") + '"><span>第 ' + (i + 1) + ' 隊' + (i === me ? "（你的隊）" : "") + '</span><b class="nz">' + sc[i] + '</b><i><u style="width:' + sc[i] / mx * 100 + "%;background:" + WI.col[i % 8] + '"></u></i><small>' + T[i].map(function (p) { return nz(p[1]); }).join("、") + "</small></div>";
+    return '<div class="t' + (i === me ? " me" : "") + '"><span>第 ' + (i + 1) + ' 隊' + (i === me ? "（你的隊）" : "") + '</span><b class="nz">' + sc[i] + '</b><i><u style="width:' + sc[i] / mx * 100 + "%;background:" + WI.col[i % 8] + '"></u></i><small>' + T[i].map(function (p) { return '<span class="p">' + (PXAV.indexOf(p[2]) >= 0 ? pxI(p[2], 34) : "") + nz(p[1]) + "</span>"; }).join("") + "</small></div>";
   }).join("");
 }
 function wiWin(sc) { var m = Math.max.apply(null, sc.concat(0)); return m > 0 ? sc.map(function (s, i) { return s === m ? i : -1; }).filter(function (i) { return i >= 0; }) : []; }
@@ -58,18 +65,19 @@ function wiHost(X) {
       }).catch(function () { if (!gone) setTimeout(function () { open(i); }, 4000); });
     });
     function got(m) {
+      var f = m.data && m.data.v; if (PXAV.indexOf(f) >= 0) T[i].forEach(function (p) { if (p[0] === m.peer && p[2] !== f) { p[2] = f; draw(); } });
       var s = m.data && +m.data.c; if (ph !== "play" && ph !== "last") return;
-      if (s >= 0 && s < 1e4 && T[i].some(function (p) { return p[0] === m.peer || p[2] && p[2].indexOf(m.peer) >= 0; }) && s > (pts[i][m.peer] || 0)) { pts[i][m.peer] = Math.floor(s); draw(); }
+      if (s >= 0 && s < 1e4 && T[i].some(function (p) { return p[0] === m.peer || p.old && p.old.indexOf(m.peer) >= 0; }) && s > (pts[i][m.peer] || 0)) { pts[i][m.peer] = Math.floor(s); draw(); }
     }
   }
   function score() { return T.map(function (t, i) { var s = 0; for (var k in pts[i]) s += pts[i][k]; return s; }); }
-  function sync() { beat = 0; X.rm.emit("wist", { g: gid, ph: ph === "end" ? "end" : "play", t: Math.max(0, Math.round((dl - Date.now()) / 1000)), T: T.map(function (t) { return t.map(function (p) { return [p[0], p[1]]; }); }), S: score(), l: WI.les, m: WI.mode }).catch(function () {}); }
+  function sync() { beat = 0; X.rm.emit("wist", { g: gid, ph: ph === "end" ? "end" : "play", t: Math.max(0, Math.round((dl - Date.now()) / 1000)), T: T.map(function (t) { return t.map(function (p) { return [p[0], p[1], p[2] || ""]; }); }), S: score(), l: WI.les, m: WI.mode }).catch(function () {}); }
   function seat() { // 重新整理的人用同樣名字回到原隊；晚到的人補進人最少的隊
     var P = X.getP(), L = X.getLive(), ch2 = false, has = {}; T.forEach(function (t) { t.forEach(function (p) { has[p[0]] = 1; }); });
     Object.keys(P).forEach(function (k) {
       if (!L[k] || has[k]) return; ch2 = true; var o = null;
       T.forEach(function (t) { t.forEach(function (p) { if (!o && p[1] === P[k] && !L[p[0]]) o = p; }); });
-      if (o) { o[2] = (o[2] || []).concat(o[0]); o[0] = k; return; }
+      if (o) { o.old = (o.old || []).concat(o[0]); o[0] = k; return; }
       var i = 0; T.forEach(function (t, j) { if (t.length < T[i].length) i = j; });
       if (T[i].length >= WI.size) { i = T.length; T.push([]); open(i); } T[i].push([k, P[k]]);
     });
@@ -114,8 +122,8 @@ function wiStudent(X) {
   function open() {
     var seat = 0; st.T[team].forEach(function (p, i) { if (p[0] === myId) seat = i; });
     window.wiNet = {
-      me: myId, seat: seat, les: st.l, mode: st.m, on: function (f) { fn = f; }, add: function (n) { if (st && st.ph === "play") mine += n; },
-      send: function (k, d) { if (!room) return; d.n = X.name; d.s = seat; if (k === "h") setTimeout(go1, 0); else go1(); function go1() { d.c = mine; if (room) room.emit(k, d).catch(function () {}); } }, // h 等加分後再送
+      me: myId, seat: seat, face0: wiMyFace(), face: wiFace, les: st.l, mode: st.m, on: function (f) { fn = f; }, add: function (n) { if (st && st.ph === "play") mine += n; },
+      send: function (k, d) { if (!room) return; d.n = X.name; d.s = seat; d.v = window.wiNet.face0; if (k === "h") setTimeout(go1, 0); else go1(); function go1() { d.c = mine; if (room) room.emit(k, d).catch(function () {}); } }, // h 等加分後再送
       info: function () { return st ? "第 " + (team + 1) + " 隊 " + Math.max(st.S[team] || 0, mine) + " 分・" + wiClock((dl - Date.now()) / 1000) : ""; }
     };
     app.innerHTML = topbar("✍️ 寫字小島"); bindBack(); scrollTo(0, 0);

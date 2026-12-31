@@ -30,7 +30,7 @@ button:focus-visible{outline:3px solid #ffd38a;outline-offset:2px}
 .no #air{animation:sh .35s}@keyframes sh{20%{transform:translate(-12px,0)}45%{transform:translate(10px,0)}70%{transform:translate(-6px,0)}}
 </style>
 <style>
-#net{position:absolute;left:16px;top:62px;z-index:2;font-weight:700;display:none;padding:4px 12px}.net #net{display:block}.net #card{top:108px}.net #slots{top:228px}.net .solo{display:none!important}
+#net{position:absolute;left:16px;top:62px;z-index:2;font-weight:700;display:none;padding:4px 12px}.net #net{display:flex;align-items:center;gap:8px}.net #card{top:116px}.net #slots{top:236px}.net .solo{display:none!important}
 #btns{top:126px;flex-direction:column;align-items:flex-end}#btns button{min-width:64px}#bagb{display:flex;align-items:center;gap:6px;background:#8a4b2a!important;font-size:16px!important}
 #stat{pointer-events:auto}
 #card{width:auto;height:auto;padding:2px;align-items:center;gap:4px;color:#3a2013}#card svg{width:96px;height:96px;display:block}
@@ -52,7 +52,7 @@ button:focus-visible{outline:3px solid #ffd38a;outline-offset:2px}
 </style>
 <main id="world" aria-label="立體世界：方向鍵走動，在畫面上寫字施法"><canvas id="view"></canvas>
 <div id="hud"><div class="pill" id="stat"><span class="lan"></span><span>卷軸 <b id="fr">0</b></span></div><canvas id="mini" width="208" height="208" role="img" aria-label="羅盤，紅點是附近的怪物，橘點是營火"></canvas>
-<div id="net" class="pill" role="status"></div>
+<div id="net" class="pill"><span id="nets"></span></div>
 <div id="card"><svg id="glyph" viewBox="0 0 1024 1024" role="img" aria-label="筆順提示"></svg><span id="cz" hidden></span></div>
 <div id="buff" role="status" aria-label="作用中的能力"></div>
 <div id="slots" aria-label="卷軸快捷列"></div>
@@ -75,7 +75,7 @@ button:focus-visible{outline:3px solid #ffd38a;outline-offset:2px}
 <script src="write-isle/words.js"></script>
 <script>
 {
-// 多人：由平台的「多人連線」打開時才有 NET（{me 我的代號, seat 第幾個位子, les 課次, mode 顯示方式, send(訊息), info() 比分}）；直接打開這一頁就是單人版
+// 多人：由平台的「多人連線」打開時才有 NET（{me 我的代號, face0 我的角色, face(角色) 角色的圖和顏色, seat 第幾個位子, les 課次, mode 顯示方式, send(訊息), info() 比分}）；直接打開這一頁就是單人版
 let NET=null;try{NET=window.parent!==window&&window.parent.wiNet||null}catch{}
 if(NET)document.documentElement.classList.add('net');
 // 每種怪一列：名字、體力、身高、離地高度。要加新怪，加一列，再把圖加進 art.js。
@@ -383,17 +383,19 @@ const SHIRT=['#ff5a4a','#38a0f2','#ffc93a','#9b6bff'],SEND=1500;let pals=new Map
 const held=(m,t)=>{if(!m.hold)return false;if(t-m.hold.t<(m.boss?7000:4500))return true;m.hold=null;if(!m.see&&!m.pal){m.hp=m.max;label(m)}return false};
 function follow(m,d){m.go=false;if(m.pal)return;const x=m.hold.x-m.x,z=m.hold.z-m.z,l=Math.hypot(x,z);if(l>.3){const v=Math.min(l,Math.max(3,l/1.5)*d);m.x+=x/l*v;m.z+=z/l*v;m.dir=Math.atan2(x,z);m.go=true}m.cold=0;m.see=0;
  m.g.position.set(m.x,mix(m.g.position.y,Math.max(H(m.x,m.z),LV-.6)-.05,Math.min(1,d*10)),m.z)}
-// 隊友是一個小紙人，頭上有名字
-function kid(o){const c=document.createElement('canvas');c.width=256;c.height=320;const x=c.getContext('2d'),R=(f,...a)=>{x.fillStyle=f;x.fillRect(...a)},E=(f,a,b,w,h)=>{x.fillStyle=f;x.beginPath();x.ellipse(a,b,w,h,0,0,7);x.fill()};
- x.strokeStyle='#fff6e6';x.lineWidth=16;x.lineJoin='round';const body=()=>{x.beginPath();x.moveTo(98,186);x.lineTo(158,186);x.lineTo(182,272);x.lineTo(74,272);x.closePath()};body();x.stroke();E('#fff6e6',128,142,56,54);R('#fff6e6',88,266,80,54);
- R('#3a2013',98,268,22,44);R('#3a2013',136,268,22,44);body();x.fillStyle=SHIRT[o.s%4];x.fill();E('#2b1a12',128,136,48,46);E('#ffd9b5',128,150,38,34);R('#2b1a12',92,112,72,20);E('#2b1a12',113,152,5,7);E('#2b1a12',143,152,5,7);x.strokeStyle='#a8321a';x.lineWidth=4;x.beginPath();x.arc(128,160,10,.4,2.7);x.stroke();
- x.save();x.translate(176,214);x.rotate(.5);R('#8a4b2a',-5,-60,10,70);x.fillStyle='#2b1a12';x.beginPath();x.moveTo(-10,-60);x.lineTo(0,-92);x.lineTo(10,-60);x.fill();x.restore();
- x.font='700 34px "LXGW WenKai TC","Kaiti TC",sans-serif';x.textAlign='center';x.textBaseline='middle';const w=Math.min(250,x.measureText(o.n).width+28);x.fillStyle='#0b1830e6';x.fillRect(128-w/2,14,w,50);x.fillStyle='#fff6e6';x.fillText(o.n,128,40,230);
- const s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c)}));s.scale.set(3.4,4.25,1);s.center.set(.5,.02);scene.add(s);return s}
+// 隊友是學生在平台選的角色，剪成紙板的樣子，頭上有名字
+function kid(o){const c=document.createElement('canvas');c.width=256;c.height=320;const x=c.getContext('2d'),tx=new T.CanvasTexture(c);o.im=new Image();
+ const draw=()=>{x.clearRect(0,0,256,320);x.imageSmoothingEnabled=false;const w=204,X=26,Y=100,q=document.createElement('canvas');q.width=q.height=w;const y=q.getContext('2d');y.imageSmoothingEnabled=false;if(o.im.naturalWidth)y.drawImage(o.im,0,0,w,w);
+  const s=document.createElement('canvas');s.width=s.height=w;const z=s.getContext('2d');z.drawImage(q,0,0);z.globalCompositeOperation='source-in';z.fillStyle='#fff6e6';z.fillRect(0,0,w,w);for(let i=0;i<16;i++)x.drawImage(s,X+Math.cos(i*.3927)*11,Y+Math.sin(i*.3927)*11);x.drawImage(q,X,Y);
+  x.font='700 34px "LXGW WenKai TC","Kaiti TC",sans-serif';x.textAlign='center';x.textBaseline='middle';const W=Math.min(250,x.measureText(o.n).width+34);x.fillStyle='#fff6e6';x.fillRect(128-W/2,12,W,54);x.fillStyle=SHIRT[o.s%4];x.fillRect(128-W/2+4,16,W-8,46);x.fillStyle='#1c1247';x.fillText(o.n,128,40,230);tx.needsUpdate=true};
+ o.im.onload=draw;o.im.src=NET.face(o.a).url;draw();
+ const s=new T.Sprite(new T.SpriteMaterial({map:tx}));s.scale.set(3.4,4.25,1);s.center.set(.5,.01);scene.add(s);return s}
+// 自己：隊伍名稱旁邊放自己的角色，拿筆的手換成角色的顏色
+function myself(){const f=NET.face(NET.face0),i=new Image();i.src=f.url;i.alt='你的角色';i.style.cssText='width:36px;height:36px;image-rendering:pixelated';$('net').prepend(i);document.querySelectorAll('#hand path').forEach(p=>{if(p.getAttribute('fill')==='#ffd9b5')p.setAttribute('fill',f.col);if(p.getAttribute('stroke')==='#d99b72')p.setAttribute('stroke','#1c1247')})}
 const num=v=>Number.isFinite(+v)?Math.max(-1e6,Math.min(1e6,+v)):0,gone=o=>{scene.remove(o.g);o.g.material.map.dispose();o.g.material.dispose()};
 function hear(p,k,d){if(!d||p===NET.me)return;const t=performance.now();
  if(k==='h'){const m=foes.get(d.i);if(!m||m.pal)return;m.hp=Math.max(d.k?0:1,m.hp-Math.max(0,num(d.d)));m.hit=t;if(!m.hold)m.stun=t+1100;m.want=.78+.22*m.hp/m.max;if(m.boss&&!m.from&&!m.see)m.see=t;label(m);if(d.k){fall(m);if(m.boss)tip('隊友打倒魔王了！')}return}
- if(k!=='p')return;let o=pals.get(p);if(!o){o={n:String(d.n||'隊友').slice(0,12),s:num(d.s)|0,x:num(d.x),z:num(d.z)};o.g=kid(o);pals.set(p,o);tip(o.n+'來了！')}
+ if(k!=='p')return;let o=pals.get(p);if(!o){o={n:String(d.n||'隊友').slice(0,12),s:Math.abs(num(d.s)|0),a:String(d.v||''),x:num(d.x),z:num(d.z)};o.g=kid(o);pals.set(p,o);tip(o.n+'來了！')}
  o.tx=num(d.x);o.tz=num(d.z);o.t=t;o.v=Math.max(PACE,Math.hypot(o.tx-o.x,o.tz-o.z)/(SEND/1000));
  for(const e of Array.isArray(d.m)?d.m.slice(0,12):[]){const m=foes.get(e[0]);if(!m||m.boss)continue;if(m.see&&!m.hold&&NET.me<p)continue;
   if(m.pal){if(t-m.dead<5000)continue;revive(m);m.x=num(e[1]);m.z=num(e[2])}const h=Math.max(1,Math.min(m.max,num(e[3])));m.hold={p,x:num(e[1]),z:num(e[2]),t};if(h<m.hp){m.hp=h;label(m)}}
@@ -404,8 +406,8 @@ let sentK='',sentT=0;function tell(){const t=performance.now(),q=v=>Math.round(v
  const b=boss&&!boss.from&&!boss.pal?[q(boss.x),q(boss.z),boss.scene,boss.hp]:0,d={x:q(Q.x),z:q(Q.z),m:m.slice(0,12),b},k=JSON.stringify(d);if(k===sentK&&!m.length&&!b&&t-sentT<6000)return;sentK=k;sentT=t;NET.send('p',d)}
 function mates(t,d){for(const[p,o]of pals){if(t-o.t>20000){gone(o);pals.delete(p);continue}const x=o.tx-o.x,z=o.tz-o.z,l=Math.hypot(x,z);if(l>60){o.x=o.tx;o.z=o.tz}else if(l>.05){const v=Math.min(l,o.v*d);o.x+=x/l*v;o.z+=z/l*v}
   o.g.position.set(o.x,Math.max(H(o.x,o.z),LV-.7)+(l>.2&&!calm?Math.abs(Math.sin(t/110))*.3:0),o.z);const n=Math.hypot(o.x-Q.x,o.z-Q.z);o.g.visible=n>1.6&&n<110}
- const s=NET.info();if(s!==mates.s){mates.s=s;$('net').textContent=s}}
-function netStart(){NET.on(hear);tell();const i=setInterval(tell,SEND);addEventListener('pagehide',()=>clearInterval(i))}
+ const s=NET.info();if(s!==mates.s){mates.s=s;$('nets').textContent=s}}
+function netStart(){myself();NET.on(hear);tell();const i=setInterval(tell,SEND);addEventListener('pagehide',()=>clearInterval(i))}
 let saved=0,last=performance.now();
 function tick(t){requestAnimationFrame(tick);const d=Math.min(.05,(t-last)/1000);last=t;if(!gl)return;if(paused){if(bigC){const n=DATA[bigC].n;demo($('big').firstElementChild,bigC,Math.min(n,((t-bigT)/750)%(n+2)))}return}
  const on=k=>!$('wipe').classList.contains('on')&&(press.includes(k)||keys.has(k)),go=on('u')-on('d'),tr=on('l')-on('r');
@@ -443,7 +445,7 @@ const mc=$('mini').getContext('2d');
 function radar(){const c=mc;c.clearRect(0,0,208,208);c.fillStyle='#0b1830d9';c.beginPath();c.arc(104,104,100,0,7);c.fill();c.strokeStyle='#f6ead0';c.lineWidth=5;c.stroke();
  const at=(x,z,lim)=>{const dx=x-Q.x,dz=z-Q.z,l=Math.hypot(dx,dz)||1,k=Math.min(l*.8,lim)/l,C=Math.cos(Q.a),S1=Math.sin(Q.a);return[104+(dx*C-dz*S1)*k,104+(dx*S1+dz*C)*k]},dot=(p,r,f)=>{c.fillStyle=f;c.beginPath();c.arc(p[0],p[1],r,0,7);c.fill()};
  c.font='700 24px "LXGW WenKai TC",serif';c.textAlign='center';c.textBaseline='middle';for(const[t,x,z]of[['北',0,-1]]){const C=Math.cos(Q.a),S1=Math.sin(Q.a);c.fillStyle='#f6ead0';c.fillText(t,104+(x*C-z*S1)*80,104+(x*S1+z*C)*80)}
- dot(at(0,0,62),8,'#ff9a2b');const crown=()=>{if(!boss||boss.pal)return;const p=at(boss.x,boss.z,78);c.fillStyle='#ffc93a';c.strokeStyle='#5a2a10';c.lineWidth=3;c.beginPath();[[-15,11],[-15,-9],[-7,0],[0,-14],[7,0],[15,-9],[15,11]].forEach(([x,y],i)=>c[i?'lineTo':'moveTo'](p[0]+x,p[1]+y));c.closePath();c.fill();c.stroke()};for(const m of foes.values()){if(m.pal||m.boss)continue;const p=at(m.x,m.z,200);if(Math.hypot(p[0]-104,p[1]-104)<92)dot(p,m.pal?5:m.big?11:8,'#ff4a35')}crown();for(const o of pals.values()){const p=at(o.x,o.z,80);c.strokeStyle='#fff';c.lineWidth=3;dot(p,9,SHIRT[o.s%4]);c.stroke()}
+ dot(at(0,0,62),8,'#ff9a2b');const crown=()=>{if(!boss||boss.pal)return;const p=at(boss.x,boss.z,78);c.fillStyle='#ffc93a';c.strokeStyle='#5a2a10';c.lineWidth=3;c.beginPath();[[-15,11],[-15,-9],[-7,0],[0,-14],[7,0],[15,-9],[15,11]].forEach(([x,y],i)=>c[i?'lineTo':'moveTo'](p[0]+x,p[1]+y));c.closePath();c.fill();c.stroke()};for(const m of foes.values()){if(m.pal||m.boss)continue;const p=at(m.x,m.z,200);if(Math.hypot(p[0]-104,p[1]-104)<92)dot(p,m.pal?5:m.big?11:8,'#ff4a35')}crown();for(const o of pals.values()){const p=at(o.x,o.z,80);c.strokeStyle='#fff';c.lineWidth=3;dot(p,17,SHIRT[o.s%4]);c.stroke();if(o.im.naturalWidth){c.imageSmoothingEnabled=false;c.drawImage(o.im,p[0]-12,p[1]-12,24,24)}}
  c.fillStyle='#fff';c.beginPath();c.moveTo(104,90);c.lineTo(114,116);c.lineTo(104,110);c.lineTo(94,116);c.fill()}
 function fit(){const w=$('world').clientWidth,h=$('world').clientHeight;if(!w||!gl)return;gl.setPixelRatio(Math.min(2,devicePixelRatio||1));gl.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?70:58;cam.updateProjectionMatrix()}
 const wr=new ResizeObserver(fit);wr.observe($('world'));
