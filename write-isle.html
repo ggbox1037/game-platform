@@ -36,7 +36,7 @@ button:focus-visible{outline:3px solid #ffd38a;outline-offset:2px}
 #card{width:auto;height:auto;padding:2px;align-items:center;gap:4px;color:#3a2013}#card svg{width:96px;height:96px;display:block}
 .zy{display:inline-flex;align-items:center;font-size:var(--z,17px);line-height:1.02;gap:1px;vertical-align:middle}.zy span{display:flex;flex-direction:column;align-items:center}.zy i{font-style:normal;font-size:.85em;align-self:flex-end;margin-bottom:.5em}
 #pen{position:absolute;right:16px;bottom:36px;z-index:6;display:none;flex-direction:column;gap:10px;align-items:stretch;pointer-events:auto}#pen.on{display:flex}#send{width:112px;height:76px;border-radius:20px;background:var(--fire);color:#2b1206;font-size:27px;font-weight:700;border:4px solid #fff6e6;box-shadow:0 5px 0 #8f3a08}#send:active{transform:translateY(4px);box-shadow:0 1px 0 #8f3a08}#undo{background:#0b1830d9;font-size:17px}
-#buff{position:absolute;left:16px;bottom:6px;display:flex;gap:6px}#buff span{background:#ffc93a;color:#3a2013;font-weight:700;font-size:15px;line-height:1.3;border-radius:9px;padding:2px 9px}#bag .g small{position:absolute;left:0;right:0;bottom:2px;font-size:13px;line-height:1;color:#a8321a;text-align:center}#bag .g .sc:not(.no2){padding-bottom:14px}#bag .g sup{position:absolute;right:-6px;top:-13px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:#a8321a;color:#fff6e6;font-size:14px;line-height:22px}#bag .g sup{right:1px;top:-9px}#bag .out{opacity:.55}#use{margin-top:8px;font-size:17px;color:#fff6e6}
+#buff{position:absolute;left:16px;bottom:6px;display:flex;gap:6px}#buff>span{background:#ffc93a;color:#3a2013;font-weight:700;font-size:15px;line-height:1.3;border-radius:9px;padding:2px 9px}#bag .g small{position:absolute;left:0;right:0;bottom:2px;font-size:13px;line-height:1;color:#a8321a;text-align:center}#bag .g .sc:not(.no2){padding-bottom:14px}#bag .g sup{position:absolute;right:-6px;top:-13px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:#a8321a;color:#fff6e6;font-size:14px;line-height:22px}#bag .g sup{right:1px;top:-9px}#bag .out{opacity:.55}#use{margin-top:8px;font-size:17px;color:#fff6e6}
 #flash{position:absolute;left:50%;top:50%;z-index:5;transform:translate(-50%,-50%);font-size:min(70vw,300px);line-height:1;font-weight:700;color:#ffd873;text-shadow:0 0 24px #ff8a2b;pointer-events:none;opacity:0}#flash.on{animation:fl .6s ease-out}@keyframes fl{0%{opacity:0;scale:.6}35%{opacity:1;scale:1.05}100%{opacity:0;scale:1.25}}
 #got{position:absolute;left:50%;top:42%;z-index:7;display:none;pointer-events:none;color:#3a2013;text-align:center;transform:translate(-50%,-50%)}
 #got.on{display:block;animation:got 2.3s ease-in-out forwards}#got>b{display:inline-block;color:#ffeec2;background:#0b1830d9;border-radius:12px;padding:4px 14px;margin-bottom:8px;font-size:19px}
@@ -52,10 +52,14 @@ button:focus-visible{outline:3px solid #ffd38a;outline-offset:2px}
 #ready .fr{width:66px;height:66px;border:3px dashed #ffd873;border-radius:12px;background:#0b1830d9;color:#fff6e6;display:flex;align-items:center;justify-content:center;--z:19px;pointer-events:auto;padding:0;min-height:0}#ready .fr.hot{background:#8a4b2a;border-style:solid}#ready .fr.bad{animation:sh .35s;border-color:#ff5a4a}
 #ready .sc{width:62px;height:66px;padding:0;min-height:0;flex-direction:column;gap:1px;font-size:30px;line-height:1;pointer-events:auto;touch-action:none;cursor:grab}#ready .sc svg{width:15px;height:15px}#ready .sc span{display:flex}#ready .sc.pickd{outline:4px solid #ffd873}#ready .sc.drag{z-index:9;opacity:.92;scale:1.15;box-shadow:0 8px 18px #0008;cursor:grabbing}
 #big p{margin:0}
+.za{display:inline-flex;align-items:center;white-space:nowrap;margin-right:1px;vertical-align:middle;pointer-events:none}.za .zy{font-size:.5em;font-weight:700;margin-left:1px}.za .zy i{margin-left:-1px;font-size:1.15em}
+#tip{font-size:23px;line-height:1.5}#stat{font-size:20px}#net{font-size:19px}#btns button{font-size:19px;padding:4px 10px}#bagb{font-size:20px!important}#undo{font-size:20px!important}#buff{bottom:2px}#buff>span{font-size:19px;line-height:1;padding:1px 9px;min-height:30px;display:inline-flex;align-items:center;white-space:pre}#got>b{font-size:23px}
+#bag{font-size:20px;line-height:1.75}#bag h3{font-size:22px}#bag .row button,#bagx,#use{font-size:20px}#padb button{font-size:22px}#bag #padb .go{font-size:25px}#padr p{font-size:21px;line-height:1.7}
+@media (max-width:480px){#net{font-size:15px;padding:4px 8px}#stat{font-size:17px;gap:8px}#bag h2{font-size:23px}#bagx{font-size:17px;padding:4px 8px!important;flex:none}#big svg{width:104px;height:104px}#use{font-size:18px}#tip{font-size:20px}}
 #padw{display:none;text-align:center}#bag.wr #padw{display:block}#bag.wr>div>:not(#padw){display:none}#padw h2{display:inline-flex;align-items:center;gap:8px;--z:17px}
 #pad{display:block;margin:10px auto;width:min(100%,calc(100dvh - 190px),520px);min-width:220px;aspect-ratio:1;background:#f6ead0;border-block:12px solid #9a5630;border-radius:9px;touch-action:none;cursor:crosshair}
-#padb{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}#padb button{min-height:54px;font-size:19px;padding:4px 18px}#bag #padb .go{background:var(--fire);color:#2b1206;font-weight:700;font-size:22px}#padb button:disabled{opacity:.4}
-#padr{display:none}#padw.done #padr{display:block}#padw.done #pad{width:min(60%,calc(100dvh - 400px),300px);min-width:150px;pointer-events:none}#padr svg{width:64px;height:64px}#padr b{display:block;font-size:26px;color:#ffd873}#padr p{margin:4px 0 12px;font-size:19px}
+#padb{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}#padb button{min-height:54px;padding:4px 18px}#bag #padb .go{background:var(--fire);color:#2b1206;font-weight:700;font-size:22px}#padb button:disabled{opacity:.4}
+#padr{display:none}#padw.done #padr{display:block}#padw.done #pad{width:min(60%,calc(100dvh - 400px),300px);min-width:150px;pointer-events:none}#padr svg{width:64px;height:64px}#padr b{display:block;font-size:26px;color:#ffd873}#padr p{margin:4px 0 12px}
 </style>
 <main id="world" aria-label="立體世界：方向鍵走動，在畫面上寫字施法"><canvas id="view"></canvas>
 <div id="hud"><div class="pill" id="stat"><span class="lan"></span><span>卷軸 <b id="fr">0</b></span></div><canvas id="mini" width="208" height="208" role="img" aria-label="羅盤，紅點是附近的怪物，橘點是營火"></canvas>
@@ -63,7 +67,7 @@ button:focus-visible{outline:3px solid #ffd38a;outline-offset:2px}
 <div id="card"><svg id="glyph" viewBox="0 0 1024 1024" role="img" aria-label="筆順提示"></svg><span id="cz" hidden></span></div>
 <div id="buff" role="status" aria-label="作用中的能力"></div>
 <div id="ready" aria-label="寫好的卷軸：拖到注音框框裡"></div>
-<div id="btns"><button id="bagb" type="button" aria-label="打開卷軸背包"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" fill="#f3dfb4"/><rect x="2" y="2" width="20" height="5" rx="2.5" fill="#e0a45c"/><rect x="2" y="17" width="20" height="5" rx="2.5" fill="#e0a45c"/></svg>背包</button><button id="hint" type="button" aria-pressed="false">提示</button><button id="snd" type="button" aria-pressed="false">靜音</button></div>
+<div id="btns"><button id="bagb" type="button" aria-label="打開卷軸背包"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" fill="#f3dfb4"/><rect x="2" y="2" width="20" height="5" rx="2.5" fill="#e0a45c"/><rect x="2" y="17" width="20" height="5" rx="2.5" fill="#e0a45c"/></svg><span>背包</span></button><button id="hint" type="button" aria-pressed="false">提示</button><button id="snd" type="button" aria-pressed="false">靜音</button></div>
 <div id="tip" class="pill" role="status">正在長出樹和山……</div>
 <svg id="dpad" viewBox="0 0 174 174" role="img" aria-label="方向鍵：上下前進後退，左右轉向">
 <g data-k="u"><path d="M60 6H114V54L87 80 60 54Z"/><path class="a" d="M87 18L102 40H72Z"/></g><g data-k="d"><path d="M60 168H114V120L87 94 60 120Z"/><path class="a" d="M87 156L102 134H72Z"/></g><g data-k="l"><path d="M6 60V114H54L80 87 54 60Z"/><path class="a" d="M18 87L40 72V102Z"/></g><g data-k="r"><path d="M168 60V114H120L94 87 120 60Z"/><path class="a" d="M156 87L134 72V102Z"/></g></svg></div>
@@ -81,6 +85,7 @@ button:focus-visible{outline:3px solid #ffd38a;outline-offset:2px}
 <script src="write-isle/three.min.js"></script>
 <script src="write-isle/art.js"></script>
 <script src="write-isle/words.js"></script>
+<script src="write-isle/zhuyin.js"></script>
 <script>
 {
 // 多人：由平台的「多人連線」打開時才有 NET（{me 我的代號, face0 我的角色, face(角色) 角色的圖和顏色, seat 第幾個位子, les 課次, mode 顯示方式, send(訊息), info() 比分}）；直接打開這一頁就是單人版
@@ -90,7 +95,7 @@ if(NET)document.documentElement.classList.add('net');
 const KINDS={
  slime:{n:'史萊姆',hp:60,h:2.9,fly:0,act:'撲過來'},goblin:{n:'哥布林',hp:80,h:4.1,fly:0,act:'揮了木棒'},wolf:{n:'狼人',hp:80,h:4.2,fly:0,act:'大吼一聲'},bones:{n:'骷髏戰士',hp:90,h:4.4,fly:0,act:'揮了一劍'},bat:{n:'蝙蝠怪',hp:60,h:3.1,fly:1.7,act:'俯衝下來'},golem:{n:'石頭魔像',hp:120,h:5.2,fly:0,act:'用力捶地'},
  ink:{n:'墨汁怪',hp:100,h:4.6,fly:.3,act:'潑出墨汁'},shroom:{n:'毒菇怪',hp:70,h:3.7,fly:0,act:'噴出孢子'},cactus:{n:'仙人掌怪',hp:80,h:4.5,fly:0,act:'射出尖刺'},yeti:{n:'雪怪',hp:120,h:5.2,fly:0,act:'丟了大雪球'},flame:{n:'火焰精',hp:70,h:3.8,fly:.5,act:'噴出火花'},octo:{n:'章魚怪',hp:80,h:3.9,fly:0,act:'揮了觸手'},ghost:{n:'幽靈',hp:60,h:3.9,fly:.9,act:'嚇了你一跳'},pumpkin:{n:'南瓜怪',hp:90,h:4,fly:0,act:'滾過來撞'},
- eyeball:{n:'眼球怪',hp:80,h:4.3,fly:0,act:'瞪了一眼'},imp:{n:'小惡魔',hp:80,h:4,fly:.4,act:'甩了尾巴'},spider:{n:'蜘蛛怪',hp:70,h:3.6,fly:0,act:'吐出蜘蛛絲'},treant:{n:'樹妖',hp:120,h:5.8,fly:0,act:'揮了樹枝'},dragon:{n:'小飛龍',hp:110,h:4.6,fly:.8,act:'噴了一口火'},bee:{n:'蜜蜂怪',hp:60,h:3.4,fly:1.3,act:'螫了過來'}};
+ eyeball:{n:'眼球怪',hp:80,h:4.3,fly:0,act:'瞪了一眼'},imp:{n:'小惡魔',hp:80,h:4,fly:.4,act:'甩了尾巴'},spider:{n:'蜘蛛怪',hp:70,h:3.6,fly:0,act:'吐出蜘蛛絲'},treant:{n:'樹妖',hp:120,h:5.8,fly:0,act:'揮了樹枝'},dragon:{n:'小飛龍',hp:110,h:4.6,fly:.8,act:'噴了一口火'},bee:{n:'蜜蜂怪',hp:60,h:3.4,fly:1.3,act:'刺了過來'}};
 // 草原是起點，什麼怪都會遇到；其他風景有自己的常客
 // 魔王：每種風景一隻。speed 是走路速度（一般怪 2.7，玩家 9.5），bite 是一次吹熄幾盞燈籠
 const BOSS={grass:{k:'ink',n:'墨汁大王'},ice:{k:'yeti',n:'雪怪大王'},lava:{k:'dragon',n:'火山飛龍王'},rock:{k:'golem',n:'巨石魔像王'}},BOSSRULE={hp:320,size:1.9,speed:5.2,bite:2,charge:4.5,first:50,again:240};
@@ -362,7 +367,17 @@ V.addEventListener('pointermove',e=>{if(e.pointerId!==pid||!pts)return;const c=e
 for(const n of['pointerup','pointercancel'])V.addEventListener(n,e=>{if(e.pointerId!==pid)return;pid=null;const u=pts;pts=null;ink();if(n==='pointerup'&&u)judge(u)});
 $('hint').onclick=e=>{hint=!hint;e.currentTarget.setAttribute('aria-pressed',hint);if(hint&&!aimed)tip('走近怪物，就會出現筆順');card()};
 $('snd').onclick=e=>{mute=!mute;e.currentTarget.setAttribute('aria-pressed',mute)};
-const tip=(t,ms=4000)=>{$('tip').textContent=t;tipT=performance.now()+ms};
+// who：開頭的學生名字，名字不加注音
+const tip=(t,ms=4000,who='')=>{$('tip').textContent=t;if(who){const n=document.createElement('span');n.className='nz';n.textContent=who;$('tip').prepend(n)}tipT=performance.now()+ms};
+// ───── 畫面上的字都加注音（字庫在 write-isle/zhuyin.js）─────
+// 卷軸（.sc）和「」裡的單一個字不加：那是要學生自己認的字
+const HAN=/[\u4e00-\u9fff]/,zaOne=(c,z)=>`<span class="za">${c}${z?zy(z).replace('class="zy"','class="zy" aria-hidden="true"'):''}</span>`;
+function zaText(t){let o='';for(let i=0;i<t.length;){if(t[i]==='「'&&t[i+2]==='」'){o+=t.slice(i,i+3);i+=3;continue}
+  let n=0;for(let l=4;l>1&&!n;l--){const w=ZHU.w[t.substr(i,l)];if(w){w.split(' ').forEach((z,j)=>o+=zaOne(t[i+j],z));n=l}}if(n){i+=n;continue}
+  const c=t[i++];if(/[，。！？：；、）]/.test(c)&&o.endsWith('</span>')){o=o.slice(0,-7)+c+'</span>';continue} // 標點跟著前一個字，不會跑到行首
+  o+=HAN.test(c)?zaOne(c,ZHU.c[c]||DATA[c]&&DATA[c].z):c.replace(/[&<]/g,x=>x==='&'?'&amp;':'&lt;')}return o}
+function zaRun(R){const w=document.createTreeWalker(R,NodeFilter.SHOW_TEXT),a=[];let n;while(n=w.nextNode())if(HAN.test(n.nodeValue)&&!n.parentElement.closest('.za,.zy,.sc,.nz,svg'))a.push(n);for(const x of a){const f=document.createElement('template');f.innerHTML=zaText(x.nodeValue);x.replaceWith(f.content)}}
+{let on=true;try{on=localStorage.getItem('zy_v1')!=='0'}catch{}if(on)for(const e of['tip','btns','bag','pen','buff','stat','nets','got'].map($)){zaRun(e);new MutationObserver((_,o)=>{zaRun(e);o.takeRecords()}).observe(e,{childList:true,subtree:true})}}
 const hud=()=>{lamps();$('fr').textContent=Object.keys(Q.s).length+'／'+Object.values(DATA).filter(w=>w.l).length};
 const save=()=>{if(NET)return;try{localStorage.setItem('write-isle-2',JSON.stringify(Q))}catch{}};
 const turn=(a,b)=>{let d=(b-a)%6.28319;if(d>Math.PI)d-=6.28319;if(d<-Math.PI)d+=6.28319;return d};
@@ -390,7 +405,7 @@ let padC='',padS=[],padP=null,padId=null,padG=0,padT=0;
 const padEl=$('pad'),padXY=e=>{const b=padEl.getBoundingClientRect(),k=padEl.clientHeight||b.height;return[(e.clientX-b.x)/b.width*1024,(e.clientY-b.y-(b.height-k)/2)/k*1024]};
 function padDraw(){if(!padEl.firstChild||padEl.dataset.c!==padC){padEl.dataset.c=padC;padEl.innerHTML='<path d="M512 20V1004M20 512H1004" stroke="#d99b72" stroke-width="5" stroke-dasharray="26 22" fill="none"/><g fill="#e0cba0">'+DATA[padC].strokes.map(d=>`<path d="${d}"/>`).join('')+'</g><path class="d" fill="none" stroke="#e2461a" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/><g class="m" fill="none" stroke="#2b1a12" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"></g>'}
  padEl.querySelector('.m').innerHTML=[...padS,...(padP?[padP]:[])].map(s=>`<path d="${line(s)}"/>`).join('');padEl.querySelector('.d').setAttribute('d','')}
-function padOpen(c){padC=c;padS=[];padP=null;padG=0;padT=performance.now();bigC='';$('bag').classList.add('wr');$('padw').classList.remove('done');$('bag').scrollTop=0;$('padw').firstElementChild.innerHTML=`描著寫「${c}」${zy(DATA[c].z)}`;padDraw();padBtn()}
+function padOpen(c){padC=c;padS=[];padP=null;padG=0;padT=performance.now();bigC='';$('bag').classList.add('wr');$('padw').classList.remove('done');$('bag').scrollTop=0;$('padw').firstElementChild.innerHTML=`<span>描著寫「${c}」</span>${zy(DATA[c].z)}`;padDraw();padBtn()}
 function padShut(){padC='';padP=null;padId=null;$('bag').classList.remove('wr')}
 function padBtn(){const n=padS.length;$('padb').innerHTML=padG?'<button type="button" data-p="re">再寫一次</button><button type="button" class="go" data-p="use">放到旁邊</button>':padG===null?'<button type="button" data-p="back">回背包</button><button type="button" class="go" data-p="re">再寫一次</button>':`<button type="button" data-p="back">回背包</button><button type="button" data-p="un"${n?'':' disabled'}>退一筆</button><button type="button" class="go" data-p="ok"${n?'':' disabled'}>寫完了</button>`}
 // 評分：離字有多遠（1024 格的平均距離，筆畫大約 60 格寬）、筆畫數、筆順；並說出要注意哪一筆
@@ -413,7 +428,7 @@ const shut=()=>{paused=false;padShut();$('bag').classList.remove('on');save();hu
 $('les').onclick=e=>{const l=+e.target.dataset.l;if(!l)return;const s=new Set(Q.les);s.has(l)?s.size>1&&s.delete(l):s.add(l);Q.les=[...s].sort((a,b)=>a-b);for(const m of foes.values()){if(!Q.les.includes(DATA[m.ch].l)){pick(m);m.hp=m.max;label(m)}}save();showBag()};
 $('big').onclick=e=>{const c=e.target.dataset.u;if(!c)return;if(Q.r.length>=RMAX){e.target.textContent=`旁邊已經有 ${RMAX} 張，先用掉再寫`;return}padOpen(c)};
 $('mode').onclick=e=>{const k=e.target.dataset.m;if(!k)return;Q.mode=k;foes.forEach(label);save();showBag()};
-$('tiles').onclick=e=>{const c=e.target.closest('[data-c]')?.dataset.c;if(!c)return;bigC=c;bigT=performance.now();const b=$('big');b.hidden=false;b.querySelector('p').innerHTML=`<span style="font-size:58px;line-height:1.1">${c}</span> ${zy(DATA[c].z)}<br>第 ${DATA[c].l} 課，${DATA[c].n} 畫<br><b>${POWER[abil(c)][0]}</b>：${POWER[abil(c)][1]}<br>${Q.s[c]?`<button type="button" id="use" data-u="${c}">拿出來寫（剩 ${Q.s[c]} 張）</button>`:'已經用完了'}`;$('bag').scrollTo({top:0,behavior:calm?'auto':'smooth'})};
+$('tiles').onclick=e=>{const c=e.target.closest('[data-c]')?.dataset.c;if(!c)return;bigC=c;bigT=performance.now();const b=$('big');b.hidden=false;b.querySelector('p').innerHTML=`<span class="nz" style="font-size:58px;line-height:1.1">${c}</span> ${zy(DATA[c].z)}<br>第 ${DATA[c].l} 課，${DATA[c].n} 畫<br><b>${POWER[abil(c)][0]}</b>：${POWER[abil(c)][1]}<br>${Q.s[c]?`<button type="button" id="use" data-u="${c}">拿出來寫（剩 ${Q.s[c]} 張）</button>`:'已經用完了'}`;$('bag').scrollTo({top:0,behavior:calm?'auto':'smooth'})};
 let boss=null,bossWait=BOSSRULE.first,bossSeen='grass';
 function dropBoss(){scene.remove(boss.g);boss.g.traverse(o=>{o.geometry?.dispose();if(o.material&&!paperMat.includes(o.material)){o.material.map?.dispose();o.material.dispose()}});foes.delete(boss.id);boss=null}
 function bossTick(t,d,z){
@@ -443,7 +458,7 @@ function myself(){const f=NET.face(NET.face0),i=new Image();i.src=f.url;i.alt='�
 const num=v=>Number.isFinite(+v)?Math.max(-1e6,Math.min(1e6,+v)):0,gone=o=>{scene.remove(o.g);o.g.material.map.dispose();o.g.material.dispose()};
 function hear(p,k,d){if(!d||p===NET.me)return;const t=performance.now();
  if(k==='h'){const m=foes.get(d.i);if(!m||m.pal)return;m.hp=Math.max(d.k?0:1,m.hp-Math.max(0,num(d.d)));m.hit=t;if(!m.hold)m.stun=t+1100;m.want=.78+.22*m.hp/m.max;if(m.boss&&!m.from&&!m.see)m.see=t;label(m);if(d.k){fall(m);if(m.boss)tip('隊友打倒魔王了！')}return}
- if(k!=='p')return;let o=pals.get(p);if(!o){o={n:String(d.n||'隊友').slice(0,12),s:Math.abs(num(d.s)|0),a:String(d.v||''),x:num(d.x),z:num(d.z)};o.g=kid(o);pals.set(p,o);tip(o.n+'來了！')}
+ if(k!=='p')return;let o=pals.get(p);if(!o){o={n:String(d.n||'隊友').slice(0,12),s:Math.abs(num(d.s)|0),a:String(d.v||''),x:num(d.x),z:num(d.z)};o.g=kid(o);pals.set(p,o);tip('來了！',4000,o.n)}
  o.tx=num(d.x);o.tz=num(d.z);o.t=t;o.v=Math.max(PACE,Math.hypot(o.tx-o.x,o.tz-o.z)/(SEND/1000));
  for(const e of Array.isArray(d.m)?d.m.slice(0,12):[]){const m=foes.get(e[0]);if(!m||m.boss)continue;if(m.see&&!m.hold&&NET.me<p)continue;
   if(m.pal){if(t-m.dead<5000)continue;revive(m);m.x=num(e[1]);m.z=num(e[2])}const h=Math.max(1,Math.min(m.max,num(e[3])));m.hold={p,x:num(e[1]),z:num(e[2]),t};if(h<m.hp){m.hp=h;label(m)}}
