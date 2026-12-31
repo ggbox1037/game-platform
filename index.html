@@ -733,7 +733,7 @@ function loadBank(){
   bankAll=bankAll.map(normItem).filter(function(b){return b.q&&b.a});
   if(!bankAll.length)bankAll=seedBank();
   rebuildBank()}
-function saveBank(){try{localStorage.setItem("bank_v2",JSON.stringify(bankAll));localStorage.setItem("bank_edit",String(Date.now()))}catch(e){}rebuildBank()}
+function saveBank(){try{localStorage.setItem("bank_v2",JSON.stringify(bankAll));localStorage.setItem("bank_edit",String(Date.now()))}catch(e){}rebuildBank();if(window.CLOUD)CLOUD.soon()}
 loadBank();
 
 var $=function(s){return document.querySelector(s)};
@@ -1015,7 +1015,7 @@ function zx_fail(label,file,why){
   bindBack();
 }
 /* ===== 主畫面 ===== */
-function home(){rebuildBank();
+function home(){rebuildBank();if(role==="student"&&Date.now()-(home.t||0)>5000){home.t=Date.now();CLOUD.tick()}
   if(!role){roleSel();return}
   if(role==="teacher"){
     app.innerHTML='<div class="top"><h1 style="margin:0">👩‍🏫 老師</h1><div class="sp"></div>'+switchBtn()+'</div><p class="sub">題庫：使用中 '+bank.length+' 題／共 '+bankAll.length+' 題・所有遊戲共用'+(lesName()?'<br>今天只練：'+esc(lesName()):'')+'</p>'+
@@ -1027,7 +1027,7 @@ function home(){rebuildBank();
     '<button class="game" id="tf"><b>🎣 漁夫釣魚設定</b><span>加法範圍、是否加入乘法</span></button>'+
     '<button class="game" id="td0"><b>🏰 數字塔防設定</b><span>敵人速度、補牌快慢</span></button>'+
     '<button class="game" id="ts"><b>📊 分數統計</b><span>每位學生的成績紀錄</span></button></div>';
-    bindSwitch();$("#th").onclick=function(){go(host)};$("#tb").onclick=function(){go(bankEd)};$("#tsy").onclick=function(){go(sayEd)};$("#tls").onclick=function(){go(lessonEd)};$("#ts").onclick=function(){go(statsView)};$("#tr").onclick=function(){go(rpgSet)};$("#tf").onclick=function(){go(fishEd)};$("#td0").onclick=function(){go(tdSet)};pxIcons();
+    bindSwitch();$("#th").onclick=function(){go(host)};$("#tb").onclick=function(){CLOUD.pull().then(function(x){if(x&&$("#bsum"))go(bankEd)});go(bankEd)};$("#tsy").onclick=function(){go(sayEd)};$("#tls").onclick=function(){go(lessonEd)};$("#ts").onclick=function(){go(statsView)};$("#tr").onclick=function(){go(rpgSet)};$("#tf").onclick=function(){go(fishEd)};$("#td0").onclick=function(){go(tdSet)};pxIcons();
     return;
   }
   if(!zx_avatarGet()){zx_avatarPick();return}
@@ -1111,8 +1111,9 @@ function bankEd(){
     '<div class="card"><div class="row"><input id="nq" placeholder="題目（例：ㄇㄚ）"><input id="na" placeholder="答案（例：媽）"></div><p class="sub" style="font-size:15px;margin:4px 0">錯誤選項（可空白，空白會自動找像的字或像的音，補成 4 選 1）</p><div class="row"><input id="nw1" placeholder="錯誤選項 1"><input id="nw2" placeholder="錯誤選項 2"><input id="nw3" placeholder="錯誤選項 3"></div>'+
     '<div class="row"><input id="nc" list="cl" placeholder="分類（例：注音符號）" value="'+esc(F.nc||"")+'"><input id="nt" placeholder="標籤（用 、 分隔，例：一年級、常用字）" value="'+esc(F.nt||"")+'"></div><div class="row"><input id="np" placeholder="詞語（可空白，例：水果）"></div><p class="msg qze" id="nqm" role="status"></p><button id="add" style="width:100%">＋ 新增</button></div>'+
     '<div class="card" style="margin-top:12px"><b>🗂️ 分類（按一下可整個分類使用／不使用）</b>'+cs.map(function(c,i){return '<div class="item"><button class="ghost" data-ct="'+i+'">'+(c.on===c.all?'✅':c.on?'◐':'⛔')+'</button><span>'+esc(c.n)+'（使用 '+c.on+'／'+c.all+'）</span><button class="ghost" data-cr="'+i+'">改名</button></div>'}).join("")+'</div>'+
-    '<div class="card" style="margin-top:12px"><b>💾 儲存與備份</b><p class="sub" style="font-size:15px;margin:4px 0">題庫會自動存在這台裝置的瀏覽器裡。要備份，請匯出成檔案。</p>'+
-    '<p class="sub" style="font-size:15px;margin:4px 0"><b>全班用同一份：</b>學生加入你開的房間，就會自動換成你的題庫。或是下載 <span class="nz">bank.json</span>，和 <span class="nz">index.html</span> 放在一起上傳，每台平板打開網站就會更新。</p><div class="row"><button id="exb">⬇️ 下載全班用的題庫</button></div>'+
+    '<div class="card" style="margin-top:12px"><b>☁️ 全班一起更新</b><div id="cloud"></div></div>'+
+    '<div class="card" style="margin-top:12px"><b>💾 儲存與備份</b><p class="sub" style="font-size:15px;margin:4px 0">題庫會自動存在這台平板。要備份，請匯出成檔案。</p>'+
+    '<p class="sub" style="font-size:15px;margin:4px 0">沒有用雲端時：學生加入你開的房間，也會換成你的題庫。</p><div class="row"><button class="ghost" id="exb">⬇️ 下載全班用的題庫</button></div>'+
     '<div class="row"><button id="exp">💾 匯出題庫檔</button><button class="ghost" id="im1">📂 匯入（合併）</button><button class="ghost" id="im2">📂 匯入（取代）</button></div><input type="file" id="fi" accept=".json,application/json" style="display:none"></div>'+
     '<div class="card" style="margin-top:12px"><b>批次匯入</b><p class="sub" style="font-size:15px;margin:4px 0">每行一題：題目,答案,錯誤選項1,錯誤選項2,錯誤選項3,分類,標籤,詞語（題目和答案一定要寫，其他可空白；標籤用 | 或 、 分隔）。沒寫分類／標籤時，用上面「新增」欄位的分類與標籤。</p><textarea id="bulk" rows="3"></textarea><p class="msg qze" id="bkm" role="status"></p><div class="qze nz" id="bkw"></div><button id="imp" style="margin-top:8px">匯入</button> <button class="ghost" id="rst">還原預設題庫</button></div>'+
     '<div class="card" style="margin-top:12px"><b>目前題目</b> <span class="sub" id="bcnt" style="margin:0"></span>'+
@@ -1122,7 +1123,7 @@ function bankEd(){
     '<input id="fq" placeholder="搜尋題目、答案、分類、標籤" value="'+esc(F.q)+'">'+
     '<div class="row" style="flex-wrap:wrap"><button class="ghost" id="ba">✅ 全部使用</button><button class="ghost" id="bo">⛔ 全部不用</button><button class="ghost" id="bc">🗂️ 改分類</button><button class="ghost" id="bt">🏷️ 加標籤</button><button class="ghost" id="bd">🗑️ 刪除</button></div>'+
     '<p class="sub" style="font-size:14px;margin:0 0 4px">上面 5 個按鈕只對「符合條件」的題目有效。</p><div id="bl"></div></div>';
-    bindBack(); drawList();
+    bindBack(); drawList(); CLOUD.show();
     var cat=function(){F.nc=$("#nc").value;F.nt=$("#nt").value};
     $("#nc").oninput=cat;$("#nt").oninput=cat;
     $("#add").onclick=function(){var q=$("#nq").value.trim(),a=$("#na").value.trim();cat();
@@ -2916,6 +2917,48 @@ function bankTake(j,force){if(!j||!Array.isArray(j.items)||!j.ver||(!force&&!(j.
   bankAll=a;try{localStorage.setItem("bank_v2",JSON.stringify(a))}catch(e){}ls("bank_ver",String(j.ver));ls("bank_edit","0");if(j.form)QZ.setForms(j.form);rebuildBank();if($("#tb")&&$("#tsy"))go(home);return true}
 if(ls("bank_v2")&&!ls("bank_edit")&&!ls("bank_ver"))ls("bank_edit","1"); // 更新前就改過的題庫
 if(/^http/.test(location.protocol)&&window.fetch)fetch("bank.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(j){bankTake(j)}).catch(function(){});
+/* ===== 雲端題庫：老師改完自動上傳，學生打開網站、回首頁、每分鐘自動更新 =====
+   後台設定在 bank.sql。只放題目，不放學生資料。bank_cloud＝這台上次和雲端一致的版本；bank_edit>0＝這台有還沒上傳的修改 */
+var CLOUD=(function(){
+  var st="",note="",cv=null,t=null,busy=false,C=window.GAME_CONFIG||{},on=/^http/.test(location.protocol)&&window.fetch&&C.SUPABASE_URL&&C.SUPABASE_KEY;
+  function pw(){return ls("bank_pw")||""}
+  function base(){return +ls("bank_cloud")||0}
+  function dirty(){return +ls("bank_edit")>0}
+  function req(path,body){return fetch(C.SUPABASE_URL+"/rest/v1/"+path,{method:body?"POST":"GET",cache:"no-store",headers:{apikey:C.SUPABASE_KEY,"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined}).then(function(r){
+    if(r.ok)return r.json();var e=new Error("http");e.none=r.status===404;throw e})}
+  function set(s,n){st=s;note=n||"";show()}
+  function fail(e){if(e&&e.none)set("none");else if(pw())set("off");else set("ask")}
+  function take(j){if(dirty()&&bankAll.length)try{localStorage.setItem("bank_bak",JSON.stringify(bankAll))}catch(e){}
+    if(!bankTake({items:j.pack&&j.pack.items,form:j.pack&&j.pack.form,ver:+j.ver},true))return false;ls("bank_cloud",String(j.ver));return true}
+  function get(){return req("class_bank?id=eq.1&select=ver,pack").then(function(a){return a&&a[0]&&take(a[0])})}
+  // 看雲端有沒有新的；有就換。老師這台有還沒上傳的修改時，不會被蓋掉
+  function pull(){if(!on||busy)return Promise.resolve(false);busy=true;return req("class_bank?id=eq.1&select=ver").then(function(a){cv=a&&a[0]?+a[0].ver:0;
+      if(cv&&(dirty()?role==="student"&&!pw():cv!==base()))return get()}).then(function(x){busy=false;
+      if(pw()&&dirty())up();else set(pw()?"ok":"ask",st==="ask"?note:"");return !!x}).catch(function(e){busy=false;fail(e);return false})}
+  function soon(){if(!on||!pw())return;clearTimeout(t);if(st!=="newer")set("wait");t=setTimeout(function(){up()},1200)}
+  function up(force){if(!on||!pw())return;if(busy){soon();return}if(st==="newer"&&!force)return;busy=true;clearTimeout(t);set("wait");var e0=ls("bank_edit");
+    return req("rpc/bank_save",{pw:pw(),pack:{items:bankAll,form:QZ.forms()},base:force?cv:base()}).then(function(j){busy=false;
+      if(j.ok){cv=j.ver;ls("bank_cloud",String(j.ver));if(ls("bank_edit")===e0){ls("bank_ver",String(j.ver));ls("bank_edit","0");set("ok")}else soon()}else bad(j)}).catch(function(e){busy=false;fail(e)})}
+  function bad(j){if(j.err==="newer"){cv=+j.ver;set("newer");return}
+    if(j.err==="pw"||j.err==="wait"||j.err==="setup"){ls("bank_pw","");set(j.err==="setup"?"none":"ask",j.err==="pw"?"密碼不對，請再試一次。":"密碼錯太多次，請等 10 分鐘再試。");return}
+    set("bad",j.err==="big"?"題庫太大，傳不上去。請刪掉一些題目。":"題庫是空的，沒有上傳。")}
+  function login(v){v=v.trim();if(!v)return;set("wait");req("rpc/bank_save",{pw:v}).then(function(j){if(!j.ok){bad(j);return}ls("bank_pw",v);cv=+j.ver;
+      if(!cv){ls("bank_cloud","0");st="";up()}else if(cv===base()&&!dirty())set("ok");else if(!dirty())get().then(function(x){if(x&&$("#bsum"))go(bankEd);set("ok")}).catch(fail);else if(cv===base())up();else set("newer")}).catch(function(e){fail(e);if(!e.none)set("ask","連不到雲端，請看一下網路再試。")})}
+  function show(){var e=$("#cloud");if(!e)return;var q=function(t){return '<p class="msg" style="margin:4px 0" role="status">'+t+"</p>"},end='<div class="row"><button class="ghost" id="clx">這台不要記住密碼</button></div>';
+    e.innerHTML=st==="none"?q("雲端還沒設定好。請先到 Supabase 後台，貼上 bank.sql 執行一次。"):
+      st==="ask"?q((note?note+"<br>":"")+"輸入老師密碼後，你改題庫，學生的平板就會一起更新。")+'<div class="row"><input id="clp" type="password" autocomplete="off" placeholder="老師密碼"><button id="clg">開始同步</button></div><p class="sub" style="font-size:15px;margin:4px 0">密碼會記在這台，請只在老師的平板輸入。</p>':
+      st==="newer"?q("你在別台改過題庫，和這台不一樣。要用哪一份？")+'<div class="row"><button id="clc">用雲端的</button><button class="ghost" id="clm">用這台的（'+bankAll.length+" 題）</button></div>":
+      st==="ok"?q("✅ 已經同步。學生打開網站就會拿到這份題庫，正在玩的一分鐘內更新。")+end:
+      st==="off"?q("⚠️ 沒有網路，還沒同步。連上網路後會自動再試。")+end:
+      st==="bad"?q("⚠️ "+note)+end:q("同步中……");
+    if(localStorage.getItem("bank_bak")&&(st==="ok"||st==="ask")){e.insertAdjacentHTML("beforeend",'<div class="row"><button class="ghost" id="clb">找回被換掉的題庫</button></div>');$("#clb").onclick=function(){if(!confirm("要把這台換掉前的題庫拿回來嗎？現在的題庫會被取代。"))return;try{var a=JSON.parse(localStorage.getItem("bank_bak")).map(normItem),now=JSON.stringify(bankAll);if(a.length){bankAll=a;localStorage.setItem("bank_bak",now);saveBank();go(bankEd)}}catch(x){}}}
+    var b=$("#clg");if(b){b.onclick=function(){login($("#clp").value)};$("#clp").onkeydown=function(v){if(v.key==="Enter")login(this.value)}}
+    if($("#clx"))$("#clx").onclick=function(){ls("bank_pw","");set("ask")};
+    if($("#clc"))$("#clc").onclick=function(){set("wait");get().then(function(){st="ok";go(bankEd)}).catch(fail)};
+    if($("#clm"))$("#clm").onclick=function(){up(true)}}
+  function tick(){if(document.hidden||$("#bsum")&&!dirty())return;pull()} // 老師正在編輯時，不換掉畫面上的題目
+  if(on){setTimeout(pull,0);setInterval(tick,60000);document.addEventListener("visibilitychange",tick);window.addEventListener("online",tick)}
+  return{soon:soon,pull:pull,show:show,tick:tick}})();
 function bankHost(rm,unsub){var last=0,t=null;
   function send(full){var d={ver:bankVer(),les:lesGet(),form:QZ.forms()};if(full&&d.ver){var p=JSON.stringify(bankAll);if(new Blob([p]).size<180000)d.items=bankAll;else d.big=1}rm.emit("bank",d).catch(function(){})}
   unsub.push(rm.on("bankq",function(m){var full=!(m.data&&m.data.ver===bankVer());bankHost.f=bankHost.f||full;if(t)return;t=setTimeout(function(){t=null;last=Date.now();send(bankHost.f);bankHost.f=false},Math.max(300,1500-(Date.now()-last)))}));unsub.push(function(){clearTimeout(t)})}
@@ -2972,7 +3015,7 @@ function lessonEd(){var msg="";
     bindBack();function set(k){msg="";var n=bankAll.filter(function(b){return b.on&&lesHit(b,k)}).length;if(k.length&&n<4){msg="這樣只有 "+n+" 題，至少要 4 題。可以再多選一課。";draw();return}ls("lesson_v1",JSON.stringify({d:lesDay(),k:k}));rebuildBank();draw()}
     if($("#lsx"))$("#lsx").onclick=function(){set([])};
     app.querySelectorAll("[data-k]").forEach(function(b){b.onclick=function(){var k=b.dataset.k,i=K.indexOf(k),n=K.slice();i>=0?n.splice(i,1):n.push(k);set(n)}});
-    app.querySelectorAll("[data-f]").forEach(function(b){b.onclick=function(){var f=Object.assign({},F),k=b.dataset.f;f[k]=f[k]?0:1;msg="";if(!f.z&&!f.h&&!f.w)msg="至少要開一種考法。";else{QZ.setForms(f);ls("bank_edit",String(Date.now()))}draw()}})}
+    app.querySelectorAll("[data-f]").forEach(function(b){b.onclick=function(){var f=Object.assign({},F),k=b.dataset.f;f[k]=f[k]?0:1;msg="";if(!f.z&&!f.h&&!f.w)msg="至少要開一種考法。";else{QZ.setForms(f);ls("bank_edit",String(Date.now()));CLOUD.soon()}draw()}})}
   draw()}
 
 /* ===== 單人：白板 ===== */
@@ -4224,7 +4267,7 @@ function zyNode(tn){var t=tn.nodeValue;if(!/[\u4e00-\u9fff]/.test(t))return;var 
   flush();tn.parentNode.replaceChild(f,tn)}
 "勇:ㄩㄥ3;漁:ㄩ2;夫:ㄈㄨ;釣:ㄉㄧㄠ4;倉:ㄘㄤ;塊:ㄎㄨㄞ4;書:ㄕㄨ;積:ㄐㄧ;築:ㄓㄨ2;射:ㄕㄜ4;飛:ㄈㄟ;鏢:ㄅㄧㄠ;方:ㄈㄤ;工:ㄍㄨㄥ;星:ㄒㄧㄥ;角:ㄐㄧㄠ3;色:ㄙㄜ4;怪:ㄍㄨㄞ4;鬼:ㄍㄨㄟ3;龍:ㄌㄨㄥ2;殭:ㄐㄧㄤ;屍:ㄕ;幽:ㄧㄡ;靈:ㄌㄧㄥ2;蝙:ㄅㄧㄢ;蝠:ㄈㄨ2;紅:ㄏㄨㄥ2;綠:ㄌㄩ4;藍:ㄌㄢ2;紫:ㄗ3;黃:ㄏㄨㄤ2;範:ㄈㄢ4;圍:ㄨㄟ2;乘:ㄔㄥ2;籤:ㄑㄧㄢ;檔:ㄉㄤ4;寶:ㄅㄠ3;箱:ㄒㄧㄤ;隻:ㄓ;迷:ㄇㄧ2;宮:ㄍㄨㄥ;攻:ㄍㄨㄥ;通:ㄊㄨㄥ;向:ㄒㄧㄤ4;鍵:ㄐㄧㄢ4;夠:ㄍㄡ4;拿:ㄋㄚ2;碰:ㄆㄥ4;移:ㄧ2;足:ㄗㄨ2;顆:ㄎㄜ;愛:ㄞ4;心:ㄒㄧㄣ;落:ㄌㄨㄛ4;反:ㄈㄢ3;碎:ㄙㄨㄟ4".split(";").forEach(function(e){var i=e.indexOf(":"),k=e.slice(0,i);if(!ZC[k])ZC[k]=zyFix(e.slice(i+1))});
 /* 注音補充（2026-12）：補齊介面用字；破音字依詞義放在詞裡；並更正 擊、危、績、削、檔 的國音 */
-"病:ㄅㄧㄥ4;密:ㄇㄧ4;桶:ㄊㄨㄥ3;沉:ㄔㄣ2;盜:ㄉㄠ4;砲:ㄆㄠ4;階:ㄐㄧㄝ;飄:ㄆㄧㄠ;拉:ㄌㄚ;短:ㄉㄨㄢ3;縮:ㄙㄨㄛ;菇:ㄍㄨ;隙:ㄒㄧ4;占:ㄓㄢ4;嘆:ㄊㄢ4;災:ㄗㄞ;穴:ㄒㄩㄝ4;驚:ㄐㄧㄥ;園:ㄩㄢ2;拼:ㄆㄧㄣ;王:ㄨㄤ2;帳:ㄓㄤ4;廟:ㄇㄧㄠ4;篷:ㄆㄥ2;糟:ㄗㄠ;膽:ㄉㄢ3;蛛:ㄓㄨ;蜘:ㄓ;橘:ㄐㄩ2;光:ㄍㄨㄤ;莊:ㄓㄨㄤ;躲:ㄉㄨㄛ3;倍:ㄅㄟ4;卻:ㄑㄩㄝ4;城:ㄔㄥ2;堡:ㄅㄠ3;塔:ㄊㄚ3;守:ㄕㄡ3;拖:ㄊㄨㄛ;敵:ㄉㄧ2;波:ㄅㄛ;派:ㄆㄞ4;贏:ㄧㄥ2;送:ㄙㄨㄥ4;防:ㄈㄤ2;骨:ㄍㄨ3;獨:ㄉㄨ2;坐:ㄗㄨㄛ4;咪:ㄇㄧ;揚:ㄧㄤ2;帆:ㄈㄢ2;港:ㄍㄤ3;口:ㄎㄡ3;肚:ㄉㄨ4;貓:ㄇㄠ;兔:ㄊㄨ4;棕:ㄗㄨㄥ;熊:ㄒㄩㄥ2;灰:ㄏㄨㄟ;粉:ㄈㄣ3;徽:ㄏㄨㄟ;章:ㄓㄤ;我:ㄨㄛ3;普:ㄆㄨ3;困:ㄎㄨㄣ4;樣:ㄧㄤ4;支:ㄓ;湊:ㄘㄡ4;爆:ㄅㄠ4;掉:ㄉㄧㄠ4;靶:ㄅㄚ3;越:ㄩㄝ4;外:ㄨㄞ4;圈:ㄑㄩㄢ;鈕:ㄋㄧㄡ3;右:ㄧㄡ4;二:ㄦ4;左:ㄗㄨㄛ3;投:ㄊㄡ2;經:ㄐㄧㄥ;廢:ㄈㄟ4;程:ㄔㄥ2;式:ㄕ4;載:ㄗㄞ4;啟:ㄑㄧ3;因:ㄧㄣ;放:ㄈㄤ4;另:ㄌㄧㄥ4;覽:ㄌㄢ3;常:ㄔㄤ2;改:ㄍㄞ3;整:ㄓㄥ3;話:ㄏㄨㄚ4;段:ㄉㄨㄢ4;告:ㄍㄠ4;訴:ㄙㄨ4;鉤:ㄍㄡ;控:ㄎㄨㄥ4;筆:ㄅㄧ3;順:ㄕㄨㄣ4;構:ㄍㄡ4;寫:ㄒㄧㄝ3;十:ㄕ2;識:ㄕ4;五:ㄨ3;旗:ㄑㄧ2;兩:ㄌㄧㄤ3;鋪:ㄆㄨ;手:ㄕㄡ3;指:ㄓ3;鼠:ㄕㄨ3;戳:ㄔㄨㄛ;樂:ㄌㄜ4;隔:ㄍㄜ2;儲:ㄔㄨ2;顯:ㄒㄧㄢ3;示:ㄕ4;更:ㄍㄥ4;年:ㄋㄧㄢ2;份:ㄈㄣ4;瀏:ㄌㄧㄡ2;器:ㄑㄧ4;併:ㄅㄧㄥ4;搜:ㄙㄡ;複:ㄈㄨ4;哪:ㄋㄚ3;幫:ㄅㄤ;議:ㄧ4;什:ㄕ2;麼:0ㄇㄜ;船:ㄔㄨㄢ2;內:ㄋㄟ4;趣:ㄑㄩ4;像:ㄒㄧㄤ4;擺:ㄅㄞ3;錘:ㄔㄨㄟ2;餌:ㄦ3;繩:ㄕㄥ2;抽:ㄔㄡ;燈:ㄉㄥ;直:ㄓ2;道:ㄉㄠ4;彎:ㄨㄢ;死:ㄙ3;斷:ㄉㄨㄢ4;立:ㄌㄧ4;體:ㄊㄧ3;橋:ㄑㄧㄠ2;相:ㄒㄧㄤ;金:ㄐㄧㄣ;礦:ㄎㄨㄤ4;石:ㄕ2;洞:ㄉㄨㄥ4;必:ㄅㄧ4;須:ㄒㄩ;鄰:ㄌㄧㄣ2;吻:ㄨㄣ3;且:ㄑㄧㄝ3;接:ㄐㄧㄝ;延:ㄧㄢ2;伸:ㄕㄣ;以:ㄧ3;旋:ㄒㄩㄢ2;轉:ㄓㄨㄢ3;具:ㄐㄩ4;任:ㄖㄣ4;何:ㄏㄜ2;包:ㄅㄠ;含:ㄏㄢ2;己:ㄐㄧ3;偷:ㄊㄡ;拆:ㄔㄞ;坑:ㄎㄥ;混:ㄏㄨㄣ4;挖:ㄨㄚ;離:ㄌㄧ2;棄:ㄑㄧ4;那:ㄋㄚ4;弄:ㄋㄨㄥ4;隱:ㄧㄣ3;藏:ㄘㄤ2;待:ㄉㄞ4;框:ㄎㄨㄤ;說:ㄕㄨㄛ;明:ㄇㄧㄥ2;座:ㄗㄨㄛ4;誰:ㄕㄟ2;導:ㄉㄠ3;悄:ㄑㄧㄠ3;阻:ㄗㄨ3;止:ㄓ3;抓:ㄓㄨㄚ;旁:ㄆㄤ2;閉:ㄅㄧ4;橡:ㄒㄧㄤ4;皮:ㄆㄧ2;擦:ㄘㄚ;細:ㄒㄧ4;粗:ㄘㄨ;文:ㄨㄣ2;組:ㄗㄨ3;周:ㄓㄡ;九:ㄐㄧㄡ3;獎:ㄐㄧㄤ3;品:ㄆㄧㄣ3;亡:ㄨㄤ2;炸:ㄓㄚ4;彈:ㄉㄢ4;提:ㄊㄧ2;差:ㄔㄚ;轟:ㄏㄨㄥ;隆:ㄌㄨㄥ2;幾:ㄐㄧ3;期:ㄑㄧ2;腳:ㄐㄧㄠ3;血:ㄒㄧㄝ3;殺:ㄕㄚ;總:ㄗㄨㄥ3;力:ㄌㄧ4;北:ㄅㄟ3;它:ㄊㄚ;青:ㄑㄧㄥ;真:ㄓㄣ;電:ㄉㄧㄢ4;腦:ㄋㄠ3;思:ㄙ;考:ㄎㄠ3;亮:ㄌㄧㄤ4;滿:ㄇㄢ3;又:ㄧㄡ4;辦:ㄅㄢ4;吃:ㄔ;泡:ㄆㄠ4;診:ㄓㄣ3;址:ㄓ3;鑰:ㄧㄠ4;專:ㄓㄨㄢ;應:ㄧㄥ;論:ㄌㄨㄣ4;見:ㄐㄧㄢ4;免:ㄇㄧㄢ3;閒:ㄒㄧㄢ2;暫:ㄓㄢ4;鐘:ㄓㄨㄥ;校:ㄒㄧㄠ4;問:ㄨㄣ4;頻:ㄆㄧㄣ2;側:ㄘㄜ4;較:ㄐㄧㄠ4;熱:ㄖㄜ4;逾:ㄩ2;伺:ㄙ4;服:ㄈㄨ2;八:ㄅㄚ;觀:ㄍㄨㄢ;比:ㄅㄧ3;偵:ㄓㄣ;種:ㄓㄨㄥ3;蓋:ㄍㄞ4;讀:ㄉㄨ2;神:ㄕㄣ2;祕:ㄇㄧ4;秘:ㄇㄧ4;表:ㄅㄧㄠ3;想:ㄒㄧㄤ3;喔:ㄛ;恭:ㄍㄨㄥ;喜:ㄒㄧ3;姓:ㄒㄧㄥ4;障:ㄓㄤ4;礙:ㄞ4;漏:ㄌㄡ4;繞:ㄖㄠ4;撞:ㄓㄨㄤ4;執:ㄓ2;根:ㄍㄣ;六:ㄌㄧㄡ4;七:ㄑㄧ;百:ㄅㄞ3;千:ㄑㄧㄢ;們:0ㄇㄣ;吧:0ㄅㄚ;呢:0ㄋㄜ;啊:ㄚ;您:ㄋㄧㄣ2;她:ㄊㄚ;早:ㄗㄠ3;午:ㄨ3;慢:ㄇㄢ4;停:ㄊㄧㄥ2;聽:ㄊㄧㄥ;謝:ㄒㄧㄝ4;練:ㄌㄧㄢ4;聲:ㄕㄥ;紙:ㄓ3;描:ㄇㄧㄠ2;部:ㄅㄨ4;首:ㄕㄡ3;擊:ㄐㄧ2;危:ㄨㄟ2;績:ㄐㄧ;削:ㄒㄩㄝ4;檔:ㄉㄤ3;羊:ㄧㄤ2;歡:ㄏㄨㄢ;笑:ㄒㄧㄠ4;哭:ㄎㄨ;睛:ㄐㄧㄥ;眼:ㄧㄢ3;耳:ㄦ3;嘴:ㄗㄨㄟ3;虎:ㄏㄨ3;狗:ㄍㄡ3;馬:ㄇㄚ3;牛:ㄋㄧㄡ2;黑:ㄏㄟ;橙:ㄔㄥ2;頂:ㄉㄧㄥ3;掃:ㄙㄠ3;雪:ㄒㄩㄝ3;球:ㄑㄧㄡ2;樓:ㄌㄡ2;層:ㄘㄥ2;室:ㄕ4;門:ㄇㄣ2;班:ㄅㄢ;冊:ㄘㄜ4;課:ㄎㄜ4;句:ㄐㄩ4;詞:ㄘ2;意:ㄧ4;義:ㄧ4;確:ㄑㄩㄝ4;謎:ㄇㄧ2;語:ㄩ3;錢:ㄑㄧㄢ2;初:ㄔㄨ;曲:ㄑㄩ;當:ㄉㄤ;背:ㄅㄟ4;景:ㄐㄧㄥ3;質:ㄓ2;崩:ㄅㄥ;塌:ㄊㄚ;鏟:ㄔㄢ3;堵:ㄉㄨ3;忙:ㄇㄤ2;半:ㄅㄢ4;厲:ㄌㄧ4;久:ㄐㄧㄡ3;缺:ㄑㄩㄝ;葫:ㄏㄨ2;蘆:ㄌㄨ2;仙:ㄒㄧㄢ;翁:ㄨㄥ;南:ㄋㄢ2;極:ㄐㄧ2;擠:ㄐㄧ3;決:ㄐㄩㄝ2;買:ㄇㄞ3;賣:ㄇㄞ4;誌:ㄓ4;制:ㄓ4;互:ㄏㄨ4;陌:ㄇㄛ4;居:ㄐㄩ;民:ㄇㄧㄣ2;嶼:ㄩ3;研:ㄧㄢ2;究:ㄐㄧㄡ4;憶:ㄧ4;碑:ㄅㄟ;世:ㄕ4;聞:ㄨㄣ2;椰:ㄧㄝ2;乾:ㄍㄢ;溪:ㄒㄧ;竿:ㄍㄢ;跡:ㄐㄧ;印:ㄧㄣ4;恐:ㄎㄨㄥ3;趾:ㄓ3;刻:ㄎㄜ4;匙:ㄕ2;屬:ㄕㄨ3;舊:ㄐㄧㄡ4;齊:ㄑㄧ2;鏡:ㄐㄧㄥ4;楚:ㄔㄨ3;遺:ㄧ2;熄:ㄒㄧ2;滅:ㄇㄧㄝ4;燒:ㄕㄠ;暖:ㄋㄨㄢ3;袋:ㄉㄞ4;肯:ㄎㄣ3;牠:ㄊㄚ;痕:ㄏㄣ2;池:ㄔ2;游:ㄧㄡ2;鎖:ㄙㄨㄛ3;喀:ㄎㄚ;啦:ㄌㄚ;科:ㄎㄜ;技:ㄐㄧ4;朋:ㄆㄥ2;架:ㄐㄧㄚ4;照:ㄓㄠ4;熟:ㄕㄡ2;悉:ㄒㄧ;覺:ㄐㄩㄝ2;怕:ㄆㄚ4;螢:ㄧㄥ2;幕:ㄇㄨ4;保:ㄅㄠ3;罩:ㄓㄠ4;孩:ㄏㄞ2;願:ㄩㄢ4;奇:ㄑㄧ2;牆:ㄑㄧㄤ2;壁:ㄅㄧ4;跟:ㄍㄣ;哇:ㄨㄚ;央:ㄧㄤ;串:ㄔㄨㄢ4;基:ㄐㄧ;核:ㄏㄜ2;陽:ㄧㄤ2;柔:ㄖㄡ2;故:ㄍㄨ4;嘩:ㄏㄨㄚ;刺:ㄘ4;痛:ㄊㄨㄥ4;叫:ㄐㄧㄠ4;衣:ㄧ;縫:ㄈㄥ2;葉:ㄧㄝ4;椅:ㄧ3;咕:ㄍㄨ;嚕:ㄌㄨ;跑:ㄆㄠ3;床:ㄔㄨㄤ2;躺:ㄊㄤ3;舒:ㄕㄨ;該:ㄍㄞ;碟:ㄉㄧㄝ2;閃:ㄕㄢ3;嗯:0ㄣ;團:ㄊㄨㄢ2;抖:ㄉㄡ3;扇:ㄕㄢ4;拜:ㄅㄞ4;託:ㄊㄨㄛ;陪:ㄆㄟ2;咦:ㄧ2;牙:ㄧㄚ2;齒:ㄔ3;鞋:ㄒㄧㄝ2;模:ㄇㄛ2;飯:ㄈㄢ4;雙:ㄕㄨㄤ;嗚:ㄨ;蹭:ㄘㄥ4;豆:ㄉㄡ4;吼:ㄏㄡ3;阿:ㄚ;姨:ㄧ2;嗶:ㄅㄧ4;怎:ㄗㄣ3;做:ㄗㄨㄛ4;嗨:ㄏㄞ;借:ㄐㄧㄝ4;忘:ㄨㄤ4;丟:ㄉㄧㄡ;村:ㄘㄨㄣ;遠:ㄩㄢ3;迎:ㄧㄥ2;臉:ㄌㄧㄢ3;糕:ㄍㄠ;抱:ㄅㄠ4;圓:ㄩㄢ2;顧:ㄍㄨ4;交:ㄐㄧㄠ;係:ㄒㄧ4;浮:ㄈㄨ2;候:ㄏㄡ4;田:ㄊㄧㄢ2;土:ㄊㄨ3;米:ㄇㄧ3;禾:ㄏㄜ2;犬:ㄑㄩㄢ3;調:ㄉㄧㄠ4;鈴:ㄌㄧㄥ2;窩:ㄨㄛ;顏:ㄧㄢ2;罐:ㄍㄨㄢ4;閣:ㄍㄜ2;彩:ㄘㄞ3;底:ㄉㄧ3;沾:ㄓㄢ;榻:ㄊㄚ4;窗:ㄔㄨㄤ;鬧:ㄋㄠ4;街:ㄐㄧㄝ;麵:ㄇㄧㄢ4;推:ㄊㄨㄟ;闆:ㄅㄢ3;尾:ㄨㄟ3;巴:ㄅㄚ;晃:ㄏㄨㄤ4;報:ㄅㄠ4;傢:ㄐㄧㄚ;伙:ㄏㄨㄛ3;悠:ㄧㄡ;哉:ㄗㄞ;盆:ㄆㄣ2;栽:ㄗㄞ;鎮:ㄓㄣ4;瓣:ㄅㄢ4;毛:ㄇㄠ2;幹:ㄍㄢ4;爪:ㄓㄠ3;黏:ㄋㄧㄢ2;屑:ㄒㄧㄝ4;淡:ㄉㄢ4;濺:ㄐㄧㄢ4;透:ㄊㄡ4;壓:ㄧㄚ;扁:ㄅㄧㄢ3;爺:ㄧㄝ2;女:ㄋㄩ3;噴:ㄆㄣ;泥:ㄋㄧ2;郵:ㄧㄡ2;朝:ㄔㄠ2;碗:ㄨㄢ3;飽:ㄅㄠ3;桌:ㄓㄨㄛ;近:ㄐㄧㄣ4;鑽:ㄗㄨㄢ;闔:ㄏㄜ2;逛:ㄍㄨㄤ4;懂:ㄉㄨㄥ3;解:ㄐㄧㄝ3;簷:ㄧㄢ2;圃:ㄆㄨ3;巷:ㄒㄧㄤ4;矮:ㄞ3;戶:ㄏㄨ4;形:ㄒㄧㄥ2;鐺:ㄉㄤ;夕:ㄒㄧ4;散:ㄙㄢ4;附:ㄈㄨ4;空隙:ㄎㄨㄥ4 ㄒㄧ4;災難:ㄗㄞ ㄋㄢ4;蓋得:ㄍㄞ4 0ㄉㄜ;鏟子:ㄔㄢ3 0ㄗ;寶藏:ㄅㄠ3 ㄗㄤ4;背包:ㄅㄟ ㄅㄠ;間隔:ㄐㄧㄢ4 ㄍㄜ2;肚子:ㄉㄨ4 0ㄗ;射中:ㄕㄜ4 ㄓㄨㄥ4;沒中:ㄇㄟ2 ㄓㄨㄥ4;打中:ㄉㄚ3 ㄓㄨㄥ4;中獎:ㄓㄨㄥ4 ㄐㄧㄤ3;你中大獎:ㄋㄧ3 ㄓㄨㄥ4 ㄉㄚ4 ㄐㄧㄤ3;重複:ㄔㄨㄥ2 ㄈㄨ4;重來:ㄔㄨㄥ2 ㄌㄞ2;重玩:ㄔㄨㄥ2 ㄨㄢ2;重整:ㄔㄨㄥ2 ㄓㄥ3;還給:ㄏㄨㄢ2 ㄍㄟ3;還差:ㄏㄞ2 ㄔㄚ;因為:ㄧㄣ ㄨㄟ4;為了:ㄨㄟ4 0ㄌㄜ;為什麼:ㄨㄟ4 ㄕㄣ2 0ㄇㄜ;什麼:ㄕㄣ2 0ㄇㄜ;回應:ㄏㄨㄟ2 ㄧㄥ4;反應:ㄈㄢ3 ㄧㄥ4;對應:ㄉㄨㄟ4 ㄧㄥ4;空格:ㄎㄨㄥ4 ㄍㄜ2;空白:ㄎㄨㄥ4 ㄅㄞ2;格子:ㄍㄜ2 0ㄗ;繩子:ㄕㄥ2 0ㄗ;箱子:ㄒㄧㄤ 0ㄗ;房子:ㄈㄤ2 0ㄗ;位子:ㄨㄟ4 0ㄗ;寫得:ㄒㄧㄝ3 0ㄉㄜ;先數:ㄒㄧㄢ ㄕㄨ3;數一數:ㄕㄨ3 ㄧ ㄕㄨ3;數數:ㄕㄨ3 ㄕㄨ4;倒數:ㄉㄠ4 ㄕㄨ3;了解:ㄌㄧㄠ3 ㄐㄧㄝ3;挑選:ㄊㄧㄠ ㄒㄩㄢ3;更換:ㄍㄥ ㄏㄨㄢ4;更新:ㄍㄥ ㄒㄧㄣ;東西:ㄉㄨㄥ 0ㄒㄧ;頭像:ㄊㄡ2 ㄒㄧㄤ4;石頭:ㄕ2 0ㄊㄡ;目的地:ㄇㄨ4 ㄉㄧ4 ㄉㄧ4;校長:ㄒㄧㄠ4 ㄓㄤ3;銀行:ㄧㄣ2 ㄏㄤ2;睡覺:ㄕㄨㄟ4 ㄐㄧㄠ4;測量:ㄘㄜ4 ㄌㄧㄤ2;我們:ㄨㄛ3 0ㄇㄣ;你們:ㄋㄧ3 0ㄇㄣ;謝謝:ㄒㄧㄝ4 0ㄒㄧㄝ;出沒:ㄔㄨ ㄇㄛ4;轉圈:ㄓㄨㄢ4 ㄑㄩㄢ;鑰匙:ㄧㄠ4 0ㄕ;長得:ㄓㄤ3 0ㄉㄜ;吃得:ㄔ 0ㄉㄜ;走得:ㄗㄡ3 0ㄉㄜ;看得:ㄎㄢ4 0ㄉㄜ;用得:ㄩㄥ4 0ㄉㄜ;當能量:ㄉㄤ4 ㄋㄥ2 ㄌㄧㄤ4;主角:ㄓㄨ3 ㄐㄩㄝ2;孩子:ㄏㄞ2 0ㄗ;椰子:ㄧㄝ2 0ㄗ;鞋子:ㄒㄧㄝ2 0ㄗ;椅子:ㄧ3 0ㄗ;村子:ㄘㄨㄣ 0ㄗ;媽媽:ㄇㄚ 0ㄇㄚ;星星:ㄒㄧㄥ 0ㄒㄧㄥ;濺得:ㄐㄧㄢ4 0ㄉㄜ;曬得:ㄕㄞ4 0ㄉㄜ;記得:ㄐㄧ4 0ㄉㄜ;屋子:ㄨ 0ㄗ;盤子:ㄆㄢ2 0ㄗ;桌子:ㄓㄨㄛ 0ㄗ;影子:ㄧㄥ3 0ㄗ;尾巴:ㄨㄟ3 0ㄅㄚ;泥巴:ㄋㄧ2 0ㄅㄚ;傢伙:ㄐㄧㄚ 0ㄏㄨㄛ;爺爺:ㄧㄝ2 0ㄧㄝ;郵差:ㄧㄡ2 ㄔㄞ;角色:ㄐㄩㄝ2 ㄙㄜ4".split(";").forEach(function(e){var i=e.indexOf(":"),k=e.slice(0,i),v=e.slice(i+1).split(" ").map(zyFix);if(k.length>1){ZW[k]=v;ZMAX=Math.max(ZMAX,k.length)}else ZC[k]=v[0]});
+"雲:ㄩㄣ2;端:ㄉㄨㄢ;貼:ㄊㄧㄝ;執:ㄓ2;台:ㄊㄞ2;病:ㄅㄧㄥ4;密:ㄇㄧ4;桶:ㄊㄨㄥ3;沉:ㄔㄣ2;盜:ㄉㄠ4;砲:ㄆㄠ4;階:ㄐㄧㄝ;飄:ㄆㄧㄠ;拉:ㄌㄚ;短:ㄉㄨㄢ3;縮:ㄙㄨㄛ;菇:ㄍㄨ;隙:ㄒㄧ4;占:ㄓㄢ4;嘆:ㄊㄢ4;災:ㄗㄞ;穴:ㄒㄩㄝ4;驚:ㄐㄧㄥ;園:ㄩㄢ2;拼:ㄆㄧㄣ;王:ㄨㄤ2;帳:ㄓㄤ4;廟:ㄇㄧㄠ4;篷:ㄆㄥ2;糟:ㄗㄠ;膽:ㄉㄢ3;蛛:ㄓㄨ;蜘:ㄓ;橘:ㄐㄩ2;光:ㄍㄨㄤ;莊:ㄓㄨㄤ;躲:ㄉㄨㄛ3;倍:ㄅㄟ4;卻:ㄑㄩㄝ4;城:ㄔㄥ2;堡:ㄅㄠ3;塔:ㄊㄚ3;守:ㄕㄡ3;拖:ㄊㄨㄛ;敵:ㄉㄧ2;波:ㄅㄛ;派:ㄆㄞ4;贏:ㄧㄥ2;送:ㄙㄨㄥ4;防:ㄈㄤ2;骨:ㄍㄨ3;獨:ㄉㄨ2;坐:ㄗㄨㄛ4;咪:ㄇㄧ;揚:ㄧㄤ2;帆:ㄈㄢ2;港:ㄍㄤ3;口:ㄎㄡ3;肚:ㄉㄨ4;貓:ㄇㄠ;兔:ㄊㄨ4;棕:ㄗㄨㄥ;熊:ㄒㄩㄥ2;灰:ㄏㄨㄟ;粉:ㄈㄣ3;徽:ㄏㄨㄟ;章:ㄓㄤ;我:ㄨㄛ3;普:ㄆㄨ3;困:ㄎㄨㄣ4;樣:ㄧㄤ4;支:ㄓ;湊:ㄘㄡ4;爆:ㄅㄠ4;掉:ㄉㄧㄠ4;靶:ㄅㄚ3;越:ㄩㄝ4;外:ㄨㄞ4;圈:ㄑㄩㄢ;鈕:ㄋㄧㄡ3;右:ㄧㄡ4;二:ㄦ4;左:ㄗㄨㄛ3;投:ㄊㄡ2;經:ㄐㄧㄥ;廢:ㄈㄟ4;程:ㄔㄥ2;式:ㄕ4;載:ㄗㄞ4;啟:ㄑㄧ3;因:ㄧㄣ;放:ㄈㄤ4;另:ㄌㄧㄥ4;覽:ㄌㄢ3;常:ㄔㄤ2;改:ㄍㄞ3;整:ㄓㄥ3;話:ㄏㄨㄚ4;段:ㄉㄨㄢ4;告:ㄍㄠ4;訴:ㄙㄨ4;鉤:ㄍㄡ;控:ㄎㄨㄥ4;筆:ㄅㄧ3;順:ㄕㄨㄣ4;構:ㄍㄡ4;寫:ㄒㄧㄝ3;十:ㄕ2;識:ㄕ4;五:ㄨ3;旗:ㄑㄧ2;兩:ㄌㄧㄤ3;鋪:ㄆㄨ;手:ㄕㄡ3;指:ㄓ3;鼠:ㄕㄨ3;戳:ㄔㄨㄛ;樂:ㄌㄜ4;隔:ㄍㄜ2;儲:ㄔㄨ2;顯:ㄒㄧㄢ3;示:ㄕ4;更:ㄍㄥ4;年:ㄋㄧㄢ2;份:ㄈㄣ4;瀏:ㄌㄧㄡ2;器:ㄑㄧ4;併:ㄅㄧㄥ4;搜:ㄙㄡ;複:ㄈㄨ4;哪:ㄋㄚ3;幫:ㄅㄤ;議:ㄧ4;什:ㄕ2;麼:0ㄇㄜ;船:ㄔㄨㄢ2;內:ㄋㄟ4;趣:ㄑㄩ4;像:ㄒㄧㄤ4;擺:ㄅㄞ3;錘:ㄔㄨㄟ2;餌:ㄦ3;繩:ㄕㄥ2;抽:ㄔㄡ;燈:ㄉㄥ;直:ㄓ2;道:ㄉㄠ4;彎:ㄨㄢ;死:ㄙ3;斷:ㄉㄨㄢ4;立:ㄌㄧ4;體:ㄊㄧ3;橋:ㄑㄧㄠ2;相:ㄒㄧㄤ;金:ㄐㄧㄣ;礦:ㄎㄨㄤ4;石:ㄕ2;洞:ㄉㄨㄥ4;必:ㄅㄧ4;須:ㄒㄩ;鄰:ㄌㄧㄣ2;吻:ㄨㄣ3;且:ㄑㄧㄝ3;接:ㄐㄧㄝ;延:ㄧㄢ2;伸:ㄕㄣ;以:ㄧ3;旋:ㄒㄩㄢ2;轉:ㄓㄨㄢ3;具:ㄐㄩ4;任:ㄖㄣ4;何:ㄏㄜ2;包:ㄅㄠ;含:ㄏㄢ2;己:ㄐㄧ3;偷:ㄊㄡ;拆:ㄔㄞ;坑:ㄎㄥ;混:ㄏㄨㄣ4;挖:ㄨㄚ;離:ㄌㄧ2;棄:ㄑㄧ4;那:ㄋㄚ4;弄:ㄋㄨㄥ4;隱:ㄧㄣ3;藏:ㄘㄤ2;待:ㄉㄞ4;框:ㄎㄨㄤ;說:ㄕㄨㄛ;明:ㄇㄧㄥ2;座:ㄗㄨㄛ4;誰:ㄕㄟ2;導:ㄉㄠ3;悄:ㄑㄧㄠ3;阻:ㄗㄨ3;止:ㄓ3;抓:ㄓㄨㄚ;旁:ㄆㄤ2;閉:ㄅㄧ4;橡:ㄒㄧㄤ4;皮:ㄆㄧ2;擦:ㄘㄚ;細:ㄒㄧ4;粗:ㄘㄨ;文:ㄨㄣ2;組:ㄗㄨ3;周:ㄓㄡ;九:ㄐㄧㄡ3;獎:ㄐㄧㄤ3;品:ㄆㄧㄣ3;亡:ㄨㄤ2;炸:ㄓㄚ4;彈:ㄉㄢ4;提:ㄊㄧ2;差:ㄔㄚ;轟:ㄏㄨㄥ;隆:ㄌㄨㄥ2;幾:ㄐㄧ3;期:ㄑㄧ2;腳:ㄐㄧㄠ3;血:ㄒㄧㄝ3;殺:ㄕㄚ;總:ㄗㄨㄥ3;力:ㄌㄧ4;北:ㄅㄟ3;它:ㄊㄚ;青:ㄑㄧㄥ;真:ㄓㄣ;電:ㄉㄧㄢ4;腦:ㄋㄠ3;思:ㄙ;考:ㄎㄠ3;亮:ㄌㄧㄤ4;滿:ㄇㄢ3;又:ㄧㄡ4;辦:ㄅㄢ4;吃:ㄔ;泡:ㄆㄠ4;診:ㄓㄣ3;址:ㄓ3;鑰:ㄧㄠ4;專:ㄓㄨㄢ;應:ㄧㄥ;論:ㄌㄨㄣ4;見:ㄐㄧㄢ4;免:ㄇㄧㄢ3;閒:ㄒㄧㄢ2;暫:ㄓㄢ4;鐘:ㄓㄨㄥ;校:ㄒㄧㄠ4;問:ㄨㄣ4;頻:ㄆㄧㄣ2;側:ㄘㄜ4;較:ㄐㄧㄠ4;熱:ㄖㄜ4;逾:ㄩ2;伺:ㄙ4;服:ㄈㄨ2;八:ㄅㄚ;觀:ㄍㄨㄢ;比:ㄅㄧ3;偵:ㄓㄣ;種:ㄓㄨㄥ3;蓋:ㄍㄞ4;讀:ㄉㄨ2;神:ㄕㄣ2;祕:ㄇㄧ4;秘:ㄇㄧ4;表:ㄅㄧㄠ3;想:ㄒㄧㄤ3;喔:ㄛ;恭:ㄍㄨㄥ;喜:ㄒㄧ3;姓:ㄒㄧㄥ4;障:ㄓㄤ4;礙:ㄞ4;漏:ㄌㄡ4;繞:ㄖㄠ4;撞:ㄓㄨㄤ4;執:ㄓ2;根:ㄍㄣ;六:ㄌㄧㄡ4;七:ㄑㄧ;百:ㄅㄞ3;千:ㄑㄧㄢ;們:0ㄇㄣ;吧:0ㄅㄚ;呢:0ㄋㄜ;啊:ㄚ;您:ㄋㄧㄣ2;她:ㄊㄚ;早:ㄗㄠ3;午:ㄨ3;慢:ㄇㄢ4;停:ㄊㄧㄥ2;聽:ㄊㄧㄥ;謝:ㄒㄧㄝ4;練:ㄌㄧㄢ4;聲:ㄕㄥ;紙:ㄓ3;描:ㄇㄧㄠ2;部:ㄅㄨ4;首:ㄕㄡ3;擊:ㄐㄧ2;危:ㄨㄟ2;績:ㄐㄧ;削:ㄒㄩㄝ4;檔:ㄉㄤ3;羊:ㄧㄤ2;歡:ㄏㄨㄢ;笑:ㄒㄧㄠ4;哭:ㄎㄨ;睛:ㄐㄧㄥ;眼:ㄧㄢ3;耳:ㄦ3;嘴:ㄗㄨㄟ3;虎:ㄏㄨ3;狗:ㄍㄡ3;馬:ㄇㄚ3;牛:ㄋㄧㄡ2;黑:ㄏㄟ;橙:ㄔㄥ2;頂:ㄉㄧㄥ3;掃:ㄙㄠ3;雪:ㄒㄩㄝ3;球:ㄑㄧㄡ2;樓:ㄌㄡ2;層:ㄘㄥ2;室:ㄕ4;門:ㄇㄣ2;班:ㄅㄢ;冊:ㄘㄜ4;課:ㄎㄜ4;句:ㄐㄩ4;詞:ㄘ2;意:ㄧ4;義:ㄧ4;確:ㄑㄩㄝ4;謎:ㄇㄧ2;語:ㄩ3;錢:ㄑㄧㄢ2;初:ㄔㄨ;曲:ㄑㄩ;當:ㄉㄤ;背:ㄅㄟ4;景:ㄐㄧㄥ3;質:ㄓ2;崩:ㄅㄥ;塌:ㄊㄚ;鏟:ㄔㄢ3;堵:ㄉㄨ3;忙:ㄇㄤ2;半:ㄅㄢ4;厲:ㄌㄧ4;久:ㄐㄧㄡ3;缺:ㄑㄩㄝ;葫:ㄏㄨ2;蘆:ㄌㄨ2;仙:ㄒㄧㄢ;翁:ㄨㄥ;南:ㄋㄢ2;極:ㄐㄧ2;擠:ㄐㄧ3;決:ㄐㄩㄝ2;買:ㄇㄞ3;賣:ㄇㄞ4;誌:ㄓ4;制:ㄓ4;互:ㄏㄨ4;陌:ㄇㄛ4;居:ㄐㄩ;民:ㄇㄧㄣ2;嶼:ㄩ3;研:ㄧㄢ2;究:ㄐㄧㄡ4;憶:ㄧ4;碑:ㄅㄟ;世:ㄕ4;聞:ㄨㄣ2;椰:ㄧㄝ2;乾:ㄍㄢ;溪:ㄒㄧ;竿:ㄍㄢ;跡:ㄐㄧ;印:ㄧㄣ4;恐:ㄎㄨㄥ3;趾:ㄓ3;刻:ㄎㄜ4;匙:ㄕ2;屬:ㄕㄨ3;舊:ㄐㄧㄡ4;齊:ㄑㄧ2;鏡:ㄐㄧㄥ4;楚:ㄔㄨ3;遺:ㄧ2;熄:ㄒㄧ2;滅:ㄇㄧㄝ4;燒:ㄕㄠ;暖:ㄋㄨㄢ3;袋:ㄉㄞ4;肯:ㄎㄣ3;牠:ㄊㄚ;痕:ㄏㄣ2;池:ㄔ2;游:ㄧㄡ2;鎖:ㄙㄨㄛ3;喀:ㄎㄚ;啦:ㄌㄚ;科:ㄎㄜ;技:ㄐㄧ4;朋:ㄆㄥ2;架:ㄐㄧㄚ4;照:ㄓㄠ4;熟:ㄕㄡ2;悉:ㄒㄧ;覺:ㄐㄩㄝ2;怕:ㄆㄚ4;螢:ㄧㄥ2;幕:ㄇㄨ4;保:ㄅㄠ3;罩:ㄓㄠ4;孩:ㄏㄞ2;願:ㄩㄢ4;奇:ㄑㄧ2;牆:ㄑㄧㄤ2;壁:ㄅㄧ4;跟:ㄍㄣ;哇:ㄨㄚ;央:ㄧㄤ;串:ㄔㄨㄢ4;基:ㄐㄧ;核:ㄏㄜ2;陽:ㄧㄤ2;柔:ㄖㄡ2;故:ㄍㄨ4;嘩:ㄏㄨㄚ;刺:ㄘ4;痛:ㄊㄨㄥ4;叫:ㄐㄧㄠ4;衣:ㄧ;縫:ㄈㄥ2;葉:ㄧㄝ4;椅:ㄧ3;咕:ㄍㄨ;嚕:ㄌㄨ;跑:ㄆㄠ3;床:ㄔㄨㄤ2;躺:ㄊㄤ3;舒:ㄕㄨ;該:ㄍㄞ;碟:ㄉㄧㄝ2;閃:ㄕㄢ3;嗯:0ㄣ;團:ㄊㄨㄢ2;抖:ㄉㄡ3;扇:ㄕㄢ4;拜:ㄅㄞ4;託:ㄊㄨㄛ;陪:ㄆㄟ2;咦:ㄧ2;牙:ㄧㄚ2;齒:ㄔ3;鞋:ㄒㄧㄝ2;模:ㄇㄛ2;飯:ㄈㄢ4;雙:ㄕㄨㄤ;嗚:ㄨ;蹭:ㄘㄥ4;豆:ㄉㄡ4;吼:ㄏㄡ3;阿:ㄚ;姨:ㄧ2;嗶:ㄅㄧ4;怎:ㄗㄣ3;做:ㄗㄨㄛ4;嗨:ㄏㄞ;借:ㄐㄧㄝ4;忘:ㄨㄤ4;丟:ㄉㄧㄡ;村:ㄘㄨㄣ;遠:ㄩㄢ3;迎:ㄧㄥ2;臉:ㄌㄧㄢ3;糕:ㄍㄠ;抱:ㄅㄠ4;圓:ㄩㄢ2;顧:ㄍㄨ4;交:ㄐㄧㄠ;係:ㄒㄧ4;浮:ㄈㄨ2;候:ㄏㄡ4;田:ㄊㄧㄢ2;土:ㄊㄨ3;米:ㄇㄧ3;禾:ㄏㄜ2;犬:ㄑㄩㄢ3;調:ㄉㄧㄠ4;鈴:ㄌㄧㄥ2;窩:ㄨㄛ;顏:ㄧㄢ2;罐:ㄍㄨㄢ4;閣:ㄍㄜ2;彩:ㄘㄞ3;底:ㄉㄧ3;沾:ㄓㄢ;榻:ㄊㄚ4;窗:ㄔㄨㄤ;鬧:ㄋㄠ4;街:ㄐㄧㄝ;麵:ㄇㄧㄢ4;推:ㄊㄨㄟ;闆:ㄅㄢ3;尾:ㄨㄟ3;巴:ㄅㄚ;晃:ㄏㄨㄤ4;報:ㄅㄠ4;傢:ㄐㄧㄚ;伙:ㄏㄨㄛ3;悠:ㄧㄡ;哉:ㄗㄞ;盆:ㄆㄣ2;栽:ㄗㄞ;鎮:ㄓㄣ4;瓣:ㄅㄢ4;毛:ㄇㄠ2;幹:ㄍㄢ4;爪:ㄓㄠ3;黏:ㄋㄧㄢ2;屑:ㄒㄧㄝ4;淡:ㄉㄢ4;濺:ㄐㄧㄢ4;透:ㄊㄡ4;壓:ㄧㄚ;扁:ㄅㄧㄢ3;爺:ㄧㄝ2;女:ㄋㄩ3;噴:ㄆㄣ;泥:ㄋㄧ2;郵:ㄧㄡ2;朝:ㄔㄠ2;碗:ㄨㄢ3;飽:ㄅㄠ3;桌:ㄓㄨㄛ;近:ㄐㄧㄣ4;鑽:ㄗㄨㄢ;闔:ㄏㄜ2;逛:ㄍㄨㄤ4;懂:ㄉㄨㄥ3;解:ㄐㄧㄝ3;簷:ㄧㄢ2;圃:ㄆㄨ3;巷:ㄒㄧㄤ4;矮:ㄞ3;戶:ㄏㄨ4;形:ㄒㄧㄥ2;鐺:ㄉㄤ;夕:ㄒㄧ4;散:ㄙㄢ4;附:ㄈㄨ4;空隙:ㄎㄨㄥ4 ㄒㄧ4;災難:ㄗㄞ ㄋㄢ4;蓋得:ㄍㄞ4 0ㄉㄜ;鏟子:ㄔㄢ3 0ㄗ;寶藏:ㄅㄠ3 ㄗㄤ4;背包:ㄅㄟ ㄅㄠ;間隔:ㄐㄧㄢ4 ㄍㄜ2;肚子:ㄉㄨ4 0ㄗ;射中:ㄕㄜ4 ㄓㄨㄥ4;沒中:ㄇㄟ2 ㄓㄨㄥ4;打中:ㄉㄚ3 ㄓㄨㄥ4;中獎:ㄓㄨㄥ4 ㄐㄧㄤ3;你中大獎:ㄋㄧ3 ㄓㄨㄥ4 ㄉㄚ4 ㄐㄧㄤ3;重複:ㄔㄨㄥ2 ㄈㄨ4;重來:ㄔㄨㄥ2 ㄌㄞ2;重玩:ㄔㄨㄥ2 ㄨㄢ2;重整:ㄔㄨㄥ2 ㄓㄥ3;還給:ㄏㄨㄢ2 ㄍㄟ3;還差:ㄏㄞ2 ㄔㄚ;因為:ㄧㄣ ㄨㄟ4;為了:ㄨㄟ4 0ㄌㄜ;為什麼:ㄨㄟ4 ㄕㄣ2 0ㄇㄜ;什麼:ㄕㄣ2 0ㄇㄜ;回應:ㄏㄨㄟ2 ㄧㄥ4;反應:ㄈㄢ3 ㄧㄥ4;對應:ㄉㄨㄟ4 ㄧㄥ4;空格:ㄎㄨㄥ4 ㄍㄜ2;空白:ㄎㄨㄥ4 ㄅㄞ2;格子:ㄍㄜ2 0ㄗ;繩子:ㄕㄥ2 0ㄗ;箱子:ㄒㄧㄤ 0ㄗ;房子:ㄈㄤ2 0ㄗ;位子:ㄨㄟ4 0ㄗ;寫得:ㄒㄧㄝ3 0ㄉㄜ;先數:ㄒㄧㄢ ㄕㄨ3;數一數:ㄕㄨ3 ㄧ ㄕㄨ3;數數:ㄕㄨ3 ㄕㄨ4;倒數:ㄉㄠ4 ㄕㄨ3;了解:ㄌㄧㄠ3 ㄐㄧㄝ3;挑選:ㄊㄧㄠ ㄒㄩㄢ3;更換:ㄍㄥ ㄏㄨㄢ4;更新:ㄍㄥ ㄒㄧㄣ;東西:ㄉㄨㄥ 0ㄒㄧ;頭像:ㄊㄡ2 ㄒㄧㄤ4;石頭:ㄕ2 0ㄊㄡ;目的地:ㄇㄨ4 ㄉㄧ4 ㄉㄧ4;校長:ㄒㄧㄠ4 ㄓㄤ3;銀行:ㄧㄣ2 ㄏㄤ2;睡覺:ㄕㄨㄟ4 ㄐㄧㄠ4;測量:ㄘㄜ4 ㄌㄧㄤ2;我們:ㄨㄛ3 0ㄇㄣ;你們:ㄋㄧ3 0ㄇㄣ;謝謝:ㄒㄧㄝ4 0ㄒㄧㄝ;出沒:ㄔㄨ ㄇㄛ4;轉圈:ㄓㄨㄢ4 ㄑㄩㄢ;鑰匙:ㄧㄠ4 0ㄕ;長得:ㄓㄤ3 0ㄉㄜ;吃得:ㄔ 0ㄉㄜ;走得:ㄗㄡ3 0ㄉㄜ;看得:ㄎㄢ4 0ㄉㄜ;用得:ㄩㄥ4 0ㄉㄜ;當能量:ㄉㄤ4 ㄋㄥ2 ㄌㄧㄤ4;主角:ㄓㄨ3 ㄐㄩㄝ2;孩子:ㄏㄞ2 0ㄗ;椰子:ㄧㄝ2 0ㄗ;鞋子:ㄒㄧㄝ2 0ㄗ;椅子:ㄧ3 0ㄗ;村子:ㄘㄨㄣ 0ㄗ;媽媽:ㄇㄚ 0ㄇㄚ;星星:ㄒㄧㄥ 0ㄒㄧㄥ;濺得:ㄐㄧㄢ4 0ㄉㄜ;曬得:ㄕㄞ4 0ㄉㄜ;記得:ㄐㄧ4 0ㄉㄜ;屋子:ㄨ 0ㄗ;盤子:ㄆㄢ2 0ㄗ;桌子:ㄓㄨㄛ 0ㄗ;影子:ㄧㄥ3 0ㄗ;尾巴:ㄨㄟ3 0ㄅㄚ;泥巴:ㄋㄧ2 0ㄅㄚ;傢伙:ㄐㄧㄚ 0ㄏㄨㄛ;爺爺:ㄧㄝ2 0ㄧㄝ;郵差:ㄧㄡ2 ㄔㄞ;角色:ㄐㄩㄝ2 ㄙㄜ4".split(";").forEach(function(e){var i=e.indexOf(":"),k=e.slice(0,i),v=e.slice(i+1).split(" ").map(zyFix);if(k.length>1){ZW[k]=v;ZMAX=Math.max(ZMAX,k.length)}else ZC[k]=v[0]});
 var ZSK=".pxz,.pxv,svg,textarea,input,select,option,datalist,script,style,.q:not(.pxh),.opts,.mem,.item,.pill:not(.zyok),.nz,.zy,#tn,#rb2_log";
 /* 畫布文字加直式注音：x 依 textAlign 對齊；回傳總寬 */
 function zyCanvas(g,t,x,y,fs,stroke){t=String(t);var A=[],i=0,w=0;
